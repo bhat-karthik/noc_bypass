@@ -1,0 +1,163 @@
+D:\noc_bypass>vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E10
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 13:39:19 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E10: 32 points in the sweep, 0 already done, 32 to run here
+sweep.tcl: building tb_mesh_b TB_NUM_VC=1
+sweep.tcl: tb_mesh_b: built
+sweep.tcl: [1/32] 2026-12-05 13:39:38 E10_B_V1_st0.00_k0.50 PASS checks=703007 errors=0 cycles=12038 9 s (about 12 min left)
+sweep.tcl: [2/32] 2026-12-05 13:39:47 E10_B_V1_st0.00_k0.90 PASS checks=794446 errors=0 cycles=12085 10 s (about 8 min left)
+sweep.tcl: [3/32] 2026-12-05 13:39:57 E10_B_V1_st0.05_k0.50 PASS checks=700036 errors=0 cycles=12047 11 s (about 7 min left)
+sweep.tcl: [4/32] 2026-12-05 13:40:08 E10_B_V1_st0.05_k0.90 PASS checks=785612 errors=0 cycles=12074 15 s (about 7 min left)
+sweep.tcl: [5/32] 2026-12-05 13:40:23 E10_B_V1_st0.10_k0.50 PASS checks=709917 errors=0 cycles=12045 11 s (about 6 min left)
+sweep.tcl: [6/32] 2026-12-05 13:40:34 E10_B_V1_st0.10_k0.90 PASS checks=805784 errors=0 cycles=12087 11 s (about 6 min left)
+sweep.tcl: [7/32] 2026-12-05 13:40:46 E10_B_V1_st0.20_k0.50 PASS checks=707223 errors=0 cycles=12047 9 s (about 5 min left)
+sweep.tcl: [8/32] 2026-12-05 13:40:54 E10_B_V1_st0.20_k0.90 PASS checks=854554 errors=0 cycles=13071 11 s (about 5 min left)
+sweep.tcl: building tb_mesh_b TB_NUM_VC=4
+sweep.tcl: tb_mesh_b: built
+sweep.tcl: [9/32] 2026-12-05 13:41:20 E10_B_V4_st0.00_k0.50 PASS checks=1098005 errors=0 cycles=12042 53 s (about 7 min left)
+sweep.tcl: [10/32] 2026-12-05 13:42:13 E10_B_V4_st0.00_k0.90 PASS checks=1508155 errors=0 cycles=12066 64 s (about 8 min left)
+sweep.tcl: [11/32] 2026-12-05 13:43:17 E10_B_V4_st0.05_k0.50 PASS checks=1096662 errors=0 cycles=12043 32 s (about 8 min left)
+sweep.tcl: [12/32] 2026-12-05 13:43:49 E10_B_V4_st0.05_k0.90 PASS checks=1506694 errors=0 cycles=12075 50 s (about 8 min left)
+sweep.tcl: [13/32] 2026-12-05 13:44:39 E10_B_V4_st0.10_k0.50 PASS checks=1091831 errors=0 cycles=12046 34 s (about 8 min left)
+sweep.tcl: [14/32] 2026-12-05 13:45:13 E10_B_V4_st0.10_k0.90 PASS checks=1497102 errors=0 cycles=12065 49 s (about 8 min left)
+sweep.tcl: [15/32] 2026-12-05 13:46:03 E10_B_V4_st0.20_k0.50 PASS checks=1074290 errors=0 cycles=12048 33 s (about 8 min left)
+sweep.tcl: [16/32] 2026-12-05 13:46:35 E10_B_V4_st0.20_k0.90 PASS checks=1468422 errors=0 cycles=12097 48 s (about 8 min left)
+sweep.tcl: building tb_mesh_d TB_NUM_VC=1
+sweep.tcl: tb_mesh_d: built
+sweep.tcl: [17/32] 2026-12-05 13:47:38 E10_D_V1_st0.00_k0.50 PASS checks=1407808 errors=0 cycles=20290 19 s (about 7 min left)
+sweep.tcl: [18/32] 2026-12-05 13:47:58 E10_D_V1_st0.00_k0.90 PASS checks=1556252 errors=0 cycles=20306 25 s (about 7 min left)
+sweep.tcl: [19/32] 2026-12-05 13:48:23 E10_D_V1_st0.05_k0.50 PASS checks=1402494 errors=0 cycles=20289 18 s (about 6 min left)
+sweep.tcl: [20/32] 2026-12-05 13:48:41 E10_D_V1_st0.05_k0.90 PASS checks=1541935 errors=0 cycles=20308 25 s (about 5 min left)
+sweep.tcl: [21/32] 2026-12-05 13:49:06 E10_D_V1_st0.10_k0.50 PASS checks=1420325 errors=0 cycles=20285 19 s (about 5 min left)
+sweep.tcl: [22/32] 2026-12-05 13:49:25 E10_D_V1_st0.10_k0.90 PASS checks=1574125 errors=0 cycles=20312 26 s (about 4 min left)
+sweep.tcl: [23/32] 2026-12-05 13:49:51 E10_D_V1_st0.20_k0.50 PASS checks=1414676 errors=0 cycles=20274 19 s (about 4 min left)
+sweep.tcl: [24/32] 2026-12-05 13:50:10 E10_D_V1_st0.20_k0.90 PASS checks=1582223 errors=0 cycles=20551 26 s (about 3 min left)
+sweep.tcl: building tb_mesh_d TB_NUM_VC=4
+sweep.tcl: tb_mesh_d: built
+sweep.tcl: [25/32] 2026-12-05 13:50:52 E10_D_V4_st0.00_k0.50 PASS checks=2075201 errors=0 cycles=20284 63 s (about 3 min left)
+sweep.tcl: [26/32] 2026-12-05 13:51:56 E10_D_V4_st0.00_k0.90 PASS checks=2761375 errors=0 cycles=20334 92 s (about 3 min left)
+sweep.tcl: [27/32] 2026-12-05 13:53:28 E10_D_V4_st0.05_k0.50 PASS checks=2073655 errors=0 cycles=20292 67 s (about 2 min left)
+sweep.tcl: [28/32] 2026-12-05 13:54:34 E10_D_V4_st0.05_k0.90 PASS checks=2757425 errors=0 cycles=20317 100 s (about 2 min left)
+sweep.tcl: [29/32] 2026-12-05 13:56:14 E10_D_V4_st0.10_k0.50 PASS checks=2065838 errors=0 cycles=20292 63 s (about 1 min left)
+sweep.tcl: [30/32] 2026-12-05 13:57:18 E10_D_V4_st0.10_k0.90 PASS checks=2743111 errors=0 cycles=20321 93 s (about 1 min left)
+sweep.tcl: [31/32] 2026-12-05 13:58:50 E10_D_V4_st0.20_k0.50 PASS checks=2035449 errors=0 cycles=20284 63 s (about 0 min left)
+sweep.tcl: [32/32] 2026-12-05 13:59:53 E10_D_V4_st0.20_k0.90 PASS checks=2693793 errors=0 cycles=20314 92 s (about 0 min left)
+==================== sweep.tcl E10: 32 points written, 0 not, 22 min ====================
+CSV: D:/noc_bypass/results/E10/E10.csv
+Log of every point: D:/noc_bypass/results/E10/sweep.txt
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 14:01:25 2026...
+
+D:\noc_bypass>vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E3 -only E3_4x4_*
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 14:01:57 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E3 (run_ids matching E3_4x4_*): 144 points in the sweep, 0 already done, 72 to run here
+sweep.tcl: building tb_mesh TB_NUM_VC=1
+sweep.tcl: tb_mesh: built
+sweep.tcl: [1/72] 2026-12-05 14:02:12 E3_4x4_A_V1_uniform_k0.30 PASS checks=66209 errors=0 cycles=12023 7 s (about 24 min left)
+sweep.tcl: [2/72] 2026-12-05 14:02:19 E3_4x4_A_V1_uniform_k0.60 PASS checks=132202 errors=0 cycles=12038 8 s (about 16 min left)
+sweep.tcl: [3/72] 2026-12-05 14:02:27 E3_4x4_A_V1_uniform_k0.90 PASS checks=197697 errors=0 cycles=12069 10 s (about 14 min left)
+sweep.tcl: [4/72] 2026-12-05 14:02:37 E3_4x4_A_V1_uniform_k1.10 PASS checks=241509 errors=0 cycles=12207 11 s (about 14 min left)
+sweep.tcl: [5/72] 2026-12-05 14:02:48 E3_4x4_A_V1_transpose_k0.30 PASS checks=95085 errors=0 cycles=12045 7 s (about 12 min left)
+sweep.tcl: [6/72] 2026-12-05 14:02:55 E3_4x4_A_V1_transpose_k0.60 PASS checks=187905 errors=0 cycles=14260 10 s (about 12 min left)
+sweep.tcl: [7/72] 2026-12-05 14:03:05 E3_4x4_A_V1_transpose_k0.90 PASS checks=283914 errors=0 cycles=21221 14 s (about 12 min left)
+sweep.tcl: [8/72] 2026-12-05 14:03:19 E3_4x4_A_V1_transpose_k1.10 PASS checks=349561 errors=0 cycles=26122 17 s (about 13 min left)
+sweep.tcl: building tb_mesh TB_NUM_VC=2
+sweep.tcl: tb_mesh: built
+sweep.tcl: [9/72] 2026-12-05 14:03:50 E3_4x4_A_V2_uniform_k0.30 PASS checks=175907 errors=0 cycles=12044 11 s (about 14 min left)
+sweep.tcl: [10/72] 2026-12-05 14:04:01 E3_4x4_A_V2_uniform_k0.60 PASS checks=357205 errors=0 cycles=12047 16 s (about 14 min left)
+sweep.tcl: [11/72] 2026-12-05 14:04:17 E3_4x4_A_V2_uniform_k0.90 PASS checks=529922 errors=0 cycles=12062 23 s (about 14 min left)
+sweep.tcl: [12/72] 2026-12-05 14:04:39 E3_4x4_A_V2_uniform_k1.10 PASS checks=647278 errors=0 cycles=14509 28 s (about 15 min left)
+sweep.tcl: [13/72] 2026-12-05 14:05:07 E3_4x4_A_V2_transpose_k0.30 PASS checks=207365 errors=0 cycles=12047 11 s (about 15 min left)
+sweep.tcl: [14/72] 2026-12-05 14:05:18 E3_4x4_A_V2_transpose_k0.60 PASS checks=418652 errors=0 cycles=16872 18 s (about 15 min left)
+sweep.tcl: [15/72] 2026-12-05 14:05:36 E3_4x4_A_V2_transpose_k0.90 PASS checks=623958 errors=0 cycles=25009 28 s (about 15 min left)
+sweep.tcl: [16/72] 2026-12-05 14:06:05 E3_4x4_A_V2_transpose_k1.10 PASS checks=763126 errors=0 cycles=30437 57 s (about 17 min left)
+sweep.tcl: building tb_mesh TB_NUM_VC=4
+sweep.tcl: tb_mesh: built
+sweep.tcl: [17/72] 2026-12-05 14:07:20 E3_4x4_A_V4_uniform_k0.30 PASS checks=304496 errors=0 cycles=12044 28 s (about 18 min left)
+sweep.tcl: [18/72] 2026-12-05 14:07:48 E3_4x4_A_V4_uniform_k0.60 PASS checks=605602 errors=0 cycles=12047 46 s (about 19 min left)
+sweep.tcl: [19/72] 2026-12-05 14:08:34 E3_4x4_A_V4_uniform_k0.90 PASS checks=908181 errors=0 cycles=12108 47 s (about 20 min left)
+sweep.tcl: [20/72] 2026-12-05 14:09:21 E3_4x4_A_V4_uniform_k1.10 PASS checks=1111127 errors=0 cycles=15523 47 s (about 21 min left)
+sweep.tcl: [21/72] 2026-12-05 14:10:08 E3_4x4_A_V4_transpose_k0.30 PASS checks=342812 errors=0 cycles=12050 18 s (about 20 min left)
+sweep.tcl: [22/72] 2026-12-05 14:10:26 E3_4x4_A_V4_transpose_k0.60 PASS checks=682556 errors=0 cycles=17418 31 s (about 20 min left)
+sweep.tcl: [23/72] 2026-12-05 14:10:57 E3_4x4_A_V4_transpose_k0.90 PASS checks=1025404 errors=0 cycles=25744 45 s (about 20 min left)
+sweep.tcl: [24/72] 2026-12-05 14:11:42 E3_4x4_A_V4_transpose_k1.10 PASS checks=1254837 errors=0 cycles=31243 55 s (about 21 min left)
+sweep.tcl: building tb_mesh_b TB_NUM_VC=1
+sweep.tcl: tb_mesh_b: up to date
+sweep.tcl: [25/72] 2026-12-05 14:12:37 E3_4x4_B_V1_uniform_k0.30 PASS checks=657715 errors=0 cycles=12023 9 s (about 20 min left)
+sweep.tcl: [26/72] 2026-12-05 14:12:46 E3_4x4_B_V1_uniform_k0.60 PASS checks=724962 errors=0 cycles=12038 11 s (about 19 min left)
+sweep.tcl: [27/72] 2026-12-05 14:12:57 E3_4x4_B_V1_uniform_k0.90 PASS checks=794446 errors=0 cycles=12085 15 s (about 18 min left)
+sweep.tcl: [28/72] 2026-12-05 14:13:12 E3_4x4_B_V1_uniform_k1.10 PASS checks=978383 errors=0 cycles=14695 16 s (about 18 min left)
+sweep.tcl: [29/72] 2026-12-05 14:13:28 E3_4x4_B_V1_transpose_k0.30 PASS checks=687522 errors=0 cycles=12040 10 s (about 17 min left)
+sweep.tcl: [30/72] 2026-12-05 14:13:38 E3_4x4_B_V1_transpose_k0.60 PASS checks=782741 errors=0 cycles=12071 14 s (about 16 min left)
+sweep.tcl: [31/72] 2026-12-05 14:13:53 E3_4x4_B_V1_transpose_k0.90 PASS checks=916838 errors=0 cycles=12809 18 s (about 16 min left)
+sweep.tcl: [32/72] 2026-12-05 14:14:10 E3_4x4_B_V1_transpose_k1.10 PASS checks=1173439 errors=0 cycles=16627 23 s (about 15 min left)
+sweep.tcl: building tb_mesh_b TB_NUM_VC=2
+sweep.tcl: tb_mesh_b: built
+sweep.tcl: [33/72] 2026-12-05 14:14:51 E3_4x4_B_V2_uniform_k0.30 PASS checks=768660 errors=0 cycles=12044 25 s (about 15 min left)
+sweep.tcl: [34/72] 2026-12-05 14:15:16 E3_4x4_B_V2_uniform_k0.60 PASS checks=950711 errors=0 cycles=12047 38 s (about 15 min left)
+sweep.tcl: [35/72] 2026-12-05 14:15:54 E3_4x4_B_V2_uniform_k0.90 PASS checks=1127996 errors=0 cycles=12062 50 s (about 15 min left)
+sweep.tcl: [36/72] 2026-12-05 14:16:44 E3_4x4_B_V2_uniform_k1.10 PASS checks=1373672 errors=0 cycles=14410 61 s (about 15 min left)
+sweep.tcl: [37/72] 2026-12-05 14:17:44 E3_4x4_B_V2_transpose_k0.30 PASS checks=800390 errors=0 cycles=12047 20 s (about 15 min left)
+sweep.tcl: [38/72] 2026-12-05 14:18:04 E3_4x4_B_V2_transpose_k0.60 PASS checks=1012613 errors=0 cycles=12050 25 s (about 14 min left)
+sweep.tcl: [39/72] 2026-12-05 14:18:29 E3_4x4_B_V2_transpose_k0.90 PASS checks=1266204 errors=0 cycles=12948 33 s (about 14 min left)
+sweep.tcl: [40/72] 2026-12-05 14:19:02 E3_4x4_B_V2_transpose_k1.10 PASS checks=1594995 errors=0 cycles=16690 40 s (about 14 min left)
+sweep.tcl: building tb_mesh_b TB_NUM_VC=4
+sweep.tcl: tb_mesh_b: up to date
+sweep.tcl: [41/72] 2026-12-05 14:19:42 E3_4x4_B_V4_uniform_k0.30 PASS checks=897405 errors=0 cycles=12043 23 s (about 13 min left)
+sweep.tcl: [42/72] 2026-12-05 14:20:06 E3_4x4_B_V4_uniform_k0.60 PASS checks=1199264 errors=0 cycles=12046 36 s (about 13 min left)
+sweep.tcl: [43/72] 2026-12-05 14:20:42 E3_4x4_B_V4_uniform_k0.90 PASS checks=1508155 errors=0 cycles=12066 50 s (about 13 min left)
+sweep.tcl: [44/72] 2026-12-05 14:21:32 E3_4x4_B_V4_uniform_k1.10 PASS checks=1837468 errors=0 cycles=14314 65 s (about 13 min left)
+sweep.tcl: [45/72] 2026-12-05 14:22:37 E3_4x4_B_V4_transpose_k0.30 PASS checks=936021 errors=0 cycles=12045 26 s (about 12 min left)
+sweep.tcl: [46/72] 2026-12-05 14:23:03 E3_4x4_B_V4_transpose_k0.60 PASS checks=1276862 errors=0 cycles=12054 40 s (about 12 min left)
+sweep.tcl: [47/72] 2026-12-05 14:23:42 E3_4x4_B_V4_transpose_k0.90 PASS checks=1661737 errors=0 cycles=12823 59 s (about 12 min left)
+sweep.tcl: [48/72] 2026-12-05 14:24:41 E3_4x4_B_V4_transpose_k1.10 PASS checks=2098793 errors=0 cycles=16844 66 s (about 11 min left)
+sweep.tcl: building tb_mesh_d TB_NUM_VC=1
+sweep.tcl: tb_mesh_d: up to date
+sweep.tcl: [49/72] 2026-12-05 14:25:47 E3_4x4_D_V1_uniform_k0.30 PASS checks=1331076 errors=0 cycles=20277 16 s (about 11 min left)
+sweep.tcl: [50/72] 2026-12-05 14:26:03 E3_4x4_D_V1_uniform_k0.60 PASS checks=1445951 errors=0 cycles=20297 21 s (about 10 min left)
+sweep.tcl: [51/72] 2026-12-05 14:26:24 E3_4x4_D_V1_uniform_k0.90 PASS checks=1556252 errors=0 cycles=20306 26 s (about 10 min left)
+sweep.tcl: [52/72] 2026-12-05 14:26:50 E3_4x4_D_V1_uniform_k1.10 PASS checks=1892338 errors=0 cycles=24399 34 s (about 9 min left)
+sweep.tcl: [53/72] 2026-12-05 14:27:24 E3_4x4_D_V1_transpose_k0.30 PASS checks=1381906 errors=0 cycles=20283 19 s (about 9 min left)
+sweep.tcl: [54/72] 2026-12-05 14:27:43 E3_4x4_D_V1_transpose_k0.60 PASS checks=1539429 errors=0 cycles=20279 25 s (about 8 min left)
+sweep.tcl: [55/72] 2026-12-05 14:28:08 E3_4x4_D_V1_transpose_k0.90 PASS checks=1769816 errors=0 cycles=21395 34 s (about 8 min left)
+sweep.tcl: [56/72] 2026-12-05 14:28:42 E3_4x4_D_V1_transpose_k1.10 PASS checks=2242330 errors=0 cycles=27432 42 s (about 7 min left)
+sweep.tcl: building tb_mesh_d TB_NUM_VC=2
+sweep.tcl: tb_mesh_d: built
+sweep.tcl: [57/72] 2026-12-05 14:29:39 E3_4x4_D_V2_uniform_k0.30 PASS checks=1520591 errors=0 cycles=20282 32 s (about 7 min left)
+sweep.tcl: [58/72] 2026-12-05 14:30:11 E3_4x4_D_V2_uniform_k0.60 PASS checks=1825049 errors=0 cycles=20299 44 s (about 6 min left)
+sweep.tcl: [59/72] 2026-12-05 14:30:56 E3_4x4_D_V2_uniform_k0.90 PASS checks=2113921 errors=0 cycles=20297 59 s (about 6 min left)
+sweep.tcl: [60/72] 2026-12-05 14:31:55 E3_4x4_D_V2_uniform_k1.10 PASS checks=2534363 errors=0 cycles=23610 70 s (about 6 min left)
+sweep.tcl: [61/72] 2026-12-05 14:33:05 E3_4x4_D_V2_transpose_k0.30 PASS checks=1573589 errors=0 cycles=20284 30 s (about 5 min left)
+sweep.tcl: [62/72] 2026-12-05 14:33:36 E3_4x4_D_V2_transpose_k0.60 PASS checks=1928977 errors=0 cycles=20290 48 s (about 5 min left)
+sweep.tcl: [63/72] 2026-12-05 14:34:24 E3_4x4_D_V2_transpose_k0.90 PASS checks=2330211 errors=0 cycles=21193 66 s (about 4 min left)
+sweep.tcl: [64/72] 2026-12-05 14:35:29 E3_4x4_D_V2_transpose_k1.10 PASS checks=2986396 errors=0 cycles=28039 78 s (about 4 min left)
+sweep.tcl: building tb_mesh_d TB_NUM_VC=4
+sweep.tcl: tb_mesh_d: up to date
+sweep.tcl: [65/72] 2026-12-05 14:36:47 E3_4x4_D_V4_uniform_k0.30 PASS checks=1735596 errors=0 cycles=20278 45 s (about 3 min left)
+sweep.tcl: [66/72] 2026-12-05 14:37:33 E3_4x4_D_V4_uniform_k0.60 PASS checks=2248222 errors=0 cycles=20285 72 s (about 3 min left)
+sweep.tcl: [67/72] 2026-12-05 14:38:44 E3_4x4_D_V4_uniform_k0.90 PASS checks=2761375 errors=0 cycles=20334 99 s (about 2 min left)
+sweep.tcl: [68/72] 2026-12-05 14:40:23 E3_4x4_D_V4_uniform_k1.10 PASS checks=3363177 errors=0 cycles=24227 120 s (about 2 min left)
+sweep.tcl: [69/72] 2026-12-05 14:42:23 E3_4x4_D_V4_transpose_k0.30 PASS checks=1800422 errors=0 cycles=20288 54 s (about 1 min left)
+sweep.tcl: [70/72] 2026-12-05 14:43:17 E3_4x4_D_V4_transpose_k0.60 PASS checks=2379572 errors=0 cycles=20295 83 s (about 1 min left)
+sweep.tcl: [71/72] 2026-12-05 14:44:40 E3_4x4_D_V4_transpose_k0.90 PASS checks=3051804 errors=0 cycles=21819 100 s (about 0 min left)
+sweep.tcl: [72/72] 2026-12-05 14:46:20 E3_4x4_D_V4_transpose_k1.10 PASS checks=3858449 errors=0 cycles=28557 125 s (about 0 min left)
+==================== sweep.tcl E3 (run_ids matching E3_4x4_*): 72 points written, 0 not, 46 min ====================
+CSV: D:/noc_bypass/results/E3/E3.csv
+Log of every point: D:/noc_bypass/results/E3/sweep.txt
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 14:48:26 2026...

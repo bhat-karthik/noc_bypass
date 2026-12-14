@@ -1,0 +1,83 @@
+D:\noc_bypass>vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E1_8x8 -only E1_8x8_[ABC]_* -part 2/3
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 13:41:37 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E1_8x8 (part 2 of 3) (run_ids matching E1_8x8_[ABC]_*): 234 points in the sweep, 0 already done, 60 to run here
+sweep.tcl: building tb_mesh TB_MESH_N=8
+sweep.tcl: tb_mesh: built
+sweep.tcl: [1/60] 2026-12-05 13:42:34 E1_8x8_A_uniform_k0.30_s1 PASS checks=581459 errors=0 cycles=12056 103 s (about 154 min left)
+sweep.tcl: [2/60] 2026-12-05 13:44:17 E1_8x8_A_uniform_k0.70_s1 PASS checks=1359270 errors=0 cycles=12076 175 s (about 160 min left)
+sweep.tcl: [3/60] 2026-12-05 13:47:12 E1_8x8_A_uniform_k1.00_s1 PASS checks=1940623 errors=0 cycles=12490 234 s (about 179 min left)
+sweep.tcl: [4/60] 2026-12-05 13:51:06 E1_8x8_A_transpose_k0.10_s1 PASS checks=199876 errors=0 cycles=12061 62 s (about 146 min left)
+sweep.tcl: [5/60] 2026-12-05 13:52:09 E1_8x8_A_transpose_k0.60_s1 PASS checks=1181994 errors=0 cycles=17177 180 s (about 148 min left)
+sweep.tcl: [6/60] 2026-12-05 13:55:09 E1_8x8_A_transpose_k0.90_s1 PASS checks=1778235 errors=0 cycles=25682 270 s (about 161 min left)
+sweep.tcl: [7/60] 2026-12-05 13:59:39 E1_8x8_A_transpose_k1.20_s1 PASS checks=2367991 errors=0 cycles=34137 357 s (about 181 min left)
+sweep.tcl: [8/60] 2026-12-05 14:05:36 E1_8x8_A_bitcomp_k0.50_s1 PASS checks=465764 errors=0 cycles=12079 125 s (about 169 min left)
+sweep.tcl: [9/60] 2026-12-05 14:07:41 E1_8x8_A_bitcomp_k0.80_s1 PASS checks=741107 errors=0 cycles=12083 158 s (about 162 min left)
+sweep.tcl: [10/60] 2026-12-05 14:10:18 E1_8x8_A_bitcomp_k1.10_s1 PASS checks=1020090 errors=0 cycles=12118 181 s (about 158 min left)
+sweep.tcl: [11/60] 2026-12-05 14:13:19 E1_8x8_A_bitrot_k0.30_s1 PASS checks=715557 errors=0 cycles=12058 108 s (about 149 min left)
+sweep.tcl: [12/60] 2026-12-05 14:15:07 E1_8x8_A_bitrot_k0.70_s1 PASS checks=1674869 errors=0 cycles=17598 234 s (about 149 min left)
+sweep.tcl: [13/60] 2026-12-05 14:19:01 E1_8x8_A_bitrot_k1.00_s1 PASS checks=2389014 errors=0 cycles=27738 312 s (about 153 min left)
+sweep.tcl: [14/60] 2026-12-05 14:24:14 E1_8x8_A_shuffle_k0.10_s1 PASS checks=212751 errors=0 cycles=12044 64 s (about 143 min left)
+sweep.tcl: [15/60] 2026-12-05 14:25:18 E1_8x8_A_shuffle_k0.60_s1 PASS checks=1265459 errors=0 cycles=12226 150 s (about 138 min left)
+sweep.tcl: [16/60] 2026-12-05 14:27:47 E1_8x8_A_shuffle_k0.90_s1 PASS checks=1901897 errors=0 cycles=19145 232 s (about 137 min left)
+sweep.tcl: [17/60] 2026-12-05 14:31:39 E1_8x8_A_shuffle_k1.20_s1 PASS checks=2528879 errors=0 cycles=25402 311 s (about 139 min left)
+sweep.tcl: [18/60] 2026-12-05 14:36:50 E1_8x8_A_hotspot_k0.50_s1 PASS checks=224036 errors=0 cycles=12066 65 s (about 131 min left)
+sweep.tcl: [19/60] 2026-12-05 14:37:55 E1_8x8_A_hotspot_k0.80_s1 PASS checks=358620 errors=0 cycles=12073 78 s (about 124 min left)
+sweep.tcl: [20/60] 2026-12-05 14:39:13 E1_8x8_A_hotspot_k1.10_s1 PASS checks=490057 errors=0 cycles=14825 111 s (about 118 min left)
+sweep.tcl: building tb_mesh_b TB_MESH_N=8
+sweep.tcl: tb_mesh_b: built
+sweep.tcl: [21/60] 2026-12-05 14:41:49 E1_8x8_B_uniform_k0.30_s1 PASS checks=2914079 errors=0 cycles=12057 138 s (about 115 min left)
+sweep.tcl: [22/60] 2026-12-05 14:44:07 E1_8x8_B_uniform_k0.70_s1 PASS checks=3695416 errors=0 cycles=12074 218 s (about 114 min left)
+sweep.tcl: [23/60] 2026-12-05 14:47:45 E1_8x8_B_uniform_k1.00_s1 PASS checks=9982989 errors=0 cycles=40865 446 s (about 118 min left)
+sweep.tcl: [24/60] 2026-12-05 14:55:11 E1_8x8_B_transpose_k0.10_s1 PASS checks=2532965 errors=0 cycles=12061 84 s (about 112 min left)
+sweep.tcl: [25/60] 2026-12-05 14:56:34 E1_8x8_B_transpose_k0.60_s1 PASS checks=3518998 errors=0 cycles=12078 199 s (about 109 min left)
+sweep.tcl: [26/60] 2026-12-05 14:59:54 E1_8x8_B_transpose_k0.90_s1 PASS checks=4186840 errors=0 cycles=12411 264 s (about 108 min left)
+sweep.tcl: [27/60] 2026-12-05 15:04:18 E1_8x8_B_transpose_k1.20_s1 PASS checks=5819806 errors=0 cycles=17718 358 s (about 108 min left)
+sweep.tcl: [28/60] 2026-12-05 15:10:16 E1_8x8_B_bitcomp_k0.50_s1 PASS checks=2802836 errors=0 cycles=12079 140 s (about 103 min left)
+sweep.tcl: [29/60] 2026-12-05 15:12:36 E1_8x8_B_bitcomp_k0.80_s1 PASS checks=3078174 errors=0 cycles=12078 183 s (about 100 min left)
+sweep.tcl: [30/60] 2026-12-05 15:15:39 E1_8x8_B_bitcomp_k1.10_s1 PASS checks=4450252 errors=0 cycles=17482 257 s (about 98 min left)
+sweep.tcl: [31/60] 2026-12-05 15:19:56 E1_8x8_B_bitrot_k0.30_s1 PASS checks=3047848 errors=0 cycles=12056 129 s (about 93 min left)
+sweep.tcl: [32/60] 2026-12-05 15:22:05 E1_8x8_B_bitrot_k0.70_s1 PASS checks=4007783 errors=0 cycles=12058 210 s (about 90 min left)
+sweep.tcl: [33/60] 2026-12-05 15:25:35 E1_8x8_B_bitrot_k1.00_s1 PASS checks=5378467 errors=0 cycles=15410 286 s (about 88 min left)
+sweep.tcl: [34/60] 2026-12-05 15:30:21 E1_8x8_B_shuffle_k0.10_s1 PASS checks=2542666 errors=0 cycles=12044 78 s (about 84 min left)
+sweep.tcl: [35/60] 2026-12-05 15:31:39 E1_8x8_B_shuffle_k0.60_s1 PASS checks=3597937 errors=0 cycles=12056 183 s (about 80 min left)
+sweep.tcl: [36/60] 2026-12-05 15:34:42 E1_8x8_B_shuffle_k0.90_s1 PASS checks=4260100 errors=0 cycles=12178 235 s (about 77 min left)
+sweep.tcl: [37/60] 2026-12-05 15:38:37 E1_8x8_B_shuffle_k1.20_s1 PASS checks=6103553 errors=0 cycles=18408 331 s (about 76 min left)
+sweep.tcl: [38/60] 2026-12-05 15:44:08 E1_8x8_B_hotspot_k0.50_s1 PASS checks=2558109 errors=0 cycles=12066 84 s (about 71 min left)
+sweep.tcl: [39/60] 2026-12-05 15:45:33 E1_8x8_B_hotspot_k0.80_s1 PASS checks=2694188 errors=0 cycles=12073 101 s (about 67 min left)
+sweep.tcl: [40/60] 2026-12-05 15:47:13 E1_8x8_B_hotspot_k1.10_s1 PASS checks=3208702 errors=0 cycles=13972 134 s (about 63 min left)
+sweep.tcl: building tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_c: built
+sweep.tcl: [41/60] 2026-12-05 15:50:12 E1_8x8_C_uniform_k0.30_s1 PASS checks=3105777 errors=0 cycles=12057 138 s (about 60 min left)
+sweep.tcl: [42/60] 2026-12-05 15:52:30 E1_8x8_C_uniform_k0.70_s1 PASS checks=3888384 errors=0 cycles=12074 224 s (about 57 min left)
+sweep.tcl: [43/60] 2026-12-05 15:56:14 E1_8x8_C_uniform_k1.00_s1 PASS checks=8963997 errors=0 cycles=32733 410 s (about 55 min left)
+sweep.tcl: [44/60] 2026-12-05 16:03:05 E1_8x8_C_transpose_k0.10_s1 PASS checks=2724730 errors=0 cycles=12061 90 s (about 51 min left)
+sweep.tcl: [45/60] 2026-12-05 16:04:34 E1_8x8_C_transpose_k0.60_s1 PASS checks=3711632 errors=0 cycles=12078 205 s (about 48 min left)
+sweep.tcl: [46/60] 2026-12-05 16:07:59 E1_8x8_C_transpose_k0.90_s1 PASS checks=4408221 errors=0 cycles=12522 273 s (about 45 min left)
+sweep.tcl: [47/60] 2026-12-05 16:12:32 E1_8x8_C_transpose_k1.20_s1 PASS checks=6099496 errors=0 cycles=17710 373 s (about 43 min left)
+sweep.tcl: [48/60] 2026-12-05 16:18:45 E1_8x8_C_bitcomp_k0.50_s1 PASS checks=2994542 errors=0 cycles=12079 146 s (about 39 min left)
+sweep.tcl: [49/60] 2026-12-05 16:21:11 E1_8x8_C_bitcomp_k0.80_s1 PASS checks=3270194 errors=0 cycles=12078 191 s (about 36 min left)
+sweep.tcl: [50/60] 2026-12-05 16:24:21 E1_8x8_C_bitcomp_k1.10_s1 PASS checks=4334270 errors=0 cycles=15730 261 s (about 33 min left)
+sweep.tcl: [51/60] 2026-12-05 16:28:42 E1_8x8_C_bitrot_k0.30_s1 PASS checks=3239435 errors=0 cycles=12056 144 s (about 29 min left)
+sweep.tcl: [52/60] 2026-12-05 16:31:07 E1_8x8_C_bitrot_k0.70_s1 PASS checks=4199591 errors=0 cycles=12058 218 s (about 26 min left)
+sweep.tcl: [53/60] 2026-12-05 16:34:45 E1_8x8_C_bitrot_k1.00_s1 PASS checks=5625974 errors=0 cycles=15424 300 s (about 23 min left)
+sweep.tcl: [54/60] 2026-12-05 16:39:45 E1_8x8_C_shuffle_k0.10_s1 PASS checks=2734200 errors=0 cycles=12044 87 s (about 19 min left)
+sweep.tcl: [55/60] 2026-12-05 16:41:12 E1_8x8_C_shuffle_k0.60_s1 PASS checks=3790970 errors=0 cycles=12060 189 s (about 16 min left)
+sweep.tcl: [56/60] 2026-12-05 16:44:20 E1_8x8_C_shuffle_k0.90_s1 PASS checks=4465286 errors=0 cycles=12218 244 s (about 13 min left)
+sweep.tcl: [57/60] 2026-12-05 16:48:25 E1_8x8_C_shuffle_k1.20_s1 PASS checks=6376403 errors=0 cycles=18265 345 s (about 10 min left)
+sweep.tcl: [58/60] 2026-12-05 16:54:09 E1_8x8_C_hotspot_k0.50_s1 PASS checks=2749929 errors=0 cycles=12066 92 s (about 6 min left)
+sweep.tcl: [59/60] 2026-12-05 16:55:41 E1_8x8_C_hotspot_k0.80_s1 PASS checks=2886191 errors=0 cycles=12073 107 s (about 3 min left)
+sweep.tcl: [60/60] 2026-12-05 16:57:28 E1_8x8_C_hotspot_k1.10_s1 PASS checks=3413875 errors=0 cycles=13873 136 s (about 0 min left)
+sweep.tcl: 176 rows of every part merged into D:/noc_bypass/results/E1_8x8/E1_8x8.csv
+==================== sweep.tcl E1_8x8 (part 2 of 3) (run_ids matching E1_8x8_[ABC]_*): 60 points written, 0 not, 198 min ====================
+CSV: D:/noc_bypass/results/E1_8x8/E1_8x8.csv
+Log of every point: D:/noc_bypass/results/E1_8x8/sweep.part2.txt
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 16:59:48 2026...

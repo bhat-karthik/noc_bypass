@@ -1,0 +1,12 @@
+# E16: 6 points (written 12 Dec, not by make_sweeps.tcl; run with sweep.tcl -sweep E16 -jam -part k/4)
+# 16x16 past the knee: region-local 0.5 traffic at 1.2 of the knee, seeds 1-3, designs C
+# and D, both with design D's 163,840-cycle warm-up (D67) and a TRACE line every 4,096
+# cycles. E2_16x16 and E13 (2,000-cycle warm-up) at 1.2: B jammed in 3 of 3 seeds, C in
+# 1 of 3. B is not repeated: past its knee a longer warm-up only adds backlog.
+# Optional: last in run_1212b.bat (after E17), about 5 h a point.
+E16_16x16_D_region_k1.20_s1                  tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E16_16x16_D_region_k1.20_s2                  tb_mesh_d  -seed 2 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E16_16x16_D_region_k1.20_s3                  tb_mesh_d  -seed 3 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E16_16x16_C_region_k1.20_s1                  tb_mesh_c  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E16_16x16_C_region_k1.20_s2                  tb_mesh_c  -seed 2 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E16_16x16_C_region_k1.20_s3                  tb_mesh_c  -seed 3 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096

@@ -1,8 +1,9 @@
 # =============================================================================
 # File      sim/sweeps/make_sweeps.tcl                             Tracker: F60
 # Project   Demand-adaptive buffer reservation scheduler (MVE433P, RVCE)
-# Purpose   Writes the point lists (.sweep) of the experiments E0-E10 and of
-#           S06 from the experiment plan (tracker Section 9), for sweep.tcl.
+# Purpose   Writes the point lists (.sweep) of the experiments E0-E10 (E0 on
+#           4x4 and 8x8), E12, E12b and S06 from the experiment plan (tracker
+#           Section 9), for sweep.tcl.
 #           Each line is one PERF point: run_id, testbench, seed, defines and
 #           plusargs. Edit the settings below and run it again to change a
 #           sweep; sweep.tcl skips the points already in an experiment's CSV.
@@ -154,6 +155,22 @@ foreach pat {bitrot transpose shuffle} {
 }
 ms_write E0_4x4 $L
 
+# E0 on 8x8 ([1] Fig. 12: 8x8 saturation against 4x4): design B with E0_4x4's
+# best match (V = 4, single-flit packets, B_MAX 10, the testbench defaults), 11
+# rates 0.02-0.42; design A for reference up to 0.22, past its saturation.
+# Short runs (2,000-cycle warm-up): under these three patterns design B levels
+# off past its knee on 8x8 (E1_8x8), so every point drains.
+set L {}
+foreach pat {bitrot transpose shuffle} {
+  foreach r {0.02 0.06 0.10 0.14 0.18 0.22 0.26 0.30 0.34 0.38 0.42} {
+    if {$r <= 0.22} {
+      lappend L [ms_pt "E0_8x8_A_${pat}_p0.000_r$r" A 1 [list "TB_MESH_N=8"] [list "PATTERN=$pat" "RATE=$r" "PDATA=0.000"]]
+    }
+    lappend L [ms_pt "E0_8x8_B_${pat}_p0.000_b10_r$r" B 1 [list "TB_MESH_N=8"] [list "PATTERN=$pat" "RATE=$r" "PDATA=0.000"]]
+  }
+}
+ms_write E0_8x8 $L
+
 # ---------------------------------------------------------------- E1: does two-level scheduling beat BuffeRS?
 # A-D; uniform, transpose, bit complement, bit rotation, shuffle, hotspot;
 # V = 4; 10 fractions of each pattern's knee, denser near it; 2 seeds on
@@ -177,7 +194,10 @@ foreach n {4 8} {
 
 # ---------------------------------------------------------------- E2: does the gain grow with mesh size?
 # B-D; uniform, transpose, region-local 0.5; 5 fractions of the knee; 16x16
-# on VCS
+# on VCS. 16x16 region points take +TREGION=4 (D69): without it design B
+# draws region traffic from N/2 = 8 blocks and C and D from their 4x4
+# regions, so the designs would not see the same traffic (on 4x4 and 8x8
+# the two sizes agree)
 foreach grp {{4 8} {16}} {
   set L {}
   foreach n $grp {
@@ -188,6 +208,7 @@ foreach grp {{4 8} {16}} {
         foreach f [ms_top {0.20 0.50 0.80 1.00 1.20} $n $d] {
           set plus [list "PATTERN=$pat" [ms_rate $kn $f]]
           if {$pat eq "region"} { lappend plus "PLOCAL=0.5" }
+          if {$pat eq "region" && $n == 16} { lappend plus "TREGION=4" }
           lappend L [ms_pt "E2_${n}x${n}_${d}_${pat}_k$f" $d 1 [ms_nd $n $d] $plus]
         }
       }
@@ -310,6 +331,15 @@ foreach c $cfgs {
     }
   }
 }
+# D69: the reg2 region rows above also shrink the traffic's blocks to 2x2 (the
+# testbench gives C and D region traffic from the scheduler's REGION_N), so
+# they change the traffic as well as the scheduler; reg2t4 keeps the traffic
+# at the base configuration's 4x4 blocks (+TREGION=4)
+set kn [ms_knee 8 4 0.333 region 0.50]
+foreach f {0.40 0.70 0.95} {
+  lappend L [ms_pt "E8_D_reg2t4_region_k$f" D 1 [concat [ms_n 8] [list "TB_EPOCH=32768" "TB_REGION_N=2"]] \
+               [list "PATTERN=region" [ms_rate $kn $f] "PLOCAL=0.5" "TREGION=4"]]
+}
 ms_write E8 $L
 
 # ---------------------------------------------------------------- E9: do the guarantees hold in practice?
@@ -342,6 +372,82 @@ foreach d {B D} {
   }
 }
 ms_write E10 $L
+
+# ---------------------------------------------------------------- E12: is the mesh stable in long runs at high load?
+# B-D; 8x8; uniform and region-local 0.5 and 0.75; 0.9, 1.0 and 1.1 of each
+# pattern's knee; every design warms up for design D's five epochs (163,840
+# cycles, D67), so a cycle of waiting packets has the same time to jam the
+# mesh in every design. A TRACE line every 4,096 cycles shows the delivered
+# packets over the whole run. +DRAIN=20000: a point that jams, or that is
+# saturated with a long backlog, fails "not drained"; its log still holds the
+# trace. Seed 1 (a second seed once the first map is in).
+set L {}
+foreach pat {uniform region0.50 region0.75} {
+  if {$pat eq "uniform"} {
+    set kn [ms_knee 8 4 0.333 uniform]
+    set tp [list "PATTERN=uniform"]
+  } else {
+    set p [string range $pat 6 end]
+    set kn [ms_knee 8 4 0.333 region $p]
+    set tp [list "PATTERN=region" "PLOCAL=$p"]
+  }
+  foreach f {0.90 1.00 1.10} {
+    foreach d {B C D} {
+      lappend L [ms_pt "E12_${d}_${pat}_k$f" $d 1 [ms_nd 8 $d] \
+        [concat $tp [list [ms_rate $kn $f] "WARMUP=163840" "DRAIN=20000" "TRACE=4096"]]]
+    }
+  }
+}
+ms_write E12 $L
+
+# ---------------------------------------------------------------- E12b: E12's map, repeated and widened
+# The same settings as E12 (163,840-cycle warm-up for every design, TRACE,
+# +DRAIN=20000). Seeds 2 and 3 where E12's seed 1 separated the designs
+# (region-local 0.5 at 1.0 of its knee; 0.75 at 1.0 and 1.1); and, seed 1,
+# region-local 0.5 at 1.05, and 0.25 and 0.9 at 1.0 of their knees, to find
+# the edges of the locality range where the designs differ.
+set L {}
+foreach {p f s} {0.50 1.00 2  0.75 1.00 2  0.75 1.10 2  0.50 1.00 3  0.75 1.00 3  0.75 1.10 3
+                 0.50 1.05 1  0.25 1.00 1  0.90 1.00 1} {
+  set kn [ms_knee 8 4 0.333 region $p]
+  foreach d {B C D} {
+    lappend L [ms_pt "E12b_${d}_region${p}_k${f}_s$s" $d $s [ms_nd 8 $d] \
+      [list "PATTERN=region" "PLOCAL=$p" [ms_rate $kn $f] "WARMUP=163840" "DRAIN=20000" "TRACE=4096"]]
+  }
+}
+ms_write E12b $L
+
+# ---------------------------------------------------------------- E13: does the gap past the knee grow with mesh size?
+# B and C under E2's region-local 0.5 traffic (same plusargs; 16x16 with
+# +TREGION=4, D69; default warm-up, window and +DRAIN) at 1.1, 1.2 and 1.4 of
+# the knee, seeds 1-3, on 4x4, 8x8 and 16x16. E2 already has 1.2 with seed 1
+# (16x16: B jams with 72 % of the offered load accepted, C drains at 57
+# cycles; 8x8: both collapse, B 15 % and C 23 %; 4x4: alike), so that point
+# is left out. D is left out: on 16x16 it warms up for five epochs of 2^18
+# cycles (about 13 h a point in xsim). Rows of four points alternate
+# B C B C / C B C B, so -part k/4 on one mesh gives every window two B and
+# two C points (a B jam runs to +DRAIN, about 80 minutes on 16x16; a C point
+# that drains, about 20).
+set L {}
+foreach n {4 8 16} {
+  set kn [ms_knee $n 4 0.333 region 0.50]
+  set cs {}
+  foreach f {1.10 1.20 1.40} {
+    foreach s {1 2 3} { if {!($f eq "1.20" && $s == 1)} { lappend cs [list $f $s] } }
+  }
+  set row 0
+  foreach {ca cb} $cs {
+    set order [expr {$row % 2 == 0 ? {B a C a B b C b} : {C a B a C b B b}}]
+    foreach {d w} $order {
+      lassign [expr {$w eq "a" ? $ca : $cb}] f s
+      set plus [list "PATTERN=region" [ms_rate $kn $f] "PLOCAL=0.5"]
+      if {$n == 16} { lappend plus "TREGION=4" }
+      lappend L [ms_pt "E13_${n}x${n}_${d}_region_k${f}_s$s" $d $s [ms_nd $n $d] $plus]
+    }
+    incr row
+  }
+}
+ms_write E13 $L
 
 # ---------------------------------------------------------------- S06: do the simulators agree?
 # short points on every design (4x4): the same CSV rows on every simulator

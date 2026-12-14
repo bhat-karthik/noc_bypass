@@ -1,0 +1,59 @@
+Power Unit: W
+PDB Frame : /stim#0/frame#0
+-------------------------------------------------------------------------------------------------------------------------------
+Cells Pct_cells     Leakage    Internal   Switching       Total Lvl Instance                                                   
+-------------------------------------------------------------------------------------------------------------------------------
+36183   100.00% 3.02031e-06 3.21703e-03 1.56522e-04 3.37657e-03   0 /syn_tile_a_v4                                             
+36183   100.00% 3.02031e-06 3.21703e-03 1.45150e-04 3.36520e-03   1 /syn_tile_a_v4/u_tile                                      
+30221    83.52% 2.51440e-06 2.68526e-03 1.35486e-04 2.82326e-03   2 /syn_tile_a_v4/u_tile/u_router                             
+ 5040    13.93% 4.38328e-07 4.75853e-04 8.58255e-06 4.84874e-04   3 /syn_tile_a_v4/u_tile/u_router/g_port[1].u_in              
+ 1090     3.01% 9.86680e-08 1.10334e-04 2.10261e-06 1.12536e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[1].u_in/g_vc[0].u_buf
+ 1094     3.02% 9.88687e-08 1.08351e-04 1.40666e-06 1.09856e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[1].u_in/g_vc[1].u_buf
+ 1094     3.02% 9.88337e-08 1.06480e-04 7.66680e-07 1.07345e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[1].u_in/g_vc[2].u_buf
+ 1094     3.02% 9.88986e-08 1.05594e-04 4.40617e-07 1.06134e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[1].u_in/g_vc[3].u_buf
+   27     0.07% 8.56425e-10 3.48575e-07 1.06852e-07 4.56284e-07   4 /syn_tile_a_v4/u_tile/u_router/g_port[1].u_in/u_rc         
+ 5041    13.93% 4.36403e-07 4.74590e-04 8.45141e-06 4.83478e-04   3 /syn_tile_a_v4/u_tile/u_router/g_port[2].u_in              
+ 1090     3.01% 9.86776e-08 1.10100e-04 2.08949e-06 1.12288e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[2].u_in/g_vc[0].u_buf
+ 1094     3.02% 9.87906e-08 1.07836e-04 1.31082e-06 1.09246e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[2].u_in/g_vc[1].u_buf
+ 1094     3.02% 9.88461e-08 1.06270e-04 7.65847e-07 1.07135e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[2].u_in/g_vc[2].u_buf
+ 1094     3.02% 9.88034e-08 1.05320e-04 4.23021e-07 1.05841e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[2].u_in/g_vc[3].u_buf
+   27     0.07% 8.55711e-10 3.48859e-07 1.06793e-07 4.56508e-07   4 /syn_tile_a_v4/u_tile/u_router/g_port[2].u_in/u_rc         
+ 5040    13.93% 4.38299e-07 4.69095e-04 7.80786e-06 4.77342e-04   3 /syn_tile_a_v4/u_tile/u_router/g_port[0].u_in              
+ 1090     3.01% 9.87048e-08 1.09217e-04 2.05898e-06 1.11375e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[0].u_in/g_vc[0].u_buf
+ 1094     3.02% 9.87649e-08 1.06798e-04 1.21435e-06 1.08111e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[0].u_in/g_vc[1].u_buf
+ 1094     3.02% 9.87757e-08 1.05205e-04 6.67143e-07 1.05971e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[0].u_in/g_vc[2].u_buf
+ 1094     3.02% 9.88860e-08 1.04394e-04 3.74997e-07 1.04867e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[0].u_in/g_vc[3].u_buf
+   27     0.07% 8.51606e-10 3.43325e-07 1.05040e-07 4.49217e-07   4 /syn_tile_a_v4/u_tile/u_router/g_port[0].u_in/u_rc         
+ 5040    13.93% 4.37794e-07 4.66816e-04 7.43755e-06 4.74691e-04   3 /syn_tile_a_v4/u_tile/u_router/g_port[3].u_in              
+ 1090     3.01% 9.86908e-08 1.08785e-04 1.99568e-06 1.10879e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[3].u_in/g_vc[0].u_buf
+ 1094     3.02% 9.88007e-08 1.06683e-04 1.26368e-06 1.08045e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[3].u_in/g_vc[1].u_buf
+ 1094     3.02% 9.88708e-08 1.05008e-04 6.75444e-07 1.05782e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[3].u_in/g_vc[2].u_buf
+ 1094     3.02% 9.88314e-08 1.03950e-04 3.23026e-07 1.04372e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[3].u_in/g_vc[3].u_buf
+   27     0.07% 8.60499e-10 3.45787e-07 1.08726e-07 4.55373e-07   4 /syn_tile_a_v4/u_tile/u_router/g_port[3].u_in/u_rc         
+ 5056    13.97% 4.35542e-07 4.39718e-04 3.86292e-06 4.44016e-04   3 /syn_tile_a_v4/u_tile/u_router/g_port[4].u_in              
+ 1098     3.03% 9.88388e-08 1.03161e-04 1.48369e-06 1.04744e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[4].u_in/g_vc[0].u_buf
+ 1098     3.03% 9.88006e-08 1.00252e-04 4.81464e-07 1.00832e-04   4 /syn_tile_a_v4/u_tile/u_router/g_port[4].u_in/g_vc[1].u_buf
+ 1098     3.03% 9.89650e-08 9.92825e-05 1.60200e-07 9.95416e-05   4 /syn_tile_a_v4/u_tile/u_router/g_port[4].u_in/g_vc[2].u_buf
+ 1098     3.03% 9.90711e-08 9.92780e-05 1.35192e-07 9.95123e-05   4 /syn_tile_a_v4/u_tile/u_router/g_port[4].u_in/g_vc[3].u_buf
+   27     0.07% 8.59428e-10 3.12235e-07 9.69183e-08 4.10012e-07   4 /syn_tile_a_v4/u_tile/u_router/g_port[4].u_in/u_rc         
+ 2678     7.40% 1.77790e-07 1.52309e-04 1.11954e-05 1.63682e-04   3 /syn_tile_a_v4/u_tile/u_router/u_xb                        
+  232     0.64% 2.05918e-08 4.22128e-05 2.13240e-05 6.35574e-05   3 /syn_tile_a_v4/u_tile/u_router/g_port[0].u_out             
+  233     0.64% 2.06104e-08 4.16098e-05 2.08443e-05 6.24747e-05   3 /syn_tile_a_v4/u_tile/u_router/g_port[2].u_out             
+  233     0.64% 2.06036e-08 3.99124e-05 1.88560e-05 5.87890e-05   3 /syn_tile_a_v4/u_tile/u_router/g_port[1].u_out             
+  233     0.64% 2.06016e-08 3.97581e-05 1.86628e-05 5.84416e-05   3 /syn_tile_a_v4/u_tile/u_router/g_port[3].u_out             
+  235     0.65% 2.42564e-08 3.08409e-05 5.72932e-06 3.65945e-05   3 /syn_tile_a_v4/u_tile/u_router/g_port[4].u_out             
+ 1160     3.21% 4.35782e-08 1.25415e-05 2.73165e-06 1.53167e-05   3 /syn_tile_a_v4/u_tile/u_router/u_sa                        
+   35     0.10% 1.44896e-09 1.00713e-06 7.75658e-08 1.08615e-06   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_out[1].u_arb         
+   34     0.09% 1.37932e-09 9.92584e-07 7.87588e-08 1.07272e-06   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_out[0].u_arb         
+   35     0.10% 1.44006e-09 9.57803e-07 6.07058e-08 1.01995e-06   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_out[3].u_arb         
+   34     0.09% 1.41042e-09 9.57300e-07 5.80451e-08 1.01676e-06   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_out[2].u_arb         
+   18     0.05% 8.90720e-10 7.87314e-07 1.02480e-07 8.90685e-07   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_in[1].u_arb          
+   35     0.10% 1.44679e-09 8.47992e-07 2.70487e-08 8.76487e-07   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_out[4].u_arb         
+   19     0.05% 9.31279e-10 7.86978e-07 8.06082e-08 8.68517e-07   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_in[2].u_arb          
+   19     0.05% 9.37206e-10 7.52513e-07 6.74538e-08 8.20904e-07   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_in[0].u_arb          
+   19     0.05% 9.40834e-10 7.24011e-07 5.56906e-08 7.80642e-07   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_in[3].u_arb          
+   19     0.05% 9.33375e-10 6.16017e-07 1.93954e-08 6.36345e-07   4 /syn_tile_a_v4/u_tile/u_router/u_sa/g_in[4].u_arb          
+ 5962    16.48% 5.05913e-07 5.31769e-04 9.66432e-06 5.41939e-04   2 /syn_tile_a_v4/u_tile/u_ni                                 
+ 5703    15.76% 4.83603e-07 5.04362e-04 7.76290e-06 5.12609e-04   3 /syn_tile_a_v4/u_tile/u_ni/u_ej                            
+  227     0.63% 2.01989e-08 2.50836e-05 1.54472e-06 2.66485e-05   3 /syn_tile_a_v4/u_tile/u_ni/u_inj                           
+-------------------------------------------------------------------------------------------------------------------------------

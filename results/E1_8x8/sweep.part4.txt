@@ -1,0 +1,9 @@
+2026-12-06 19:31:22 E1_8x8_D_transpose_k0.10_s1 PASS checks=38982404 errors=0 cycles=173916 1145 s
+2026-12-06 19:50:27 E1_8x8_D_bitcomp_k0.50_s1 PASS checks=42869770 errors=0 cycles=173916 1720 s
+2026-12-06 20:19:07 E1_8x8_D_bitrot_k0.80_s1 PASS checks=63862033 errors=0 cycles=173899 3275 s
+2026-12-06 21:13:42 E1_8x8_D_hotspot_k0.10_s1 PASS checks=36740167 errors=0 cycles=173897 791 s
+2026-12-06 23:16:42 E1_8x8_D_transpose_k0.30_s1 PASS checks=44718831 errors=0 cycles=173924 1723 s
+2026-12-06 23:45:26 E1_8x8_D_bitcomp_k0.60_s1 PASS checks=44217268 errors=0 cycles=173920 1918 s
+2026-12-07 00:17:23 E1_8x8_D_bitrot_k0.70_s1 PASS checks=60383490 errors=0 cycles=173900 2649 s
+2026-12-07 01:01:32 E1_8x8_D_hotspot_k0.30_s1 PASS checks=38030402 errors=0 cycles=173900 938 s
+2026-12-08 20:19:55 E1_8x8_D_bitrot_k0.85_s1 PASS checks=65604119 errors=0 cycles=173920 2978 s

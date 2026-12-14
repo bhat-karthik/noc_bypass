@@ -1,0 +1,30 @@
+D:\noc_bypass>vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E12b -part 2/4
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec  6 11:44:47 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E12b (part 2 of 4): 27 points in the sweep, 0 already done, 7 to run here
+sweep.tcl: building tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_c: up to date
+sweep.tcl: [1/7] 2026-12-06 11:44:49 E12b_C_region0.50_k1.00_s2 FAIL checks=54081906 errors=2 cycles=- 2342 s (about 234 min left)
+sweep.tcl: building tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_d: up to date
+sweep.tcl: [2/7] 2026-12-06 12:23:51 E12b_D_region0.75_k1.00_s2 PASS checks=85147493 errors=0 cycles=184253 5122 s (about 310 min left)
+sweep.tcl: building tb_mesh_b TB_MESH_N=8
+sweep.tcl: tb_mesh_b: up to date
+sweep.tcl: [3/7] 2026-12-06 13:49:12 E12b_B_region0.50_k1.00_s3 FAIL checks=46820641 errors=2 cycles=- 1824 s (about 206 min left)
+sweep.tcl: [4/7] 2026-12-06 14:19:36 E12b_C_region0.75_k1.00_s3 PASS checks=84666863 errors=0 cycles=181434 4697 s (about 174 min left)
+sweep.tcl: [5/7] 2026-12-06 15:37:53 E12b_D_region0.75_k1.10_s3 FAIL checks=84848549 errors=2 cycles=- 5059 s (about 126 min left)
+sweep.tcl: [6/7] 2026-12-06 17:02:13 E12b_B_region0.25_k1.00_s1 FAIL checks=45144587 errors=2 cycles=- 1793 s (about 57 min left)
+sweep.tcl: [7/7] 2026-12-06 17:32:06 E12b_C_region0.90_k1.00_s1 PASS checks=95173051 errors=0 cycles=190368 3925 s (about 0 min left)
+sweep.tcl: 6 rows of every part merged into D:/noc_bypass/results/E12b/E12b.csv
+==================== sweep.tcl E12b (part 2 of 4): 3 points written, 4 not, 413 min ====================
+CSV: D:/noc_bypass/results/E12b/E12b.csv
+Log of every point: D:/noc_bypass/results/E12b/sweep.part2.txt
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 18:37:33 2026...

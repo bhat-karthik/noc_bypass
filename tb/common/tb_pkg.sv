@@ -19,6 +19,9 @@
 // One result line per run, for the run log and for scripts:
 //   RESULT <test> PASS checks=<n> errors=0 seed=<s>
 //   RESULT <test> FAIL checks=<n> errors=<e> seed=<s>
+//   RESULT <test> JAM checks=<n> errors=0 seed=<s>
+// JAM only from PERF with +JAM_OK=1 (D68): the point did not empty in time
+// (a deadlock or a backlog past +DRAIN) and still wrote its CSV row.
 // A run with zero checks fails: a test that checks nothing proves nothing.
 // -----------------------------------------------------------------------------
 // Why our own random generator
@@ -38,6 +41,7 @@ package tb_pkg;
   // ---------------------------------------------------------------------------
   longint unsigned n_checks  = 0;
   longint unsigned n_errors  = 0;
+  bit              jammed    = 1'b0; // PERF with +JAM_OK: did not empty (D68)
   longint unsigned max_print = 20;
   longint unsigned seed      = 1;
   string           test_id   = "";
@@ -127,7 +131,13 @@ package tb_pkg;
 
   task automatic finish();
     string verdict;
-    verdict = (n_errors == 0 && n_checks != 0) ? "PASS" : "FAIL";
+    // if, not ?: between literals of different lengths, which pads the
+    // shorter one and prints differently on each simulator
+    verdict = "FAIL";
+    if (n_errors == 0 && n_checks != 0) begin
+      if (jammed) verdict = "JAM";
+      else        verdict = "PASS";
+    end
     $display("%s", LINE);
     $display("RESULT %s %s checks=%0d errors=%0d seed=%0d", test_id, verdict, n_checks, n_errors, seed);
     $display("%s", LINE);

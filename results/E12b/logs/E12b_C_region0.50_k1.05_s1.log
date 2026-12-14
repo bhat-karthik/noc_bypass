@@ -1,0 +1,78 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec  6 15:50:19 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_c_snap/xsim_script.tcl
+# xsim {tb_mesh_c_snap} -testplusarg SEED=1 -testplusarg RUNID=E12b_C_region0.50_k1.05_s1 -testplusarg TEST=PERF -testplusarg PATTERN=region -testplusarg PLOCAL=0.50 -testplusarg RATE=0.17325 -testplusarg WARMUP=163840 -testplusarg DRAIN=20000 -testplusarg TRACE=4096 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   TL01-TL06  mesh 8x8, 4 VC, adaptive routing, design C, 4x4 regions, k_L 4 from reset, epoch 32768, B_MAX 10, TIGHT subslots of 34 (local 18) cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E12b_C_region0.50_k1.05_s1: region at 0.1732 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E12b_C_region0.50_k1.05_s1,4096,43663,71.47,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,8192,25152,396.99,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,12288,13134,2997.25,4,0.5186
+TRACE,E12b_C_region0.50_k1.05_s1,16384,12025,6150.42,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,20480,10068,9220.43,4,0.5149
+TRACE,E12b_C_region0.50_k1.05_s1,24576,25462,11526.67,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,28672,14371,13639.16,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,32768,14156,16812.20,4,0.5132
+TRACE,E12b_C_region0.50_k1.05_s1,36864,13628,19393.76,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,40960,13778,22128.30,4,0.5203
+TRACE,E12b_C_region0.50_k1.05_s1,45056,11948,25081.09,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,49152,15192,28185.67,4,0.5383
+TRACE,E12b_C_region0.50_k1.05_s1,53248,17137,30847.86,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,57344,10583,33791.23,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,61440,15361,36426.23,4,0.5256
+TRACE,E12b_C_region0.50_k1.05_s1,65536,13698,39098.56,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,69632,15306,42319.42,4,0.5330
+TRACE,E12b_C_region0.50_k1.05_s1,73728,12864,44808.87,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,77824,13076,47725.73,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,81920,16002,50098.22,4,0.5310
+TRACE,E12b_C_region0.50_k1.05_s1,86016,12572,53000.95,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,90112,11586,56270.81,4,0.5276
+TRACE,E12b_C_region0.50_k1.05_s1,94208,12294,59044.66,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,98304,16134,61998.06,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,102400,19082,64239.30,4,0.5364
+TRACE,E12b_C_region0.50_k1.05_s1,106496,12359,67519.49,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,110592,10545,70529.87,4,0.5222
+TRACE,E12b_C_region0.50_k1.05_s1,114688,16933,72959.12,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,118784,18643,75113.76,4,0.5112
+TRACE,E12b_C_region0.50_k1.05_s1,122880,11837,78184.27,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,126976,10926,81615.01,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,131072,14281,84068.18,4,0.5168
+TRACE,E12b_C_region0.50_k1.05_s1,135168,11838,86622.04,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,139264,11036,89699.84,4,0.5166
+TRACE,E12b_C_region0.50_k1.05_s1,143360,10459,92913.80,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,147456,11537,96340.49,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,151552,12591,99690.09,4,0.5115
+TRACE,E12b_C_region0.50_k1.05_s1,155648,13302,101936.28,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,159744,16252,104435.89,4,0.5220
+TRACE,E12b_C_region0.50_k1.05_s1,163840,14722,107431.00,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,167936,13125,109794.05,4,0.5366
+TRACE,E12b_C_region0.50_k1.05_s1,172032,6455,112713.11,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,176128,7741,116587.69,4,0.5095
+TRACE,E12b_C_region0.50_k1.05_s1,180224,12164,119846.48,4,0.5273
+TRACE,E12b_C_region0.50_k1.05_s1,184320,9599,123231.48,4,0.5400
+TRACE,E12b_C_region0.50_k1.05_s1,188416,22642,125238.48,4,0.5312
+TRACE,E12b_C_region0.50_k1.05_s1,192512,17724,126523.29,4,0.5095
+ERROR  [1938475000] PERF: PERF: not drained after 20000 cycles
+ERROR  [1938475000] PERF: PERF: stopping the run, the network did not empty
+==========================================================================
+RESULT PERF FAIL checks=55231801 errors=2 seed=1
+==========================================================================
+Fatal: PERF failed
+Time: 1938475 ns  Iteration: 0  Process: /tb_pkg/finish  Scope: tb_pkg.finish  File: D:/noc_bypass/tb/common/tb_pkg.sv Line: 135
+$finish called at time : 1938475 ns
+run: Time (s): cpu = 00:00:03 ; elapsed = 00:40:12 . Memory (MB): peak = 290.789 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 857400 KB (Peak: 857400 KB), Simulation CPU Usage: 2387687 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec  6 16:30:33 2026...

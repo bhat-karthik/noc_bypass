@@ -1,0 +1,10 @@
+2026-12-08 00:38:37 E8_D_ep8192_region_k0.70 PASS checks=17806964 errors=0 cycles=51041 1052 s
+2026-12-08 00:56:09 E8_D_ep32768_region_k0.70 PASS checks=60684200 errors=0 cycles=173916 3574 s
+2026-12-08 01:56:31 E8_D_ep131072_region_k0.70 PASS checks=232254126 errors=0 cycles=665433 12794 s
+2026-12-08 05:30:22 E8_D_kmax31_region_k0.70 PASS checks=60684200 errors=0 cycles=173916 3200 s
+2026-12-08 06:24:19 E8_D_bmax5_region_k0.70 PASS checks=61002703 errors=0 cycles=173916 3228 s
+2026-12-08 07:18:13 E8_D_ep8192_region_k0.40 PASS checks=14724283 errors=0 cycles=51017 676 s
+2026-12-08 07:29:29 E8_D_ep32768_region_k0.40 PASS checks=50212432 errors=0 cycles=173918 2276 s
+2026-12-08 08:07:25 E8_D_ep131072_region_k0.40 PASS checks=192160259 errors=0 cycles=665423 7428 s
+2026-12-08 10:11:13 E8_D_kmax31_region_k0.40 PASS checks=50212432 errors=0 cycles=173918 1611 s
+2026-12-08 10:38:04 E8_D_bmax5_region_k0.40 PASS checks=50529283 errors=0 cycles=173918 1602 s

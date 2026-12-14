@@ -44,6 +44,7 @@ package stats_pkg;
   longint unsigned flow_sum [int];
   longint unsigned flow_cnt [int];
   longint unsigned tr_pkts, tr_lat;           // every delivery since trace_take (PERF's +TRACE, B8)
+  bit              jam;                       // the point did not empty (PERF +JAM_OK, D68): sat is 2
 
   // ---------------------------------------------------------------- window
   function automatic void reset(int nodes);
@@ -67,6 +68,7 @@ package stats_pkg;
     flow_cnt.delete();
     tr_pkts   = 0;
     tr_lat    = 0;
+    jam       = 1'b0;
   endfunction
 
   // the deliveries and their summed latency since the last call (+TRACE)
@@ -214,6 +216,14 @@ package stats_pkg;
     return thr_acc() < 0.95 * thr_off();
   endfunction
 
+  // The CSV's sat column: 1 when saturated, 2 when the point did not empty
+  // (D68: its latency columns then cover only the packets delivered)
+  function automatic int sat_col();
+    if (jam) return 2;
+    if (saturated()) return 1;
+    return 0;
+  endfunction
+
   // Bypass share (M07)
   function automatic real byp_pkt();
     if (delivered_pkts() == 0) return 0.0;
@@ -249,7 +259,7 @@ package stats_pkg;
                      run_id, dsg, n, v, pat, p_data, b_max_s, t_mode_s, policy_s, epoch_s, rate, seed,
                      lat_avg(), lat_pct(0.50), lat_pct(0.99), lat_max, thr_off(), thr_acc(), byp_cols(),
                      jain(), lat_flow_max(), stalls, t_stall, delivered_pkts(),
-                     saturated(), cycles);
+                     sat_col(), cycles);
   endfunction
 
 endpackage

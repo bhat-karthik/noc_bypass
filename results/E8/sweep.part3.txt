@@ -1,0 +1,10 @@
+2026-12-07 18:41:05 E8_D_ep16384_uniform_k0.70 PASS checks=29530294 errors=0 cycles=92002 2395 s
+2026-12-07 19:22:01 E8_D_ep65536_uniform_k0.70 PASS checks=108457736 errors=0 cycles=337755 7730 s
+2026-12-07 21:31:35 E8_D_kmax7_uniform_k0.70 PASS checks=55838359 errors=0 cycles=173911 3657 s
+2026-12-07 22:33:18 E8_D_reg2_uniform_k0.70 PASS checks=56260672 errors=0 cycles=173913 3441 s
+2026-12-07 23:31:23 E8_D_bmax15_uniform_k0.70 PASS checks=55634266 errors=0 cycles=173913 3525 s
+2026-12-08 00:30:15 E8_D_ep16384_uniform_k0.40 PASS checks=25060075 errors=0 cycles=91994 1293 s
+2026-12-08 00:51:48 E8_D_ep65536_uniform_k0.40 PASS checks=92022883 errors=0 cycles=337746 4779 s
+2026-12-08 02:11:27 E8_D_kmax7_uniform_k0.40 PASS checks=47378381 errors=0 cycles=173918 2356 s
+2026-12-08 02:50:43 E8_D_reg2_uniform_k0.40 PASS checks=47795894 errors=0 cycles=173918 2244 s
+2026-12-08 03:28:08 E8_D_bmax15_uniform_k0.40 PASS checks=47176633 errors=0 cycles=173918 2206 s

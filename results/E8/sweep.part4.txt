@@ -1,0 +1,13 @@
+2026-12-07 16:56:32 E8_D_ep16384_region_k0.70 PASS checks=32107439 errors=0 cycles=91991 7492 s
+2026-12-07 19:02:30 E8_D_ep65536_region_k0.70 PASS checks=117872833 errors=0 cycles=337756 8232 s
+2026-12-07 21:20:26 E8_D_kmax7_region_k0.70 PASS checks=60684200 errors=0 cycles=173916 3814 s
+2026-12-07 22:24:45 E8_D_reg2_region_k0.70 PASS checks=60951801 errors=0 cycles=173908 2637 s
+2026-12-07 23:09:20 E8_D_bmax15_region_k0.70 PASS checks=60430467 errors=0 cycles=173916 2798 s
+2026-12-07 23:56:04 E8_D_ep16384_region_k0.40 PASS checks=26564749 errors=0 cycles=91996 1288 s
+2026-12-08 00:17:32 E8_D_ep65536_region_k0.40 PASS checks=97532088 errors=0 cycles=337752 3944 s
+2026-12-08 01:23:16 E8_D_kmax7_region_k0.40 PASS checks=50212432 errors=0 cycles=173918 1960 s
+2026-12-08 01:55:56 E8_D_reg2_region_k0.40 PASS checks=50478445 errors=0 cycles=173914 1763 s
+2026-12-08 02:25:18 E8_D_bmax15_region_k0.40 PASS checks=49959472 errors=0 cycles=173918 1984 s
+2026-12-09 23:13:37 E8_D_kmax7_region_k0.95 PASS checks=69456203 errors=0 cycles=173916 3308 s
+2026-12-10 00:09:19 E8_D_reg2_region_k0.95 PASS checks=69707992 errors=0 cycles=173920 2815 s
+2026-12-10 00:56:48 E8_D_bmax15_region_k0.95 PASS checks=69195963 errors=0 cycles=173924 3280 s

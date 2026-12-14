@@ -171,7 +171,7 @@ proc xl_build {top defs {force 0}} {
 }
 
 # One simulation of a built snapshot. plus: plusargs without the '+'.
-# Returns a dict: verdict (PASS, FAIL or NONE), checks, errors, cycles,
+# Returns a dict: verdict (PASS, FAIL, JAM or NONE), checks, errors, cycles,
 # secs, log, csv (the run's CSV lines, header first), trace (its TRACE
 # lines, PERF's +TRACE time series, header first)
 proc xl_sim {work top plus logname} {
@@ -187,7 +187,7 @@ proc xl_sim {work top plus logname} {
   if {[file exists $logname]} { set txt [xl_slurp $logname] }
   cd $old
   set r [dict create verdict NONE checks - errors - cycles - secs $secs log [file join $work $logname] csv {} trace {}]
-  if {[regexp {RESULT\s+\S+\s+(PASS|FAIL)\s+checks=(\d+)\s+errors=(\d+)} $txt -> v c e]} {
+  if {[regexp {RESULT\s+\S+\s+(PASS|FAIL|JAM)\s+checks=(\d+)\s+errors=(\d+)} $txt -> v c e]} {
     dict set r verdict $v
     dict set r checks $c
     dict set r errors $e

@@ -1,0 +1,6 @@
+2026-12-05 14:52:38 E9_B_hotspot_k0.50_s1 PASS checks=42843667 errors=0 cycles=202058 1082 s
+2026-12-05 15:10:40 E9_B_hotspot_k0.90_s1 PASS checks=45816347 errors=0 cycles=202056 1376 s
+2026-12-05 15:34:14 E9_C_hotspot_k0.50_s1 PASS checks=46049738 errors=0 cycles=202058 1176 s
+2026-12-05 15:53:49 E9_C_hotspot_k0.90_s1 PASS checks=49026878 errors=0 cycles=202056 1423 s
+2026-12-05 16:18:08 E9_D_hotspot_k0.50_s1 PASS checks=82124608 errors=0 cycles=363895 2310 s
+2026-12-05 16:56:39 E9_D_hotspot_k0.90_s1 PASS checks=87502582 errors=0 cycles=363903 2260 s

@@ -1,0 +1,7 @@
+2026-12-05 20:23:20 E12_C_uniform_k0.90 PASS checks=61809595 errors=0 cycles=173927 3873 s
+2026-12-05 21:27:53 E12_D_uniform_k1.00 FAIL checks=47775029 errors=2 cycles=- 2007 s
+2026-12-05 22:01:20 E12_B_region0.50_k0.90 PASS checks=65083395 errors=0 cycles=173923 3820 s
+2026-12-05 23:05:00 E12_C_region0.50_k1.00 PASS checks=71467581 errors=0 cycles=173960 4297 s
+2026-12-06 00:16:37 E12_D_region0.50_k1.10 FAIL checks=51824230 errors=2 cycles=- 2198 s
+2026-12-06 00:53:15 E12_B_region0.75_k1.00 FAIL checks=71385452 errors=2 cycles=- 3348 s
+2026-12-06 01:49:04 E12_C_region0.75_k1.10 FAIL checks=86499243 errors=2 cycles=- 4283 s

@@ -1,0 +1,75 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec 13 00:03:24 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_b_snap/xsim_script.tcl
+# xsim {tb_mesh_b_snap} -testplusarg SEED=1 -testplusarg RUNID=E14_16x16_B_region_k0.95 -testplusarg TEST=PERF -testplusarg PATTERN=region -testplusarg RATE=0.07838 -testplusarg PLOCAL=0.5 -testplusarg TREGION=4 -testplusarg WARMUP=163840 -testplusarg TRACE=4096 -testplusarg JAM_OK=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   BP01-BP10  mesh 16x16, 4 VC, adaptive routing, design B, B_MAX 10, TIGHT subslots of 66 cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E14_16x16_B_region_k0.95: region at 0.0784 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E14_16x16_B_region_k0.95,4096,80850,38.33,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,8192,82277,38.33,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,12288,82398,38.32,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,16384,82204,38.72,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,20480,81962,38.41,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,24576,82421,38.39,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,28672,82088,38.56,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,32768,82344,38.38,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,36864,82290,38.47,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,40960,82131,38.53,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,45056,82343,38.53,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,49152,82372,38.43,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,53248,82444,38.45,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,57344,82424,38.49,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,61440,81942,38.25,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,65536,81867,38.21,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,69632,82309,38.63,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,73728,81829,38.49,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,77824,82294,38.63,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,81920,81797,38.36,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,86016,82046,38.23,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,90112,82116,38.32,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,94208,82338,38.21,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,98304,82353,38.49,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,102400,81788,38.42,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,106496,81653,38.34,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,110592,82434,38.32,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,114688,81915,38.75,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,118784,81988,38.52,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,122880,81789,38.45,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,126976,82470,38.35,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,131072,82314,38.27,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,135168,82199,38.45,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,139264,82207,38.49,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,143360,82151,38.32,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,147456,82584,38.50,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,151552,82164,38.37,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,155648,81550,38.19,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,159744,82273,38.36,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,163840,82387,38.13,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,167936,82499,38.32,0,0.0000
+TRACE,E14_16x16_B_region_k0.95,172032,82005,38.29,0,0.0000
+INFO   PERF: 200673 packets measured, latency avg 38.32 p99 111 max 160, offered 0.1822 accepted 0.1821 flits/node/cycle
+INFO   PERF: zero-load latency of the measured packets 33.68, jain 0.9979, worst flow 39.52
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.00% of packets; 138 bursts in 75968 turns, 0 turns cancelled
+CSV,E14_16x16_B_region_k0.95,B,16,4,region,0.3333,10,TIGHT,-,-,0.0784,1,38.321,29,111,160,0.1822,0.1821,0.0000,0.0000,0.9979,39.522,0,0,200673,0,173952,75968,138,0,0,139,139,76000,76000,0,75798,71200,-,-,-,-,-,-,-,-
+INFO   cycles simulated 173969
+==========================================================================
+RESULT PERF PASS checks=200177759 errors=0 seed=1
+==========================================================================
+$finish called at time : 1739695 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 146
+run: Time (s): cpu = 00:00:11 ; elapsed = 03:51:10 . Memory (MB): peak = 551.309 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 576172 KB (Peak: 576172 KB), Simulation CPU Usage: 13731109 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 03:54:37 2026...

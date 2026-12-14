@@ -1,0 +1,15 @@
+2026-12-08 20:09:08 E12_B_uniform_k1.00 JAM checks=43261201 errors=0 cycles=193846 492 s
+2026-12-08 20:17:20 E12_D_uniform_k1.00 JAM checks=47774772 errors=0 cycles=193846 444 s
+2026-12-08 20:19:22 E12_C_uniform_k1.00 JAM checks=47829818 errors=0 cycles=193846 374 s
+2026-12-08 20:24:44 E12_B_uniform_k1.10 JAM checks=43372006 errors=0 cycles=193846 354 s
+2026-12-08 20:25:36 E12_C_uniform_k1.10 JAM checks=47720413 errors=0 cycles=193846 370 s
+2026-12-08 20:30:38 E12_D_uniform_k1.10 JAM checks=47038648 errors=0 cycles=193846 418 s
+2026-12-08 20:31:46 E12_B_region0.50_k1.00 JAM checks=64506386 errors=0 cycles=193846 355 s
+2026-12-08 20:37:41 E12_B_region0.50_k1.10 JAM checks=45767168 errors=0 cycles=193846 353 s
+2026-12-08 20:37:37 E12_D_region0.50_k1.00 JAM checks=72240251 errors=0 cycles=193846 390 s
+2026-12-08 20:43:33 E12_C_region0.50_k1.10 JAM checks=52815252 errors=0 cycles=193846 363 s
+2026-12-08 20:44:07 E12_D_region0.50_k1.10 JAM checks=51823940 errors=0 cycles=193846 396 s
+2026-12-08 20:49:36 E12_B_region0.75_k1.00 JAM checks=71384913 errors=0 cycles=193846 353 s
+2026-12-08 20:50:43 E12_B_region0.75_k1.10 JAM checks=62731575 errors=0 cycles=193846 362 s
+2026-12-08 20:55:30 E12_C_region0.75_k1.10 JAM checks=86498800 errors=0 cycles=193846 401 s
+2026-12-08 20:56:45 E12_D_region0.75_k1.10 JAM checks=86204271 errors=0 cycles=193846 438 s

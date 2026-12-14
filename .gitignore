@@ -28,3 +28,24 @@ vivado*.log
 *.zip
 *.md5
 _sync/
+# 14 Dec: whole-mesh SAIF recordings, 250-320 MB each (over GitHub's 100 MB limit);
+# the tile (3,3) cuts syn/saif/*_tile33.saif (4-5 MB) are kept
+syn/saif/tb_mesh.saif
+syn/saif/tb_mesh_b.saif
+syn/saif/tb_mesh_c.saif
+syn/saif/tb_mesh_d.saif
+# extracted copies of the e11_runs_*.tgz archives and of the EDA kit (the .tgz files are kept)
+e11_runs_fixed/
+e11_runs_oldrtl/
+e11_runs_relaxed/
+e11_synthesis_kit/
+# backups and LaTeX by-products
+*.bak_*
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+results/summary/svgs.json
+results/summary/__pycache__/
+# 14 Dec evening: extracted copy of e11_power_p16.tgz (the .tgz is kept; key reports are in results/E11/p16_reports/)
+e11_power_p16/

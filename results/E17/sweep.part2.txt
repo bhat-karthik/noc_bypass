@@ -1,0 +1,11 @@
+2026-12-13 08:06:30 E17_8x8_C_transpose_k0.90 PASS checks=62757662 errors=0 cycles=176048 3813 s
+2026-12-13 09:10:02 E17_8x8_D_transpose_k1.00 JAM checks=68489039 errors=0 cycles=193847 4443 s
+2026-12-13 10:24:06 E17_8x8_B_shuffle_k0.90 PASS checks=62069494 errors=0 cycles=178100 3308 s
+2026-12-13 11:19:14 E17_8x8_C_shuffle_k1.00 JAM checks=70946535 errors=0 cycles=193847 3879 s
+2026-12-13 12:23:53 E17_8x8_D_shuffle_k1.10 JAM checks=71997178 errors=0 cycles=193847 4297 s
+2026-12-13 13:35:29 E17_8x8_B_bitrot_k1.00 JAM checks=71735019 errors=0 cycles=193847 3628 s
+2026-12-13 14:35:57 E17_8x8_C_bitrot_k1.10 JAM checks=76888707 errors=0 cycles=193847 3782 s
+2026-12-13 15:39:00 E17_8x8_D_bitcomp_k0.90 PASS checks=48281138 errors=0 cycles=173923 2878 s
+2026-12-13 16:26:57 E17_8x8_B_bitcomp_k1.10 JAM checks=50230343 errors=0 cycles=193847 2626 s
+2026-12-13 17:10:43 E17_8x8_C_hotspot_k0.90 PASS checks=42206118 errors=0 cycles=173910 1438 s
+2026-12-13 17:34:41 E17_8x8_D_hotspot_k1.00 PASS checks=44994663 errors=0 cycles=185247 1694 s

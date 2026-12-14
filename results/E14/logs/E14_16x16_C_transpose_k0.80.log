@@ -1,0 +1,81 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec 12 19:54:09 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_c_snap/xsim_script.tcl
+# xsim {tb_mesh_c_snap} -testplusarg SEED=1 -testplusarg RUNID=E14_16x16_C_transpose_k0.80 -testplusarg TEST=PERF -testplusarg PATTERN=transpose -testplusarg RATE=0.05424 -testplusarg WARMUP=163840 -testplusarg TRACE=4096 -testplusarg JAM_OK=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   TL01-TL06  mesh 16x16, 4 VC, adaptive routing, design C, 4x4 regions, k_L 14 from reset, epoch 262144, B_MAX 10, TIGHT subslots of 66 (local 18) cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E14_16x16_C_transpose_k0.80: transpose at 0.0542 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E14_16x16_C_transpose_k0.80,4096,55172,80.82,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,8192,56546,103.04,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,12288,56413,119.95,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,16384,56785,143.48,14,0.5222
+TRACE,E14_16x16_C_transpose_k0.80,20480,57093,149.86,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,24576,56604,150.21,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,28672,56829,161.99,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,32768,56593,170.61,14,0.5002
+TRACE,E14_16x16_C_transpose_k0.80,36864,56669,197.38,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,40960,56587,202.85,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,45056,56717,211.48,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,49152,56728,240.92,14,0.4912
+TRACE,E14_16x16_C_transpose_k0.80,53248,56806,229.21,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,57344,56583,246.91,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,61440,56563,242.49,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,65536,56702,257.40,14,0.5312
+TRACE,E14_16x16_C_transpose_k0.80,69632,56469,319.94,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,73728,56633,273.20,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,77824,56652,297.99,14,0.5310
+TRACE,E14_16x16_C_transpose_k0.80,81920,56647,309.64,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,86016,56615,336.78,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,90112,56929,340.41,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,94208,56662,386.34,14,0.4915
+TRACE,E14_16x16_C_transpose_k0.80,98304,56817,364.80,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,102400,56658,372.68,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,106496,56549,368.19,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,110592,56725,384.79,14,0.5000
+TRACE,E14_16x16_C_transpose_k0.80,114688,56761,430.47,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,118784,56414,400.94,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,122880,56188,444.41,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,126976,56719,428.16,14,0.5225
+TRACE,E14_16x16_C_transpose_k0.80,131072,56534,406.06,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,135168,56594,466.23,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,139264,56734,437.92,14,0.5398
+TRACE,E14_16x16_C_transpose_k0.80,143360,56706,494.94,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,147456,56884,466.58,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,151552,56438,454.22,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,155648,56638,464.83,14,0.4827
+TRACE,E14_16x16_C_transpose_k0.80,159744,56412,542.44,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,163840,56477,513.11,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,167936,56654,494.77,14,0.5400
+TRACE,E14_16x16_C_transpose_k0.80,172032,56679,558.01,14,0.5088
+TRACE,E14_16x16_C_transpose_k0.80,176128,29824,3895.38,14,0.4692
+TRACE,E14_16x16_C_transpose_k0.80,180224,4819,20991.86,14,0.4692
+INFO   PERF: 139187 packets measured, latency avg 284.10 p99 4095 max 17383, offered 0.1272 accepted 0.1262 flits/node/cycle
+INFO   PERF: zero-load latency of the measured packets 48.98, jain 0.9971, worst flow 12022.70
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.23% of packets; 4238 bursts in 485280 turns, 0 turns cancelled; k_L 14..14, 0 changes
+INFO   PERF: turns of one pair inside a region every 91..1877 cycles (3840 pairs), across regions every -1..-1 (0 pairs)
+CSV,E14_16x16_C_transpose_k0.80,C,16,4,transpose,0.3333,10,TIGHT,fixed14,262144,0.0542,1,284.095,64,4095,17383,0.1272,0.1262,0.0023,0.0014,0.9971,12022.704,0,0,139187,0,181770,485280,4238,0,0,6721,4717,485312,485312,0,481010,363872,14.000,14,14,0,0.5050,1877,-1,14
+INFO   design C run: 4648 local and 1325 global subslots checked tile by tile, 446144 local and 39136 global turns, 116 local and 0 global rounds checked pair by pair
+INFO   design C run: 81 frames checked, 0 k_L changes, 83664 local-phase cycles checked for containment, 13199 lookaheads followed on links and 4238 at NIs
+INFO   design C run: 4238 bursts (3932 in local slots), 4 whose last flits landed in the other phase
+INFO   cycles simulated 181787
+==========================================================================
+RESULT PERF PASS checks=192551773 errors=0 seed=1
+==========================================================================
+$finish called at time : 1817875 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 146
+run: Time (s): cpu = 00:00:14 ; elapsed = 04:09:08 . Memory (MB): peak = 571.512 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 2089640 KB (Peak: 2089640 KB), Simulation CPU Usage: 14804156 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 00:03:22 2026...

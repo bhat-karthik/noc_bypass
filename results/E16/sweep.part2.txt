@@ -1,0 +1,2 @@
+2026-12-13 18:03:00 E16_16x16_D_region_k1.20_s2 JAM checks=302390751 errors=0 cycles=373847 8469 s
+2026-12-13 20:24:10 E16_16x16_C_region_k1.20_s3 JAM checks=317171238 errors=0 cycles=373847 9468 s

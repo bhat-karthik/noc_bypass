@@ -1,0 +1,277 @@
+D:\noc_bypass>vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E1_8x8 -only E1_8x8_[ABC]_* -dry
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 13:40:39 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E1_8x8 (run_ids matching E1_8x8_[ABC]_*): 234 points in the sweep, 0 already done, 180 to run here
+  E1_8x8_A_uniform_k0.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.01332
+  E1_8x8_A_uniform_k0.30_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.03996
+  E1_8x8_A_uniform_k0.50_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.06660
+  E1_8x8_A_uniform_k0.60_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.07992
+  E1_8x8_A_uniform_k0.70_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.09324
+  E1_8x8_A_uniform_k0.80_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.10656
+  E1_8x8_A_uniform_k0.90_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.11988
+  E1_8x8_A_uniform_k1.00_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.13320
+  E1_8x8_A_uniform_k1.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.14652
+  E1_8x8_A_uniform_k1.20_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.15984
+  E1_8x8_A_transpose_k0.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.01356
+  E1_8x8_A_transpose_k0.30_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.04068
+  E1_8x8_A_transpose_k0.50_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.06780
+  E1_8x8_A_transpose_k0.60_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.08136
+  E1_8x8_A_transpose_k0.70_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.09492
+  E1_8x8_A_transpose_k0.80_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.10848
+  E1_8x8_A_transpose_k0.90_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.12204
+  E1_8x8_A_transpose_k1.00_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.13560
+  E1_8x8_A_transpose_k1.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.14916
+  E1_8x8_A_transpose_k1.20_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.16272
+  E1_8x8_A_bitcomp_k0.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.00639
+  E1_8x8_A_bitcomp_k0.30_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.01917
+  E1_8x8_A_bitcomp_k0.50_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.03195
+  E1_8x8_A_bitcomp_k0.60_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.03834
+  E1_8x8_A_bitcomp_k0.70_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.04473
+  E1_8x8_A_bitcomp_k0.80_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.05112
+  E1_8x8_A_bitcomp_k0.90_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.05751
+  E1_8x8_A_bitcomp_k1.00_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.06390
+  E1_8x8_A_bitcomp_k1.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.07029
+  E1_8x8_A_bitcomp_k1.20_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.07668
+  E1_8x8_A_bitrot_k0.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.01641
+  E1_8x8_A_bitrot_k0.30_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.04923
+  E1_8x8_A_bitrot_k0.50_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.08205
+  E1_8x8_A_bitrot_k0.60_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.09846
+  E1_8x8_A_bitrot_k0.70_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.11487
+  E1_8x8_A_bitrot_k0.80_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.13128
+  E1_8x8_A_bitrot_k0.90_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.14769
+  E1_8x8_A_bitrot_k1.00_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.16410
+  E1_8x8_A_bitrot_k1.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.18051
+  E1_8x8_A_bitrot_k1.20_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.19692
+  E1_8x8_A_shuffle_k0.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.01448
+  E1_8x8_A_shuffle_k0.30_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.04344
+  E1_8x8_A_shuffle_k0.50_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.07240
+  E1_8x8_A_shuffle_k0.60_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.08688
+  E1_8x8_A_shuffle_k0.70_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.10136
+  E1_8x8_A_shuffle_k0.80_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.11584
+  E1_8x8_A_shuffle_k0.90_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.13032
+  E1_8x8_A_shuffle_k1.00_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.14480
+  E1_8x8_A_shuffle_k1.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.15928
+  E1_8x8_A_shuffle_k1.20_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.17376
+  E1_8x8_A_hotspot_k0.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.00303
+  E1_8x8_A_hotspot_k0.30_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.00909
+  E1_8x8_A_hotspot_k0.50_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.01515
+  E1_8x8_A_hotspot_k0.60_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.01818
+  E1_8x8_A_hotspot_k0.70_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02121
+  E1_8x8_A_hotspot_k0.80_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02424
+  E1_8x8_A_hotspot_k0.90_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02727
+  E1_8x8_A_hotspot_k1.00_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.03030
+  E1_8x8_A_hotspot_k1.10_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.03333
+  E1_8x8_A_hotspot_k1.20_s1: tb_mesh TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.03636
+  E1_8x8_B_uniform_k0.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.01332
+  E1_8x8_B_uniform_k0.30_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.03996
+  E1_8x8_B_uniform_k0.50_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.06660
+  E1_8x8_B_uniform_k0.60_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.07992
+  E1_8x8_B_uniform_k0.70_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.09324
+  E1_8x8_B_uniform_k0.80_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.10656
+  E1_8x8_B_uniform_k0.90_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.11988
+  E1_8x8_B_uniform_k1.00_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.13320
+  E1_8x8_B_uniform_k1.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.14652
+  E1_8x8_B_uniform_k1.20_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=uniform RATE=0.15984
+  E1_8x8_B_transpose_k0.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.01356
+  E1_8x8_B_transpose_k0.30_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.04068
+  E1_8x8_B_transpose_k0.50_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.06780
+  E1_8x8_B_transpose_k0.60_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.08136
+  E1_8x8_B_transpose_k0.70_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.09492
+  E1_8x8_B_transpose_k0.80_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.10848
+  E1_8x8_B_transpose_k0.90_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.12204
+  E1_8x8_B_transpose_k1.00_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.13560
+  E1_8x8_B_transpose_k1.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.14916
+  E1_8x8_B_transpose_k1.20_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=transpose RATE=0.16272
+  E1_8x8_B_bitcomp_k0.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.00639
+  E1_8x8_B_bitcomp_k0.30_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.01917
+  E1_8x8_B_bitcomp_k0.50_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.03195
+  E1_8x8_B_bitcomp_k0.60_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.03834
+  E1_8x8_B_bitcomp_k0.70_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.04473
+  E1_8x8_B_bitcomp_k0.80_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.05112
+  E1_8x8_B_bitcomp_k0.90_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.05751
+  E1_8x8_B_bitcomp_k1.00_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.06390
+  E1_8x8_B_bitcomp_k1.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.07029
+  E1_8x8_B_bitcomp_k1.20_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.07668
+  E1_8x8_B_bitrot_k0.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.01641
+  E1_8x8_B_bitrot_k0.30_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.04923
+  E1_8x8_B_bitrot_k0.50_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.08205
+  E1_8x8_B_bitrot_k0.60_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.09846
+  E1_8x8_B_bitrot_k0.70_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.11487
+  E1_8x8_B_bitrot_k0.80_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.13128
+  E1_8x8_B_bitrot_k0.90_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.14769
+  E1_8x8_B_bitrot_k1.00_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.16410
+  E1_8x8_B_bitrot_k1.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.18051
+  E1_8x8_B_bitrot_k1.20_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.19692
+  E1_8x8_B_shuffle_k0.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.01448
+  E1_8x8_B_shuffle_k0.30_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.04344
+  E1_8x8_B_shuffle_k0.50_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.07240
+  E1_8x8_B_shuffle_k0.60_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.08688
+  E1_8x8_B_shuffle_k0.70_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.10136
+  E1_8x8_B_shuffle_k0.80_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.11584
+  E1_8x8_B_shuffle_k0.90_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.13032
+  E1_8x8_B_shuffle_k1.00_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.14480
+  E1_8x8_B_shuffle_k1.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.15928
+  E1_8x8_B_shuffle_k1.20_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.17376
+  E1_8x8_B_hotspot_k0.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.00303
+  E1_8x8_B_hotspot_k0.30_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.00909
+  E1_8x8_B_hotspot_k0.50_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.01515
+  E1_8x8_B_hotspot_k0.60_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.01818
+  E1_8x8_B_hotspot_k0.70_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02121
+  E1_8x8_B_hotspot_k0.80_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02424
+  E1_8x8_B_hotspot_k0.90_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02727
+  E1_8x8_B_hotspot_k1.00_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.03030
+  E1_8x8_B_hotspot_k1.10_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.03333
+  E1_8x8_B_hotspot_k1.20_s1: tb_mesh_b TB_MESH_N=8 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.03636
+  E1_8x8_C_uniform_k0.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.01332
+  E1_8x8_C_uniform_k0.30_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.03996
+  E1_8x8_C_uniform_k0.50_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.06660
+  E1_8x8_C_uniform_k0.60_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.07992
+  E1_8x8_C_uniform_k0.70_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.09324
+  E1_8x8_C_uniform_k0.80_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.10656
+  E1_8x8_C_uniform_k0.90_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.11988
+  E1_8x8_C_uniform_k1.00_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.13320
+  E1_8x8_C_uniform_k1.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.14652
+  E1_8x8_C_uniform_k1.20_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.15984
+  E1_8x8_C_transpose_k0.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.01356
+  E1_8x8_C_transpose_k0.30_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.04068
+  E1_8x8_C_transpose_k0.50_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.06780
+  E1_8x8_C_transpose_k0.60_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.08136
+  E1_8x8_C_transpose_k0.70_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.09492
+  E1_8x8_C_transpose_k0.80_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.10848
+  E1_8x8_C_transpose_k0.90_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.12204
+  E1_8x8_C_transpose_k1.00_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.13560
+  E1_8x8_C_transpose_k1.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.14916
+  E1_8x8_C_transpose_k1.20_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.16272
+  E1_8x8_C_bitcomp_k0.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.00639
+  E1_8x8_C_bitcomp_k0.30_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.01917
+  E1_8x8_C_bitcomp_k0.50_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.03195
+  E1_8x8_C_bitcomp_k0.60_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.03834
+  E1_8x8_C_bitcomp_k0.70_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.04473
+  E1_8x8_C_bitcomp_k0.80_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.05112
+  E1_8x8_C_bitcomp_k0.90_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.05751
+  E1_8x8_C_bitcomp_k1.00_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.06390
+  E1_8x8_C_bitcomp_k1.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.07029
+  E1_8x8_C_bitcomp_k1.20_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.07668
+  E1_8x8_C_bitrot_k0.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.01641
+  E1_8x8_C_bitrot_k0.30_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.04923
+  E1_8x8_C_bitrot_k0.50_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.08205
+  E1_8x8_C_bitrot_k0.60_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.09846
+  E1_8x8_C_bitrot_k0.70_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.11487
+  E1_8x8_C_bitrot_k0.80_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.13128
+  E1_8x8_C_bitrot_k0.90_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.14769
+  E1_8x8_C_bitrot_k1.00_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.16410
+  E1_8x8_C_bitrot_k1.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.18051
+  E1_8x8_C_bitrot_k1.20_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.19692
+  E1_8x8_C_shuffle_k0.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.01448
+  E1_8x8_C_shuffle_k0.30_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.04344
+  E1_8x8_C_shuffle_k0.50_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.07240
+  E1_8x8_C_shuffle_k0.60_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.08688
+  E1_8x8_C_shuffle_k0.70_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.10136
+  E1_8x8_C_shuffle_k0.80_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.11584
+  E1_8x8_C_shuffle_k0.90_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.13032
+  E1_8x8_C_shuffle_k1.00_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.14480
+  E1_8x8_C_shuffle_k1.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.15928
+  E1_8x8_C_shuffle_k1.20_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.17376
+  E1_8x8_C_hotspot_k0.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.00303
+  E1_8x8_C_hotspot_k0.30_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.00909
+  E1_8x8_C_hotspot_k0.50_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.01515
+  E1_8x8_C_hotspot_k0.60_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.01818
+  E1_8x8_C_hotspot_k0.70_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02121
+  E1_8x8_C_hotspot_k0.80_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02424
+  E1_8x8_C_hotspot_k0.90_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02727
+  E1_8x8_C_hotspot_k1.00_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.03030
+  E1_8x8_C_hotspot_k1.10_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.03333
+  E1_8x8_C_hotspot_k1.20_s1: tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.03636
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 13:40:41 2026...
+
+D:\noc_bypass>vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E1_8x8 -only E1_8x8_[ABC]_* -part 1/3
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 13:41:16 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E1_8x8 (part 1 of 3) (run_ids matching E1_8x8_[ABC]_*): 234 points in the sweep, 0 already done, 60 to run here
+sweep.tcl: building tb_mesh TB_MESH_N=8
+sweep.tcl: tb_mesh: built
+sweep.tcl: [1/60] 2026-12-05 13:42:05 E1_8x8_A_uniform_k0.10_s1 PASS checks=198284 errors=0 cycles=12051 74 s (about 118 min left)
+sweep.tcl: [2/60] 2026-12-05 13:43:19 E1_8x8_A_uniform_k0.60_s1 PASS checks=1161867 errors=0 cycles=12076 158 s (about 134 min left)
+sweep.tcl: [3/60] 2026-12-05 13:45:57 E1_8x8_A_uniform_k0.90_s1 PASS checks=1745257 errors=0 cycles=12067 210 s (about 155 min left)
+sweep.tcl: [4/60] 2026-12-05 13:49:28 E1_8x8_A_uniform_k1.20_s1 PASS checks=2328834 errors=0 cycles=16048 293 s (about 182 min left)
+sweep.tcl: [5/60] 2026-12-05 13:54:21 E1_8x8_A_transpose_k0.50_s1 PASS checks=984351 errors=0 cycles=14339 155 s (about 171 min left)
+sweep.tcl: [6/60] 2026-12-05 13:56:56 E1_8x8_A_transpose_k0.80_s1 PASS checks=1581085 errors=0 cycles=22911 239 s (about 176 min left)
+sweep.tcl: [7/60] 2026-12-05 14:00:55 E1_8x8_A_transpose_k1.10_s1 PASS checks=2172437 errors=0 cycles=31362 330 s (about 190 min left)
+sweep.tcl: [8/60] 2026-12-05 14:06:24 E1_8x8_A_bitcomp_k0.30_s1 PASS checks=281895 errors=0 cycles=12074 101 s (about 174 min left)
+sweep.tcl: [9/60] 2026-12-05 14:08:05 E1_8x8_A_bitcomp_k0.70_s1 PASS checks=649685 errors=0 cycles=12080 143 s (about 165 min left)
+sweep.tcl: [10/60] 2026-12-05 14:10:28 E1_8x8_A_bitcomp_k1.00_s1 PASS checks=926340 errors=0 cycles=12078 168 s (about 159 min left)
+sweep.tcl: [11/60] 2026-12-05 14:13:17 E1_8x8_A_bitrot_k0.10_s1 PASS checks=241662 errors=0 cycles=12047 62 s (about 147 min left)
+sweep.tcl: [12/60] 2026-12-05 14:14:19 E1_8x8_A_bitrot_k0.60_s1 PASS checks=1436054 errors=0 cycles=14054 208 s (about 145 min left)
+sweep.tcl: [13/60] 2026-12-05 14:17:47 E1_8x8_A_bitrot_k0.90_s1 PASS checks=2150833 errors=0 cycles=24318 271 s (about 148 min left)
+sweep.tcl: [14/60] 2026-12-05 14:22:18 E1_8x8_A_bitrot_k1.20_s1 PASS checks=2866529 errors=0 cycles=33695 379 s (about 155 min left)
+sweep.tcl: [15/60] 2026-12-05 14:28:37 E1_8x8_A_shuffle_k0.50_s1 PASS checks=1051655 errors=0 cycles=12064 130 s (about 148 min left)
+sweep.tcl: [16/60] 2026-12-05 14:30:47 E1_8x8_A_shuffle_k0.80_s1 PASS checks=1688799 errors=0 cycles=16736 205 s (about 145 min left)
+sweep.tcl: [17/60] 2026-12-05 14:34:12 E1_8x8_A_shuffle_k1.10_s1 PASS checks=2317098 errors=0 cycles=23446 285 s (about 145 min left)
+sweep.tcl: [18/60] 2026-12-05 14:38:58 E1_8x8_A_hotspot_k0.30_s1 PASS checks=135321 errors=0 cycles=12046 62 s (about 136 min left)
+sweep.tcl: [19/60] 2026-12-05 14:40:00 E1_8x8_A_hotspot_k0.70_s1 PASS checks=314160 errors=0 cycles=12060 75 s (about 129 min left)
+sweep.tcl: [20/60] 2026-12-05 14:41:14 E1_8x8_A_hotspot_k1.00_s1 PASS checks=445942 errors=0 cycles=13467 99 s (about 123 min left)
+sweep.tcl: building tb_mesh_b TB_MESH_N=8
+sweep.tcl: tb_mesh_b: built
+sweep.tcl: [21/60] 2026-12-05 14:43:36 E1_8x8_B_uniform_k0.10_s1 PASS checks=2529540 errors=0 cycles=12051 84 s (about 118 min left)
+sweep.tcl: [22/60] 2026-12-05 14:45:00 E1_8x8_B_uniform_k0.60_s1 PASS checks=3498007 errors=0 cycles=12074 193 s (about 115 min left)
+sweep.tcl: [23/60] 2026-12-05 14:48:13 E1_8x8_B_uniform_k0.90_s1 PASS checks=4085435 errors=0 cycles=12088 270 s (about 114 min left)
+sweep.tcl: [24/60] 2026-12-05 14:52:44 E1_8x8_B_uniform_k1.20_s1 PASS checks=18808185 errors=0 cycles=83556 678 s (about 124 min left)
+sweep.tcl: [25/60] 2026-12-05 15:04:02 E1_8x8_B_transpose_k0.50_s1 PASS checks=3321584 errors=0 cycles=12080 172 s (about 119 min left)
+sweep.tcl: [26/60] 2026-12-05 15:06:54 E1_8x8_B_transpose_k0.80_s1 PASS checks=3921556 errors=0 cycles=12092 237 s (about 117 min left)
+sweep.tcl: [27/60] 2026-12-05 15:10:51 E1_8x8_B_transpose_k1.10_s1 PASS checks=5300840 errors=0 cycles=16064 322 s (about 115 min left)
+sweep.tcl: [28/60] 2026-12-05 15:16:12 E1_8x8_B_bitcomp_k0.30_s1 PASS checks=2617640 errors=0 cycles=12074 106 s (about 110 min left)
+sweep.tcl: [29/60] 2026-12-05 15:17:59 E1_8x8_B_bitcomp_k0.70_s1 PASS checks=2986819 errors=0 cycles=12079 168 s (about 106 min left)
+sweep.tcl: [30/60] 2026-12-05 15:20:47 E1_8x8_B_bitcomp_k1.00_s1 PASS checks=3478065 errors=0 cycles=13109 219 s (about 103 min left)
+sweep.tcl: [31/60] 2026-12-05 15:24:26 E1_8x8_B_bitrot_k0.10_s1 PASS checks=2572178 errors=0 cycles=12047 81 s (about 97 min left)
+sweep.tcl: [32/60] 2026-12-05 15:25:47 E1_8x8_B_bitrot_k0.60_s1 PASS checks=3768797 errors=0 cycles=12057 189 s (about 94 min left)
+sweep.tcl: [33/60] 2026-12-05 15:28:56 E1_8x8_B_bitrot_k0.90_s1 PASS checks=4490009 errors=0 cycles=12081 248 s (about 91 min left)
+sweep.tcl: [34/60] 2026-12-05 15:33:03 E1_8x8_B_bitrot_k1.20_s1 PASS checks=6477649 errors=0 cycles=18585 358 s (about 90 min left)
+sweep.tcl: [35/60] 2026-12-05 15:39:02 E1_8x8_B_shuffle_k0.50_s1 PASS checks=3384423 errors=0 cycles=12058 160 s (about 86 min left)
+sweep.tcl: [36/60] 2026-12-05 15:41:42 E1_8x8_B_shuffle_k0.80_s1 PASS checks=4023283 errors=0 cycles=12063 219 s (about 82 min left)
+sweep.tcl: [37/60] 2026-12-05 15:45:21 E1_8x8_B_shuffle_k1.10_s1 PASS checks=5547814 errors=0 cycles=16641 317 s (about 80 min left)
+sweep.tcl: [38/60] 2026-12-05 15:50:38 E1_8x8_B_hotspot_k0.30_s1 PASS checks=2465588 errors=0 cycles=12046 74 s (about 75 min left)
+sweep.tcl: [39/60] 2026-12-05 15:51:52 E1_8x8_B_hotspot_k0.70_s1 PASS checks=2647155 errors=0 cycles=12060 97 s (about 71 min left)
+sweep.tcl: [40/60] 2026-12-05 15:53:28 E1_8x8_B_hotspot_k1.00_s1 PASS checks=2953094 errors=0 cycles=12932 117 s (about 67 min left)
+sweep.tcl: building tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_c: up to date
+sweep.tcl: [41/60] 2026-12-05 15:55:25 E1_8x8_C_uniform_k0.10_s1 PASS checks=2721101 errors=0 cycles=12051 88 s (about 62 min left)
+sweep.tcl: [42/60] 2026-12-05 15:56:54 E1_8x8_C_uniform_k0.60_s1 PASS checks=3691068 errors=0 cycles=12077 202 s (about 59 min left)
+sweep.tcl: [43/60] 2026-12-05 16:00:16 E1_8x8_C_uniform_k0.90_s1 PASS checks=4279362 errors=0 cycles=12092 270 s (about 56 min left)
+sweep.tcl: [44/60] 2026-12-05 16:04:46 E1_8x8_C_uniform_k1.20_s1 PASS checks=13767878 errors=0 cycles=53163 573 s (about 55 min left)
+sweep.tcl: [45/60] 2026-12-05 16:14:19 E1_8x8_C_transpose_k0.50_s1 PASS checks=3513959 errors=0 cycles=12080 182 s (about 52 min left)
+sweep.tcl: [46/60] 2026-12-05 16:17:21 E1_8x8_C_transpose_k0.80_s1 PASS checks=4116287 errors=0 cycles=12100 252 s (about 48 min left)
+sweep.tcl: [47/60] 2026-12-05 16:21:32 E1_8x8_C_transpose_k1.10_s1 PASS checks=5571963 errors=0 cycles=16138 338 s (about 45 min left)
+sweep.tcl: [48/60] 2026-12-05 16:27:11 E1_8x8_C_bitcomp_k0.30_s1 PASS checks=2809480 errors=0 cycles=12074 115 s (about 41 min left)
+sweep.tcl: [49/60] 2026-12-05 16:29:06 E1_8x8_C_bitcomp_k0.70_s1 PASS checks=3178691 errors=0 cycles=12078 187 s (about 38 min left)
+sweep.tcl: [50/60] 2026-12-05 16:32:12 E1_8x8_C_bitcomp_k1.00_s1 PASS checks=3680204 errors=0 cycles=13113 227 s (about 34 min left)
+sweep.tcl: [51/60] 2026-12-05 16:35:59 E1_8x8_C_bitrot_k0.10_s1 PASS checks=2763510 errors=0 cycles=12047 88 s (about 31 min left)
+sweep.tcl: [52/60] 2026-12-05 16:37:27 E1_8x8_C_bitrot_k0.60_s1 PASS checks=3961225 errors=0 cycles=12061 200 s (about 27 min left)
+sweep.tcl: [53/60] 2026-12-05 16:40:47 E1_8x8_C_bitrot_k0.90_s1 PASS checks=4682057 errors=0 cycles=12082 260 s (about 24 min left)
+sweep.tcl: [54/60] 2026-12-05 16:45:06 E1_8x8_C_bitrot_k1.20_s1 PASS checks=6748231 errors=0 cycles=18465 364 s (about 21 min left)
+sweep.tcl: [55/60] 2026-12-05 16:51:10 E1_8x8_C_shuffle_k0.50_s1 PASS checks=3576120 errors=0 cycles=12056 171 s (about 17 min left)
+sweep.tcl: [56/60] 2026-12-05 16:54:01 E1_8x8_C_shuffle_k0.80_s1 PASS checks=4218485 errors=0 cycles=12074 228 s (about 14 min left)
+sweep.tcl: [57/60] 2026-12-05 16:57:49 E1_8x8_C_shuffle_k1.10_s1 PASS checks=5819212 errors=0 cycles=16640 263 s (about 10 min left)
+sweep.tcl: [58/60] 2026-12-05 17:02:12 E1_8x8_C_hotspot_k0.30_s1 PASS checks=2657028 errors=0 cycles=12046 60 s (about 6 min left)
+sweep.tcl: [59/60] 2026-12-05 17:03:12 E1_8x8_C_hotspot_k0.70_s1 PASS checks=2838819 errors=0 cycles=12060 79 s (about 3 min left)
+sweep.tcl: [60/60] 2026-12-05 17:04:31 E1_8x8_C_hotspot_k1.00_s1 PASS checks=3155339 errors=0 cycles=12910 97 s (about 0 min left)
+sweep.tcl: 180 rows of every part merged into D:/noc_bypass/results/E1_8x8/E1_8x8.csv
+==================== sweep.tcl E1_8x8 (part 1 of 3) (run_ids matching E1_8x8_[ABC]_*): 60 points written, 0 not, 205 min ====================
+CSV: D:/noc_bypass/results/E1_8x8/E1_8x8.csv
+Log of every point: D:/noc_bypass/results/E1_8x8/sweep.part1.txt
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 17:06:11 2026...

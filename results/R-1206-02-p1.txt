@@ -1,0 +1,56 @@
+D:\noc_bypass>vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E1_8x8 -only E1_8x8_D_*_k0.[158]0_s1 -dry
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec  6 19:30:17 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E1_8x8 (run_ids matching E1_8x8_D_*_k0.[158]0_s1): 234 points in the sweep, 180 already done, 18 to run here
+  E1_8x8_D_uniform_k0.10_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.01332
+  E1_8x8_D_uniform_k0.50_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.06660
+  E1_8x8_D_uniform_k0.80_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=uniform RATE=0.10656
+  E1_8x8_D_transpose_k0.10_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.01356
+  E1_8x8_D_transpose_k0.50_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.06780
+  E1_8x8_D_transpose_k0.80_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=transpose RATE=0.10848
+  E1_8x8_D_bitcomp_k0.10_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.00639
+  E1_8x8_D_bitcomp_k0.50_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.03195
+  E1_8x8_D_bitcomp_k0.80_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitcomp RATE=0.05112
+  E1_8x8_D_bitrot_k0.10_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.01641
+  E1_8x8_D_bitrot_k0.50_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.08205
+  E1_8x8_D_bitrot_k0.80_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=bitrot RATE=0.13128
+  E1_8x8_D_shuffle_k0.10_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.01448
+  E1_8x8_D_shuffle_k0.50_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.07240
+  E1_8x8_D_shuffle_k0.80_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=shuffle RATE=0.11584
+  E1_8x8_D_hotspot_k0.10_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.00303
+  E1_8x8_D_hotspot_k0.50_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.01515
+  E1_8x8_D_hotspot_k0.80_s1: tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768 SEED=1 TEST=PERF PATTERN=hotspot RATE=0.02424
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 19:30:18 2026...
+
+D:\noc_bypass>vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E1_8x8 -only E1_8x8_D_*_k0.[158]0_s1 -part 1/4
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec  6 19:30:48 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E1_8x8 (part 1 of 4) (run_ids matching E1_8x8_D_*_k0.[158]0_s1): 234 points in the sweep, 180 already done, 5 to run here
+sweep.tcl: building tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_d: up to date
+sweep.tcl: [1/5] 2026-12-06 19:30:50 E1_8x8_D_uniform_k0.10_s1 PASS checks=38923881 errors=0 cycles=173891 1311 s (about 87 min left)
+sweep.tcl: [2/5] 2026-12-06 19:52:42 E1_8x8_D_transpose_k0.50_s1 PASS checks=50455628 errors=0 cycles=173911 2788 s (about 102 min left)
+sweep.tcl: [3/5] 2026-12-06 20:39:10 E1_8x8_D_bitcomp_k0.80_s1 PASS checks=46928929 errors=0 cycles=173921 2981 s (about 78 min left)
+sweep.tcl: [4/5] 2026-12-06 21:28:51 E1_8x8_D_shuffle_k0.10_s1 PASS checks=39327952 errors=0 cycles=173893 1190 s (about 34 min left)
+sweep.tcl: [5/5] 2026-12-06 21:48:41 E1_8x8_D_hotspot_k0.50_s1 PASS checks=39315654 errors=0 cycles=173902 1357 s (about 0 min left)
+sweep.tcl: 195 rows of every part merged into D:/noc_bypass/results/E1_8x8/E1_8x8.csv
+==================== sweep.tcl E1_8x8 (part 1 of 4) (run_ids matching E1_8x8_D_*_k0.[158]0_s1): 5 points written, 0 not, 161 min ====================
+CSV: D:/noc_bypass/results/E1_8x8/E1_8x8.csv
+Log of every point: D:/noc_bypass/results/E1_8x8/sweep.part1.txt
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 22:11:21 2026...

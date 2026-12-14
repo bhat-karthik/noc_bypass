@@ -1,0 +1,65 @@
+# Verilator in the cloud (Claude): the testbench, seed and plusargs of sweep.tcl -jam; plusargs: +SEED=1 +RUNID=E12_B_uniform_k1.10 +TEST=PERF +PATTERN=uniform +RATE=0.14652 +WARMUP=163840 +DRAIN=20000 +TRACE=4096 +JAM_OK=1
+==========================================================================
+TEST   BP01-BP10  mesh 8x8, 4 VC, adaptive routing, design B, B_MAX 10, TIGHT subslots of 34 cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E12_B_uniform_k1.10: uniform at 0.1465 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E12_B_uniform_k1.10,4096,16165,244.93,0,0.0000
+TRACE,E12_B_uniform_k1.10,8192,5663,4130.43,0,0.0000
+TRACE,E12_B_uniform_k1.10,12288,4657,6916.35,0,0.0000
+TRACE,E12_B_uniform_k1.10,16384,4799,11860.85,0,0.0000
+TRACE,E12_B_uniform_k1.10,20480,5024,13499.75,0,0.0000
+TRACE,E12_B_uniform_k1.10,24576,5043,18244.55,0,0.0000
+TRACE,E12_B_uniform_k1.10,28672,9132,21142.68,0,0.0000
+TRACE,E12_B_uniform_k1.10,32768,5876,23769.43,0,0.0000
+TRACE,E12_B_uniform_k1.10,36864,6890,27969.05,0,0.0000
+TRACE,E12_B_uniform_k1.10,40960,2832,32464.37,0,0.0000
+TRACE,E12_B_uniform_k1.10,45056,2388,35568.88,0,0.0000
+TRACE,E12_B_uniform_k1.10,49152,4394,38964.23,0,0.0000
+TRACE,E12_B_uniform_k1.10,53248,4630,42826.60,0,0.0000
+TRACE,E12_B_uniform_k1.10,57344,4326,45826.83,0,0.0000
+TRACE,E12_B_uniform_k1.10,61440,4846,49841.12,0,0.0000
+TRACE,E12_B_uniform_k1.10,65536,3712,53123.34,0,0.0000
+TRACE,E12_B_uniform_k1.10,69632,6512,57325.04,0,0.0000
+TRACE,E12_B_uniform_k1.10,73728,6565,60376.07,0,0.0000
+TRACE,E12_B_uniform_k1.10,77824,7165,64737.86,0,0.0000
+TRACE,E12_B_uniform_k1.10,81920,7675,66502.46,0,0.0000
+TRACE,E12_B_uniform_k1.10,86016,5292,69780.21,0,0.0000
+TRACE,E12_B_uniform_k1.10,90112,4796,73351.65,0,0.0000
+TRACE,E12_B_uniform_k1.10,94208,5002,77915.37,0,0.0000
+TRACE,E12_B_uniform_k1.10,98304,3804,81199.92,0,0.0000
+TRACE,E12_B_uniform_k1.10,102400,6936,83875.43,0,0.0000
+TRACE,E12_B_uniform_k1.10,106496,3866,87848.64,0,0.0000
+TRACE,E12_B_uniform_k1.10,110592,8559,91219.29,0,0.0000
+TRACE,E12_B_uniform_k1.10,114688,3203,95010.23,0,0.0000
+TRACE,E12_B_uniform_k1.10,118784,6532,98990.71,0,0.0000
+TRACE,E12_B_uniform_k1.10,122880,7620,100579.31,0,0.0000
+TRACE,E12_B_uniform_k1.10,126976,5691,106306.35,0,0.0000
+TRACE,E12_B_uniform_k1.10,131072,5225,108823.28,0,0.0000
+TRACE,E12_B_uniform_k1.10,135168,5091,111841.29,0,0.0000
+TRACE,E12_B_uniform_k1.10,139264,3180,116113.08,0,0.0000
+TRACE,E12_B_uniform_k1.10,143360,3684,119800.46,0,0.0000
+TRACE,E12_B_uniform_k1.10,147456,4971,123449.15,0,0.0000
+TRACE,E12_B_uniform_k1.10,151552,6028,127348.47,0,0.0000
+TRACE,E12_B_uniform_k1.10,155648,5670,129194.37,0,0.0000
+TRACE,E12_B_uniform_k1.10,159744,4762,133546.24,0,0.0000
+TRACE,E12_B_uniform_k1.10,163840,4719,137756.94,0,0.0000
+TRACE,E12_B_uniform_k1.10,167936,4761,139842.78,0,0.0000
+TRACE,E12_B_uniform_k1.10,172032,5177,143812.30,0,0.0000
+TRACE,E12_B_uniform_k1.10,176128,12238,146432.33,0,0.0000
+TRACE,E12_B_uniform_k1.10,180224,4993,149379.71,0,0.0000
+TRACE,E12_B_uniform_k1.10,184320,5870,153656.48,0,0.0000
+TRACE,E12_B_uniform_k1.10,188416,3836,157871.78,0,0.0000
+TRACE,E12_B_uniform_k1.10,192512,4616,162614.92,0,0.0000
+INFO   PERF: JAM, not drained after 20000 cycles; 93548 measured packets never delivered, 1362452 packets still in the mesh
+INFO   PERF: 0 packets measured, latency avg 0.00 p99 0 max 0, offered 0.3408 accepted 0.0603 flits/node/cycle, saturated
+INFO   PERF: zero-load latency of the measured packets 0.00, jain 0.0000, worst flow 0.00
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.00% of packets; 12650 bursts in 75616 turns, 0 turns cancelled
+CSV,E12_B_uniform_k1.10,B,8,4,uniform,0.3333,10,TIGHT,-,-,0.1465,1,0.000,0,0,0,0.3408,0.0603,0,0,0.0000,0.000,0,0,0,2,193841,75616,12650,0,0,39305,17269,75624,75624,0,62966,66016,-,-,-,-,-,-,-,-
+INFO   cycles simulated 193846
+==========================================================================
+RESULT PERF JAM checks=43372006 errors=0 seed=1
+==========================================================================
+- tb/common/tb_pkg.sv:146: Verilog $finish

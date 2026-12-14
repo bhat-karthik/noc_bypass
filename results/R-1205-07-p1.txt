@@ -1,0 +1,29 @@
+D:\noc_bypass>vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E9 -part 1/2
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 14:52:37 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E9 (part 1 of 2): 12 points in the sweep, 0 already done, 6 to run here
+sweep.tcl: building tb_mesh_b TB_MESH_N=8
+sweep.tcl: tb_mesh_b: up to date
+sweep.tcl: [1/6] 2026-12-05 14:52:38 E9_B_hotspot_k0.50_s1 PASS checks=42843667 errors=0 cycles=202058 1082 s (about 90 min left)
+sweep.tcl: [2/6] 2026-12-05 15:10:40 E9_B_hotspot_k0.90_s1 PASS checks=45816347 errors=0 cycles=202056 1376 s (about 81 min left)
+sweep.tcl: building tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_c: built
+sweep.tcl: [3/6] 2026-12-05 15:34:14 E9_C_hotspot_k0.50_s1 PASS checks=46049738 errors=0 cycles=202058 1176 s (about 61 min left)
+sweep.tcl: [4/6] 2026-12-05 15:53:49 E9_C_hotspot_k0.90_s1 PASS checks=49026878 errors=0 cycles=202056 1423 s (about 42 min left)
+sweep.tcl: building tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_d: built
+sweep.tcl: [5/6] 2026-12-05 16:18:08 E9_D_hotspot_k0.50_s1 PASS checks=82124608 errors=0 cycles=363895 2310 s (about 24 min left)
+sweep.tcl: [6/6] 2026-12-05 16:56:39 E9_D_hotspot_k0.90_s1 PASS checks=87502582 errors=0 cycles=363903 2260 s (about 0 min left)
+sweep.tcl: 6 rows of every part merged into D:/noc_bypass/results/E9/E9.csv
+==================== sweep.tcl E9 (part 1 of 2): 6 points written, 0 not, 162 min ====================
+CSV: D:/noc_bypass/results/E9/E9.csv
+Log of every point: D:/noc_bypass/results/E9/sweep.part1.txt
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 17:34:21 2026...

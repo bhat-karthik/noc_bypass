@@ -1,0 +1,36 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec 12 03:32:42 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_c_snap/xsim_script.tcl
+# xsim {tb_mesh_c_snap} -testplusarg SEED=1 -testplusarg RUNID=E15_4x4_C_shuffle_k1.10_s1 -testplusarg TEST=PERF -testplusarg PATTERN=shuffle -testplusarg RATE=0.33902 -testplusarg WARMUP=10240 -testplusarg JAM_OK=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   TL01-TL06  mesh 4x4, 4 VC, adaptive routing, design C, 2x2 regions, k_L 3 from reset, epoch 2048, B_MAX 10, TIGHT subslots of 18 (local 10) cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E15_4x4_C_shuffle_k1.10_s1: shuffle at 0.3390 packets/node/cycle, p_data 0.333, stall 0.000, 10240 + 10000 cycles
+INFO   PERF: 54256 packets measured, latency avg 1577.76 p99 4095 max 9505, offered 0.7909 accepted 0.7299 flits/node/cycle, saturated
+INFO   PERF: zero-load latency of the measured packets 14.14, jain 0.9995, worst flow 8694.10
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 2.88% of packets; 1153 bursts in 13720 turns, 0 turns cancelled; k_L 3..3, 0 changes
+INFO   PERF: turns of one pair inside a region every 31..148 cycles (48 pairs), across regions every 1480..1480 (192 pairs)
+CSV,E15_4x4_C_shuffle_k1.10_s1,C,4,4,shuffle,0.3333,10,TIGHT,fixed3,2048,0.3390,1,1577.761,39,4095,9505,0.7909,0.7299,0.0288,0.0200,0.9995,8694.100,0,0,54256,1,28170,13720,1153,0,0,3296,2180,13728,13728,0,12567,6400,3.000,3,3,0,0.4672,148,1480,3;3;3;3;3;3;3;3;3;3;3;3;3;3
+INFO   design C run: 1146 local and 760 global subslots checked tile by tile, 9168 local and 4560 global turns, 190 local and 18 global rounds checked pair by pair
+INFO   design C run: 189 frames checked, 0 k_L changes, 11454 local-phase cycles checked for containment, 1644 lookaheads followed on links and 1153 at NIs
+INFO   design C run: 1153 bursts (846 in local slots), 36 whose last flits landed in the other phase
+INFO   cycles simulated 28187
+==========================================================================
+RESULT PERF PASS checks=3830040 errors=0 seed=1
+==========================================================================
+$finish called at time : 281875 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 146
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:12 . Memory (MB): peak = 225.836 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 128492 KB (Peak: 128492 KB), Simulation CPU Usage: 132546 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 03:34:57 2026...

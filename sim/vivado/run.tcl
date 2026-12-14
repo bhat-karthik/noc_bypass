@@ -24,6 +24,9 @@
 #   -wave           also record every signal to work/<top>/<top>.wdb; open it
 #                   in Vivado with File > Simulation Waveform > Open
 #   -gui            open the xsim GUI on the test instead of running it
+#   -saif <scope>   record the switching activity of one instance and below
+#                   to work/<top>/<top>.saif, for Genus power (E11), e.g.
+#                   -saif {/tb_mesh_d/u_bench/dut/g_row[3]/g_col[3]/u_tile}
 # Output
 #   sim/vivado/work/<top>/compile.log, elaborate.log, simulate.log
 #   One summary line per test: PASS or FAIL, checks, run time, and the
@@ -46,6 +49,7 @@ set nb_opt(seed) 1
 set nb_opt(plus) ""
 set nb_opt(wave) 0
 set nb_opt(gui)  0
+set nb_opt(saif) ""
 set nb_opt(defs) {}
 if {![info exists argv]} { set argv {} }
 for {set i 0} {$i < [llength $argv]} {incr i} {
@@ -57,7 +61,8 @@ for {set i 0} {$i < [llength $argv]} {incr i} {
     -define { incr i; lappend nb_opt(defs) [lindex $argv $i] }
     -wave   { set nb_opt(wave) 1 }
     -gui    { set nb_opt(gui) 1 }
-    default { error "run.tcl: unknown option '$a' (options: -test -seed -plus -define -wave -gui)" }
+    -saif   { incr i; set nb_opt(saif) [lindex $argv $i] }
+    default { error "run.tcl: unknown option '$a' (options: -test -seed -plus -define -wave -gui -saif)" }
   }
 }
 
@@ -198,7 +203,7 @@ foreach p $nb_opt(plus) { lappend plus [string trimleft $p "+"] }
 if {[regexp {^[A-Z][A-Z0-9]*$} $nb_opt(test)]} { lappend plus "TEST=$nb_opt(test)" }
 
 set debug off
-if {$nb_opt(wave) || $nb_opt(gui)} { set debug typical }
+if {$nb_opt(wave) || $nb_opt(gui) || $nb_opt(saif) ne ""} { set debug typical }
 
 # ---------------------------------------------------------------- run
 set nb_old [pwd]
@@ -235,7 +240,47 @@ foreach t $nb_tops {
       exec {*}$xsim ${top}_snap --file gui.args --gui &
       set result "xsim GUI opened"
     } else {
-      if {$nb_opt(wave)} {
+      if {$nb_opt(saif) ne ""} {
+        # switching activity of one instance for Genus power (E11, F67).
+        # xsim names a generate instance by its path inside the module:
+        # "g_row[3].g_col[3].u_tile" under dut (12 Dec, from the .wdb; the
+        # README's g_row[3]/g_col[3]/u_tile found nothing), and get_objects may
+        # read brackets as a glob class. So the scope is tried with '.' and
+        # with '/' between the generate levels, each with plain, escaped and
+        # '?' brackets, after printing the scopes under dut. Every command is
+        # caught (an error in a --tclbatch script leaves xsim waiting at its
+        # prompt for ever), and nothing is logged if no form matches (listing
+        # the whole mesh's objects took over 5 min).
+        set nb_s0 $nb_opt(saif)
+        regsub {/(g_row[^/]*)/(g_col[^/]*)/} $nb_s0 {/\1.\2.} nb_s1
+        set nb_pats {}
+        foreach nb_s [list $nb_s1 $nb_s0] {
+          foreach nb_m [list {} {[ \\[ ] \\]} {[ ? ] ?}] {
+            lappend nb_pats "[string map $nb_m $nb_s]/*"
+          }
+        }
+        regsub {/g_row.*$} $nb_s0 {} nb_up
+        set fh [open saif.tcl w]
+        puts $fh [string map [list @SAIF@ ${top}.saif @UP@ $nb_up @PATS@ [list $nb_pats]] {
+if {[catch {open_saif @SAIF@} nb_e]} { puts "run.tcl SAIF: ERROR: open_saif: $nb_e"; quit }
+if {[catch {get_scopes @UP@/*} nb_s]} { set nb_s [list "get_scopes failed: $nb_s"] }
+puts "run.tcl SAIF: [llength $nb_s] scopes under @UP@, the first 12: [lrange $nb_s 0 11]"
+set nb_objs {}
+foreach nb_p @PATS@ {
+  if {![catch {get_objects -r $nb_p} nb_o] && [llength $nb_o] > 0} {
+    set nb_objs $nb_o
+    puts "run.tcl SAIF: logging [llength $nb_o] objects matching $nb_p"
+    break
+  }
+}
+if {[llength $nb_objs] == 0 || [catch {log_saif $nb_objs} nb_e]} { puts "run.tcl SAIF: ERROR: nothing logged"; quit }
+if {[catch {run all} nb_e]} { puts "run.tcl SAIF: run all: $nb_e" }
+if {[catch {close_saif} nb_e]} { puts "run.tcl SAIF: ERROR: close_saif: $nb_e" }
+quit}]
+        close $fh
+        lappend sargs --tclbatch saif.tcl
+        puts "run.tcl: recording SAIF of $nb_opt(saif) to [file normalize ${top}.saif]"
+      } elseif {$nb_opt(wave)} {
         set fh [open wave.tcl w]
         puts $fh "log_wave -recursive *"
         puts $fh "run all"

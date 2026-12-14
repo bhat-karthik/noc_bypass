@@ -1,0 +1,4 @@
+2026-12-10 17:32:32 E13_16x16_C_region_k1.10_s2 PASS checks=15085738 errors=0 cycles=12127 1305 s
+2026-12-10 17:54:17 E13_16x16_B_region_k1.20_s2 JAM checks=166774848 errors=0 cycles=212006 4597 s
+2026-12-10 19:10:54 E13_16x16_C_region_k1.40_s1 JAM checks=172899731 errors=0 cycles=212006 4629 s
+2026-12-10 20:28:03 E13_16x16_B_region_k1.40_s3 JAM checks=164802725 errors=0 cycles=212006 4759 s

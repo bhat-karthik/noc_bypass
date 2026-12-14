@@ -1,0 +1,22 @@
+# Verilator in the cloud (Claude): the testbench, seed and plusargs of sweep.tcl -jam; plusargs: +SEED=1 +RUNID=E8_D_ep8192_region_k0.95 +TEST=PERF +PATTERN=region +RATE=0.15675 +PLOCAL=0.5 +JAM_OK=1
+==========================================================================
+TEST   CT01-CT05  mesh 8x8, 4 VC, adaptive routing, design D, 4x4 regions, k_L 4 from reset and by demand every epoch of 8192, B_MAX 10, TIGHT subslots of 34 (local 18) cycles
+SEED   1 (from +SEED)
+==========================================================================
+INFO   design D controller: policy PROP, damping 1, epochs of 8192 cycles, k_L 1..15 from 4
+PHASE  PERF E8_D_ep8192_region_k0.95: region at 0.1568 packets/node/cycle, p_data 0.333, stall 0.000, 40960 + 10000 cycles
+INFO   PERF: 100100 packets measured, latency avg 33.03 p99 86 max 191, offered 0.3664 accepted 0.3662 flits/node/cycle
+INFO   PERF: zero-load latency of the measured packets 23.58, jain 0.9991, worst flow 83.92
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.17% of packets; 973 bursts in 36904 turns, 0 turns cancelled; k_L 2..4, 2 changes
+INFO   PERF: turns of one pair inside a region every 59..2225 cycles (960 pairs), across regions every 16020..19417 (3072 pairs)
+CSV,E8_D_ep8192_region_k0.95,D,8,4,region,0.3333,10,TIGHT,PROP,8192,0.1568,1,33.028,30,86,191,0.3664,0.3662,0.0017,0.0009,0.9991,83.923,0,0,100100,0,51053,36904,973,0,0,1317,1033,36920,36920,0,35931,28752,2.508,2,4,2,0.4008,2225,19417,4;3;2;2;2;2;2
+INFO   design C run: 1036 local and 853 global subslots checked tile by tile, 24912 local and 11992 global turns, 25 local and 2 global rounds checked pair by pair
+INFO   design C run: 105 frames checked, 2 k_L changes, 18648 local-phase cycles checked for containment, 2176 lookaheads followed on links and 973 at NIs
+INFO   design C run: 973 bursts (792 in local slots), 0 whose last flits landed in the other phase
+INFO   design D run: 6 epochs checked, 2 plan changes, k_L 2..4; every tile had each new plan by cycle 58 (bound 58); 0 saturated tile sums
+INFO   cycles simulated 51070
+==========================================================================
+RESULT PERF PASS checks=20381887 errors=0 seed=1
+==========================================================================
+- tb/common/tb_pkg.sv:146: Verilog $finish

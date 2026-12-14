@@ -1,0 +1,23 @@
+2026-12-08 22:14:28 E8_D_ep32768_uniform_k0.95 PASS checks=62913372 errors=0 cycles=173940 0 s (copy of E1_8x8_D_uniform_k0.95_s1)
+2026-12-08 22:54:20 E8_D_ep32768_region_k0.95 PASS checks=69456203 errors=0 cycles=173916 0 s (copy of E2_8x8_D_region_k0.95)
+2026-12-09 20:54:03 E8_D_ep16384_uniform_k0.95 PASS checks=33286558 errors=0 cycles=92082 190 s
+2026-12-09 20:54:03 E8_D_ep16384_region_k0.95 PASS checks=36744644 errors=0 cycles=92005 191 s
+2026-12-09 21:04:29 E8_D_ep65536_uniform_k0.95 PASS checks=122222732 errors=0 cycles=337767 681 s
+2026-12-09 21:04:29 E8_D_ep65536_region_k0.95 PASS checks=134904714 errors=0 cycles=337765 687 s
+2026-12-09 21:22:50 E8_D_ep8192_uniform_k0.95 PASS checks=18454566 errors=0 cycles=51046 107 s
+2026-12-09 21:22:50 E8_D_ep8192_region_k0.95 PASS checks=20381887 errors=0 cycles=51070 108 s
+2026-12-09 21:31:55 E8_D_ep131072_uniform_k0.95 PASS checks=240797486 errors=0 cycles=665479 1386 s
+2026-12-09 21:31:55 E8_D_ep131072_region_k0.95 PASS checks=265161535 errors=0 cycles=665439 1389 s
+2026-12-09 22:03:02 E8_D_reg2t4_region_k0.95 PASS checks=69743131 errors=0 cycles=173913 379 s
+2026-12-09 22:03:02 E8_D_reg2t4_region_k0.70 PASS checks=60954467 errors=0 cycles=173916 380 s
+2026-12-09 22:09:21 E8_D_reg2t4_region_k0.40 PASS checks=50478290 errors=0 cycles=173918 488 s
+2026-12-09 22:19:12 E8_D_bmax5_uniform_k0.95 PASS checks=63188154 errors=0 cycles=173934 363 s
+2026-12-09 22:19:12 E8_D_bmax5_region_k0.95 PASS checks=69784719 errors=0 cycles=173916 371 s
+2026-12-09 22:32:20 E8_D_kmax31_uniform_k0.95 PASS checks=62913372 errors=0 cycles=173940 353 s
+2026-12-09 22:32:20 E8_D_kmax31_region_k0.95 PASS checks=69456203 errors=0 cycles=173916 355 s
+2026-12-09 22:45:16 E8_D_kmax7_uniform_k0.95 PASS checks=62913372 errors=0 cycles=173940 356 s
+2026-12-09 22:45:16 E8_D_kmax7_region_k0.95 PASS checks=69456203 errors=0 cycles=173916 364 s
+2026-12-09 22:51:12 E8_D_reg2_region_k0.95 PASS checks=69707992 errors=0 cycles=173920 370 s
+2026-12-09 22:51:19 E8_D_reg2_uniform_k0.95 PASS checks=63354189 errors=0 cycles=173923 373 s
+2026-12-09 23:04:04 E8_D_bmax15_uniform_k0.95 PASS checks=62701451 errors=0 cycles=173924 334 s
+2026-12-09 23:04:04 E8_D_bmax15_region_k0.95 PASS checks=69195963 errors=0 cycles=173924 335 s

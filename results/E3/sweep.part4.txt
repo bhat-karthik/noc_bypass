@@ -1,0 +1,22 @@
+2026-12-07 01:53:17 E3_8x8_A_V1_uniform_k1.10 PASS checks=438600 errors=0 cycles=12071 56 s
+2026-12-07 01:54:12 E3_8x8_A_V1_transpose_k1.10 PASS checks=543544 errors=0 cycles=24037 86 s
+2026-12-07 01:56:11 E3_8x8_A_V2_uniform_k1.10 PASS checks=1141247 errors=0 cycles=12407 111 s
+2026-12-07 01:58:03 E3_8x8_A_V2_transpose_k1.10 PASS checks=1279789 errors=0 cycles=29151 163 s
+2026-12-07 02:01:23 E3_8x8_A_V4_uniform_k1.10 PASS checks=2136009 errors=0 cycles=14209 210 s
+2026-12-07 02:04:53 E3_8x8_A_V4_transpose_k1.10 PASS checks=2172437 errors=0 cycles=31362 257 s
+2026-12-07 02:09:51 E3_8x8_B_V1_transpose_k0.30 PASS checks=2487207 errors=0 cycles=12075 50 s
+2026-12-07 02:11:20 E3_8x8_B_V2_uniform_k0.60 PASS checks=2959828 errors=0 cycles=12072 99 s
+2026-12-07 02:12:58 E3_8x8_B_V2_transpose_k0.90 PASS checks=3447546 errors=0 cycles=12402 130 s
+2026-12-07 02:15:48 E3_8x8_B_V4_transpose_k0.30 PASS checks=2924756 errors=0 cycles=12063 104 s
+2026-12-07 02:18:21 E3_8x8_D_V1_transpose_k0.60 PASS checks=40433904 errors=0 cycles=173911 971 s
+2026-12-07 02:35:07 E3_8x8_D_V2_transpose_k0.60 PASS checks=46253519 errors=0 cycles=173918 1622 s
+2026-12-07 03:02:48 E3_8x8_D_V4_transpose_k0.60 PASS checks=53325960 errors=0 cycles=173915 2520 s
+2026-12-09 10:48:48 E3_8x8_B_V1_uniform_k1.10 JAM checks=41672910 errors=0 cycles=212006 582 s
+2026-12-09 10:59:07 E3_8x8_B_V2_uniform_k1.10 PASS checks=28706002 errors=0 cycles=140782 559 s
+2026-12-09 11:09:05 E3_8x8_B_V4_uniform_k1.10 PASS checks=16659218 errors=0 cycles=73587 488 s
+2026-12-09 11:17:47 E3_8x8_D_V1_uniform_k0.95 JAM checks=79045222 errors=0 cycles=373846 1396 s
+2026-12-09 11:41:03 E3_8x8_D_V1_transpose_k0.95 PASS checks=47438772 errors=0 cycles=195407 1295 s
+2026-12-09 12:03:12 E3_8x8_D_V2_uniform_k0.95 PASS checks=50474442 errors=0 cycles=173921 1990 s
+2026-12-09 12:36:21 E3_8x8_D_V2_transpose_k0.95 NONE checks=- errors=- cycles=- 1486 s
+2026-12-09 13:01:09 E3_8x8_D_V4_uniform_k0.95 BUILD build failed: see D:/noc_bypass/sim/vivado/work/tb_mesh_d__TB_MESH_N_8__TB_EPOCH_32768__TB_NUM_VC_4__part4/compile.log and elaborate.log
+2026-12-09 13:01:09 E3_8x8_D_V4_transpose_k0.95 BUILD build failed: see D:/noc_bypass/sim/vivado/work/tb_mesh_d__TB_MESH_N_8__TB_EPOCH_32768__TB_NUM_VC_4__part4/compile.log and elaborate.log

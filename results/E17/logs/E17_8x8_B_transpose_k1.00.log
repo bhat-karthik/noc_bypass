@@ -1,0 +1,81 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec 13 03:31:38 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_b_snap/xsim_script.tcl
+# xsim {tb_mesh_b_snap} -testplusarg SEED=1 -testplusarg RUNID=E17_8x8_B_transpose_k1.00 -testplusarg TEST=PERF -testplusarg PATTERN=transpose -testplusarg RATE=0.13560 -testplusarg WARMUP=163840 -testplusarg DRAIN=20000 -testplusarg TRACE=4096 -testplusarg JAM_OK=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   BP01-BP10  mesh 8x8, 4 VC, adaptive routing, design B, B_MAX 10, TIGHT subslots of 34 cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E17_8x8_B_transpose_k1.00: transpose at 0.1356 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E17_8x8_B_transpose_k1.00,4096,33181,103.76,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,8192,33792,225.87,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,12288,33689,355.21,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,16384,34105,480.23,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,20480,33584,596.27,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,24576,33842,725.60,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,28672,33881,896.38,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,32768,33969,958.40,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,36864,33740,1105.51,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,40960,33985,1192.57,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,45056,33897,1325.69,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,49152,33803,1475.39,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,53248,33610,1646.41,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,57344,33885,1747.85,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,61440,33744,1793.47,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,65536,33857,1937.08,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,69632,33851,2086.80,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,73728,34002,2178.47,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,77824,33706,2180.64,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,81920,33906,2222.10,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,86016,33662,2449.81,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,90112,33914,2653.30,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,94208,33685,2647.46,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,98304,33818,2765.89,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,102400,34042,2926.50,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,106496,33676,2931.06,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,110592,33664,3082.44,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,114688,33755,3494.62,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,118784,33972,3414.62,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,122880,33537,3451.67,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,126976,33722,3626.45,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,131072,33736,3894.78,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,135168,33940,3919.08,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,139264,33509,4193.53,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,143360,34045,4085.31,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,147456,33754,4363.66,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,151552,33768,4608.97,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,155648,33955,4426.62,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,159744,34014,4343.09,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,163840,33867,4989.02,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,167936,33570,4991.87,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,172032,33919,5231.33,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,176128,20959,20323.97,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,180224,8467,70005.99,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,184320,8397,65332.67,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,188416,8329,60664.76,0,0.0000
+TRACE,E17_8x8_B_transpose_k1.00,192512,8109,56181.42,0,0.0000
+INFO   PERF: JAM, not drained after 20000 cycles; 10883 measured packets never delivered, 31102 packets still in the mesh
+INFO   PERF: 75686 packets measured, latency avg 123.22 p99 2818 max 3243, offered 0.3150 accepted 0.3003 flits/node/cycle
+INFO   PERF: zero-load latency of the measured packets 25.74, jain 0.8740, worst flow 2725.36
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.16% of packets; 2627 bursts in 75616 turns, 0 turns cancelled
+CSV,E17_8x8_B_transpose_k1.00,B,8,4,transpose,0.3333,10,TIGHT,-,-,0.1356,1,123.221,37,2818,3243,0.3150,0.3003,0.0016,0.0012,0.8740,2725.363,0,0,75686,2,193842,75616,2627,0,0,6808,3744,75624,75624,0,72989,66016,-,-,-,-,-,-,-,-
+INFO   cycles simulated 193847
+==========================================================================
+RESULT PERF JAM checks=65775939 errors=0 seed=1
+==========================================================================
+$finish called at time : 1938475 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 146
+run: Time (s): cpu = 00:00:03 ; elapsed = 00:52:18 . Memory (MB): peak = 286.363 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 360772 KB (Peak: 360772 KB), Simulation CPU Usage: 3119655 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 04:23:58 2026...

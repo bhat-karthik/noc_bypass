@@ -1,0 +1,75 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 20:22:55 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_b_snap/xsim_script.tcl
+# xsim {tb_mesh_b_snap} -testplusarg SEED=1 -testplusarg RUNID=E12_B_uniform_k0.90 -testplusarg TEST=PERF -testplusarg PATTERN=uniform -testplusarg RATE=0.11988 -testplusarg WARMUP=163840 -testplusarg DRAIN=20000 -testplusarg TRACE=4096 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   BP01-BP10  mesh 8x8, 4 VC, adaptive routing, design B, B_MAX 10, TIGHT subslots of 34 cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E12_B_uniform_k0.90: uniform at 0.1199 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E12_B_uniform_k0.90,4096,30753,36.52,0,0.0000
+TRACE,E12_B_uniform_k0.90,8192,31539,38.45,0,0.0000
+TRACE,E12_B_uniform_k0.90,12288,31354,36.63,0,0.0000
+TRACE,E12_B_uniform_k0.90,16384,31553,36.65,0,0.0000
+TRACE,E12_B_uniform_k0.90,20480,31335,36.73,0,0.0000
+TRACE,E12_B_uniform_k0.90,24576,31735,36.60,0,0.0000
+TRACE,E12_B_uniform_k0.90,28672,31316,36.19,0,0.0000
+TRACE,E12_B_uniform_k0.90,32768,31413,36.57,0,0.0000
+TRACE,E12_B_uniform_k0.90,36864,31695,37.19,0,0.0000
+TRACE,E12_B_uniform_k0.90,40960,31373,36.33,0,0.0000
+TRACE,E12_B_uniform_k0.90,45056,31312,36.67,0,0.0000
+TRACE,E12_B_uniform_k0.90,49152,31181,36.35,0,0.0000
+TRACE,E12_B_uniform_k0.90,53248,31338,36.34,0,0.0000
+TRACE,E12_B_uniform_k0.90,57344,31479,36.47,0,0.0000
+TRACE,E12_B_uniform_k0.90,61440,31355,36.06,0,0.0000
+TRACE,E12_B_uniform_k0.90,65536,31408,36.58,0,0.0000
+TRACE,E12_B_uniform_k0.90,69632,31513,36.22,0,0.0000
+TRACE,E12_B_uniform_k0.90,73728,31470,37.71,0,0.0000
+TRACE,E12_B_uniform_k0.90,77824,31431,36.83,0,0.0000
+TRACE,E12_B_uniform_k0.90,81920,31584,37.28,0,0.0000
+TRACE,E12_B_uniform_k0.90,86016,31463,37.07,0,0.0000
+TRACE,E12_B_uniform_k0.90,90112,31351,37.98,0,0.0000
+TRACE,E12_B_uniform_k0.90,94208,31708,37.21,0,0.0000
+TRACE,E12_B_uniform_k0.90,98304,31216,36.61,0,0.0000
+TRACE,E12_B_uniform_k0.90,102400,31297,37.03,0,0.0000
+TRACE,E12_B_uniform_k0.90,106496,31362,36.26,0,0.0000
+TRACE,E12_B_uniform_k0.90,110592,31323,37.91,0,0.0000
+TRACE,E12_B_uniform_k0.90,114688,31398,37.40,0,0.0000
+TRACE,E12_B_uniform_k0.90,118784,31276,36.63,0,0.0000
+TRACE,E12_B_uniform_k0.90,122880,31421,36.33,0,0.0000
+TRACE,E12_B_uniform_k0.90,126976,31259,36.60,0,0.0000
+TRACE,E12_B_uniform_k0.90,131072,31464,36.97,0,0.0000
+TRACE,E12_B_uniform_k0.90,135168,31433,36.82,0,0.0000
+TRACE,E12_B_uniform_k0.90,139264,31275,37.75,0,0.0000
+TRACE,E12_B_uniform_k0.90,143360,31549,37.55,0,0.0000
+TRACE,E12_B_uniform_k0.90,147456,31478,36.66,0,0.0000
+TRACE,E12_B_uniform_k0.90,151552,31158,36.28,0,0.0000
+TRACE,E12_B_uniform_k0.90,155648,31013,35.51,0,0.0000
+TRACE,E12_B_uniform_k0.90,159744,31621,37.53,0,0.0000
+TRACE,E12_B_uniform_k0.90,163840,31379,36.98,0,0.0000
+TRACE,E12_B_uniform_k0.90,167936,31388,36.48,0,0.0000
+TRACE,E12_B_uniform_k0.90,172032,31370,37.21,0,0.0000
+INFO   PERF: 76647 packets measured, latency avg 36.77 p99 89 max 221, offered 0.2784 accepted 0.2783 flits/node/cycle
+INFO   PERF: zero-load latency of the measured packets 27.27, jain 0.9987, worst flow 79.18
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.05% of packets; 938 bursts in 67848 turns, 0 turns cancelled
+CSV,E12_B_uniform_k0.90,B,8,4,uniform,0.3333,10,TIGHT,-,-,0.1199,1,36.774,34,89,221,0.2784,0.2783,0.0005,0.0003,0.9987,79.176,0,0,76647,0,173917,67848,938,0,0,1278,974,67848,67848,0,66910,59232,-,-,-,-,-,-,-,-
+INFO   cycles simulated 173934
+==========================================================================
+RESULT PERF PASS checks=59032610 errors=0 seed=1
+==========================================================================
+$finish called at time : 1739345 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 136
+run: Time (s): cpu = 00:00:05 ; elapsed = 01:00:55 . Memory (MB): peak = 286.059 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 332580 KB (Peak: 332580 KB), Simulation CPU Usage: 3599155 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec  5 21:23:52 2026...

@@ -22,6 +22,10 @@
 //   +WARMUP=<n>       cycles before the window      [2000; design D 5 epochs]
 //   +MEASURE=<n>      cycles in the window                            [10000]
 //   +DRAIN=<n>        most cycles to drain                           [200000]
+//   +JAM_OK=1         a point that does not empty (deadlock, or a backlog
+//                     still there after +DRAIN cycles) writes its CSV row
+//                     anyway, with sat 2, and its result line says JAM
+//                     instead of FAIL (D68; sweep.tcl -jam)               [0]
 //   +STALL=<real>     chance per cycle that a sink stalls                 [0]
 //   +TRACE=<n>        also a TRACE line every n cycles of warm-up and window
 //                     (E6): cycle, packets delivered in those n cycles, their
@@ -30,7 +34,11 @@
 //   (design D also takes +POLICY=SQRT and +DAMP=0, read before the test)
 // Output: INFO lines, then two CSV lines (header and row), also written to
 // +CSV=<file>. The cycles column is the length of this point: warm-up,
-// window and drain. Every packet is checked as in N01-N08. Designs B-D add
+// window and drain. The sat column is 1 when accepted < 0.95 offered, and 2
+// for a JAM point (+JAM_OK): its latency columns then cover only the measured
+// packets delivered before the stop, and stalls/t_stall tell a deadlock
+// (stalls 1, t_stall the last delivery) from a slow drain (stalls 0, cycles
+// = warm-up + window + DRAIN). Every packet is checked as in N01-N08. Designs B-D add
 // the bypass and reservation columns of perf_probe (F49), counted over the
 // whole point; designs C and D add k_L and phase columns (M15) and the
 // turn intervals sched_monitor measured in the point (M12):
@@ -50,7 +58,8 @@
     real         rt, rf, pdata, stall, plocal, hfrac, f, fa, fb;
     int unsigned warm, meas, dmax, c0, trn, plen;
     int          treg, m0, m1, k, kmn, kmx, kch, kprev, gl_max, gl_min, gl_n, gg_max, gg_min, gg_n;
-    bit          ok;
+    int          jam_ok;
+    bit          ok, jam;
     int          stalls0;
     string       dsg;
     longint unsigned q_cyc, q_kl, q_loc;
@@ -79,6 +88,7 @@
     if (!$value$plusargs("MEASURE=%d", meas))  meas  = 10000;
     if (!$value$plusargs("DRAIN=%d", dmax))    dmax  = DRAIN_MAX;
     if (!$value$plusargs("TRACE=%d", trn))     trn   = 0;
+    if (!$value$plusargs("JAM_OK=%d", jam_ok)) jam_ok = 0;
     if (!$value$plusargs("RUNID=%s", run_id))  run_id = $sformatf("%s_N%0d_V%0d_%s", dsg, MESH_N, NUM_VC, pat_s);
     traffic_defaults();
     if ($value$plusargs("PLOCAL=%f", plocal))  traffic_pkg::p_local  = plocal;
@@ -132,9 +142,19 @@
       u_rc.run_load(warm, meas, dmax, ok);
     end
     pb      = perf_snap();
-    `TB_CHECK(ok, ("PERF: %s", why_stuck(stalls0, dmax)))
-    stop_if(ok, "PERF");
-    `TB_CHECK(stats_pkg::m_left == 0, ("PERF: %0d measured packets never delivered", stats_pkg::m_left))
+    // D68: with +JAM_OK a point that did not empty keeps its row (sat 2) and
+    // ends as JAM; without it, as before, the run fails and writes no row
+    jam = !ok && jam_ok != 0;
+    if (jam) begin
+      stats_pkg::jam = 1'b1;
+      tb_pkg::jammed = 1'b1;
+      tb_pkg::info($sformatf("PERF: JAM, %s; %0d measured packets never delivered, %0d packets still in the mesh",
+                             why_stuck(stalls0, dmax), stats_pkg::m_left, sb_pkg::outstanding()));
+    end else begin
+      `TB_CHECK(ok, ("PERF: %s", why_stuck(stalls0, dmax)))
+      stop_if(ok, "PERF");
+      `TB_CHECK(stats_pkg::m_left == 0, ("PERF: %0d measured packets never delivered", stats_pkg::m_left))
+    end
     report("PERF");
     tb_pkg::info($sformatf("PERF: zero-load latency of the measured packets %0.2f, jain %0.4f, worst flow %0.2f",
                            stats_pkg::zl_avg(), stats_pkg::jain(), stats_pkg::lat_flow_max()));
@@ -197,7 +217,8 @@
                                       pol_s, ep_s),
                    ",", perf_pkg::row(pa, pb), ",", s});
     end
-    check_idle("PERF");
+    // a JAM point still holds packets: the idle checks would only repeat it
+    if (!jam) check_idle("PERF");
     traffic_defaults();
   endtask
 

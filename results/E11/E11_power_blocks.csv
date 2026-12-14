@@ -1,0 +1,37 @@
+design,block,mw_at_100mhz,pct_of_tile
+A,router without bypass units,2.82326,83.61
+A,bypass units,0,0.0
+A,NI ejection buffer,0.51261,15.18
+A,NI injection,0.02665,0.79
+A,NI other,0.00268,0.08
+A,timetable,0,0.0
+A,"controller (demand counters, node)",0,0.0
+A,rest of the tile,0.01137,0.34
+A,total,3.37657,100.0
+B,router without bypass units,2.99098,71.47
+B,bypass units,0.10573,2.53
+B,NI ejection buffer,1.01644,24.29
+B,NI injection,0.02665,0.64
+B,NI other,0.01051,0.25
+B,timetable,0.01701,0.41
+B,"controller (demand counters, node)",0,0.0
+B,rest of the tile,0.0174,0.42
+B,total,4.18472,100.0
+C,router without bypass units,2.98442,71.06
+C,bypass units,0.10634,2.53
+C,NI ejection buffer,1.01651,24.2
+C,NI injection,0.02663,0.63
+C,NI other,0.01081,0.26
+C,timetable,0.03756,0.89
+C,"controller (demand counters, node)",0,0.0
+C,rest of the tile,0.01748,0.42
+C,total,4.19975,100.0
+D,router without bypass units,3.0066,70.62
+D,bypass units,0.10265,2.41
+D,NI ejection buffer,1.01461,23.83
+D,NI injection,0.02659,0.62
+D,NI other,0.01049,0.25
+D,timetable,0.03731,0.88
+D,"controller (demand counters, node)",0.04139,0.97
+D,rest of the tile,0.01792,0.42
+D,total,4.25756,100.0

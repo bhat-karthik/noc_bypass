@@ -1,0 +1,7 @@
+2026-12-06 11:44:38 E12b_B_region0.50_k1.00_s2 FAIL checks=51335116 errors=2 cycles=- 1875 s
+2026-12-06 12:15:53 E12b_C_region0.75_k1.00_s2 PASS checks=85570001 errors=0 cycles=185448 3717 s
+2026-12-06 13:17:50 E12b_D_region0.75_k1.10_s2 FAIL checks=81555600 errors=2 cycles=- 3760 s
+2026-12-06 14:20:29 E12b_B_region0.75_k1.00_s3 FAIL checks=71026995 errors=2 cycles=- 2895 s
+2026-12-06 15:08:44 E12b_C_region0.75_k1.10_s3 FAIL checks=85132815 errors=2 cycles=- 3680 s
+2026-12-06 16:10:05 E12b_D_region0.50_k1.05_s1 FAIL checks=52501002 errors=2 cycles=- 1896 s
+2026-12-06 16:41:41 E12b_B_region0.90_k1.00_s1 PASS checks=91859544 errors=0 cycles=192025 3768 s

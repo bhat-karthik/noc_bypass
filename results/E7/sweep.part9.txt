@@ -1,0 +1,9 @@
+2026-12-08 22:14:28 E7_D_PROP_uniform_k0.95 PASS checks=62913372 errors=0 cycles=173940 0 s (copy of E1_8x8_D_uniform_k0.95_s1)
+2026-12-08 22:47:43 E7_D_PROP_hotspot_k0.95 PASS checks=42210570 errors=0 cycles=173895 0 s (copy of E1_8x8_D_hotspot_k0.95_s1)
+2026-12-08 22:48:16 E7_D_PROP_uniform_k0.85 PASS checks=60064583 errors=0 cycles=173916 0 s (copy of E2_8x8_D_uniform_k0.85)
+2026-12-08 22:54:20 E7_D_PROP_region_k0.95 PASS checks=69456203 errors=0 cycles=173916 0 s (copy of E2_8x8_D_region_k0.95)
+2026-12-09 20:10:10 E7_D_SQRT_hotspot_k0.95 PASS checks=42210570 errors=0 cycles=173895 316 s
+2026-12-09 20:10:11 E7_D_nodamp_region_k0.95 PASS checks=69432003 errors=0 cycles=173921 326 s
+2026-12-09 20:15:26 E7_D_SQRT_region_k0.95 PASS checks=69296786 errors=0 cycles=173915 478 s
+2026-12-09 21:51:44 E7_D_PROP_hotspot_k0.85 PASS checks=- errors=0 cycles=173894 0 s (copy of E1_8x8_D_hotspot_k0.85_s1, laptop row)
+2026-12-09 21:51:44 E7_D_PROP_region_k0.85 PASS checks=- errors=0 cycles=173897 0 s (copy of E2_8x8_D_region_k0.85, laptop row)

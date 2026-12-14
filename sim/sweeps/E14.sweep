@@ -1,0 +1,33 @@
+# E14: 19 points (written 12 Dec, not by make_sweeps.tcl; run with sweep.tcl -sweep E14 -jam -part k/4)
+# 16x16: the rest of E2_16x16's design-D curve, and designs B and C with D's warm-up
+# where the warm-up matters. Every point warms up 163,840 cycles (+WARMUP=163840,
+# design D's five epochs) and prints a TRACE line every 4,096 cycles, so a point
+# shows whether its latency has settled before the window opens (D67).
+# - D with TB_EPOCH=32768 instead of 262144: five epochs are then 163,840 cycles,
+#   not 1,310,720 (12.7 h at 0.2 of the knee). E8 (8x8): epochs 8,192-131,072 move
+#   D's latency < 1 % up to 0.7 of the knee and stay in the seed spread at 0.95.
+#   E14_16x16_D_uniform_k0.20 repeats E2_16x16_D_uniform_k0.20 (epoch 262144) as
+#   the 16x16 check of that change. Replaces E2_16x16's 13 design-D points still to
+#   run; 0.85 of the knee is left out.
+# - B and C at transpose 0.80 (E2, 2,000-cycle warm-up: 113-116 cycles, p99 1,365-
+#   1,513, queues still growing) and at 0.95 of each knee: D67 equal warm-ups.
+# Order: about 15-20 h per window on four windows, design D first in each part.
+E14_16x16_D_region_k0.20                     tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.01650 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_uniform_k0.20                    tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=uniform -plus +RATE=0.01332 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_uniform_k0.50                    tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=uniform -plus +RATE=0.03330 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_transpose_k0.95                  tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.06441 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_transpose_k0.50                  tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.03390 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_region_k0.50                     tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.04125 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_transpose_k0.80                  tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.05424 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_B_uniform_k0.95                    tb_mesh_b  -seed 1 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=uniform -plus +RATE=0.06327 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_region_k0.80                     tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.06600 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_uniform_k0.80                    tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=uniform -plus +RATE=0.05328 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_region_k0.95                     tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.07838 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_C_uniform_k0.95                    tb_mesh_c  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=uniform -plus +RATE=0.06327 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_C_transpose_k0.80                  tb_mesh_c  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.05424 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_B_transpose_k0.80                  tb_mesh_b  -seed 1 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.05424 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_D_uniform_k0.95                    tb_mesh_d  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=uniform -plus +RATE=0.06327 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_C_transpose_k0.95                  tb_mesh_c  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.06441 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_B_region_k0.95                     tb_mesh_b  -seed 1 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.07838 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_C_region_k0.95                     tb_mesh_c  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.07838 -plus +PLOCAL=0.5 -plus +TREGION=4 -plus +WARMUP=163840 -plus +TRACE=4096
+E14_16x16_B_transpose_k0.95                  tb_mesh_b  -seed 1 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.06441 -plus +WARMUP=163840 -plus +TRACE=4096

@@ -1,0 +1,51 @@
+--- /home/claude/noc/tb/mesh/mesh_bench.sv	2026-12-04 05:55:23.081064412 +0000
++++ tb/mesh/mesh_bench.sv	2026-12-07 15:12:59.041697611 +0000
+@@ -904,4 +904,48 @@
+     tb_pkg::watchdog(t_max);
+   end
+ 
++
++  // ---------------------------------------------------------------- waveform monitors (scratch copy only)
++`ifdef WAVE_B
++  int wfd;
++  initial wfd = $fopen("wave_b.csv", "w");
++  always @(posedge clk)
++    $fwrite(wfd, "C,%0d,%0d,%0d,%0d\n", cyc, dut.g_row[0].g_col[0].u_tile.g_tt.slot,
++            dut.g_row[0].g_col[0].u_tile.g_tt.sub, dut.g_row[0].g_col[0].u_tile.g_tt.unused_setup);
++  for (genvar wy = 0; wy < MESH_N; wy++) begin : g_wy
++    for (genvar wx = 0; wx < MESH_N; wx++) begin : g_wx
++      always @(posedge clk)
++        $fwrite(wfd, "T,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d\n", cyc, wy*MESH_N+wx,
++          dut.g_row[wy].g_col[wx].u_tile.tx_go, dut.g_row[wy].g_col[wx].u_tile.tx_dst, dut.g_row[wy].g_col[wx].u_tile.dec, dut.g_row[wy].g_col[wx].u_tile.dec_src, dut.g_row[wy].g_col[wx].u_tile.cx_inj.vld, dut.g_row[wy].g_col[wx].u_tile.cx_inj.tgt, dut.g_row[wy].g_col[wx].u_tile.la_loc.vld,
++          {dut.g_row[wy].g_col[wx].u_tile.u_router.out_la_o[3].vld, dut.g_row[wy].g_col[wx].u_tile.u_router.out_la_o[2].vld, dut.g_row[wy].g_col[wx].u_tile.u_router.out_la_o[1].vld, dut.g_row[wy].g_col[wx].u_tile.u_router.out_la_o[0].vld},
++          {dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[4].vld & dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[4].byp, dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[3].vld & dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[3].byp,
++           dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[2].vld & dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[2].byp, dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[1].vld & dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[1].byp,
++           dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[0].vld & dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[0].byp},
++          {dut.g_row[wy].g_col[wx].u_tile.u_router.out_cx_o[3].vld, dut.g_row[wy].g_col[wx].u_tile.u_router.out_cx_o[2].vld, dut.g_row[wy].g_col[wx].u_tile.u_router.out_cx_o[1].vld, dut.g_row[wy].g_col[wx].u_tile.u_router.out_cx_o[0].vld},
++          dut.g_row[wy].g_col[wx].u_tile.u_ni.g_byp.u_resv.res_q, dut.g_row[wy].g_col[wx].u_tile.u_ni.g_byp.u_resv.fill_q, dut.g_row[wy].g_col[wx].u_tile.u_router.out_flit_o[4].ftype);
++    end
++  end
++`endif
++`ifdef WAVE_C
++  int wfd;
++  initial wfd = $fopen("wave_c.csv", "w");
++  always @(posedge clk)
++    $fwrite(wfd, "S,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d\n", cyc,
++      dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.loc_o, dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.kl_o,
++      dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.slot_l_o, dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.sub_l_o,
++      dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.slot_g_o, dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.sub_g_o,
++      dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.st_o.l_setup, dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.st_o.g_setup,
++      dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.sub_go_o, dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.tick_o,
++      dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.st_o.lc);
++`endif
++`ifdef WAVE_D
++  int wfd;
++  initial wfd = $fopen("wave_d.csv", "w");
++  always @(posedge clk)
++    $fwrite(wfd, "D,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d\n", cyc, dut.t_tick[0], dut.c_plan,
++      dut.t_plan_i[0], dut.t_plan_i[MESH_N*MESH_N-1],
++      dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.kl_o, dut.g_row[0].g_col[0].u_tile.g_tt2.u_seq.loc_o,
++      dut.g_row[MESH_N-1].g_col[MESH_N-1].u_tile.g_tt2.u_seq.kl_o, dut.g_row[MESH_N-1].g_col[MESH_N-1].u_tile.g_tt2.u_seq.loc_o);
++`endif
++
+ endmodule

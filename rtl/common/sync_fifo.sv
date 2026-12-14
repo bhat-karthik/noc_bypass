@@ -15,6 +15,12 @@
 //   nothing. With CHECK = 1 they stop the simulation, because in the router
 //   they can only come from a credit or allocation bug. So does an X on
 //   push_i or pop_i.
+//   GUARD = 0 drops the full check from the write, for users whose credits
+//   never push into a full FIFO (the router's VC buffers, the NI ejection
+//   buffer): a push and a pop while full still work, and an illegal push
+//   would overwrite the oldest entry, which CHECK = 1 stops first. It keeps
+//   the pop, and with it the switch allocation, off every entry's write
+//   enable: the tile's critical path in synthesis with GUARD = 1 (E11).
 //   rdata_o is undefined while empty_o is 1 (X in four-state simulators):
 //   gate every use of it with !empty_o.
 //   Any DEPTH from 1 up; it need not be a power of two (a VC holds 5 flits).
@@ -27,6 +33,7 @@ module sync_fifo #(
   parameter int WIDTH = 8,
   parameter int DEPTH = 4,
   parameter bit CHECK = 1'b1,                            // simulation checks on
+  parameter bit GUARD = 1'b1,                            // 0: no full check on the write
   parameter int PW    = (DEPTH > 1) ? $clog2(DEPTH) : 1, // pointer width: derived
   parameter int CW    = $clog2(DEPTH + 1)                // count width: derived
 ) (
@@ -52,7 +59,7 @@ module sync_fifo #(
   assign rdata_o = mem_q[rd_q];
 
   assign do_pop  = pop_i & ~empty_o;
-  assign do_push = push_i & (~full_o | do_pop);
+  assign do_push = GUARD ? (push_i & (~full_o | do_pop)) : push_i;
 
   // Pointers wrap at DEPTH, which need not be a power of two
   function automatic logic [PW-1:0] next_ptr(logic [PW-1:0] p);

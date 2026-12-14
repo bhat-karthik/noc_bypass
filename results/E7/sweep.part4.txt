@@ -1,0 +1,7 @@
+2026-12-07 12:49:59 E7_D_SQRT_hotspot_k0.50 PASS checks=39315654 errors=0 cycles=173902 1069 s
+2026-12-07 13:07:48 E7_D_nodamp_uniform_k0.50 PASS checks=50159191 errors=0 cycles=173920 2183 s
+2026-12-07 13:44:11 E7_D_nodamp_region_k0.50 PASS checks=53679074 errors=0 cycles=173904 2275 s
+2026-12-07 14:22:12 E7_D_nodamp_uniform_k0.80 PASS checks=58617169 errors=0 cycles=173913 2957 s
+2026-12-08 21:09:52 E7_D_nodamp_uniform_k0.85 PASS checks=60025204 errors=0 cycles=173913 3064 s
+2026-12-09 09:24:02 E7_D_SQRT_uniform_k0.95 PASS checks=62913372 errors=0 cycles=173940 3663 s
+2026-12-09 10:25:06 E7_D_nodamp_hotspot_k0.95 PASS checks=42173351 errors=0 cycles=173895 1382 s

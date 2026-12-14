@@ -1,0 +1,15 @@
+2026-12-07 03:14:37 E3_8x8_A_V1_uniform_k0.30 PASS checks=122831 errors=0 cycles=12062 41 s
+2026-12-07 03:15:19 E3_8x8_A_V1_transpose_k0.30 PASS checks=151362 errors=0 cycles=12075 44 s
+2026-12-07 03:16:42 E3_8x8_A_V2_uniform_k0.30 PASS checks=316373 errors=0 cycles=12072 72 s
+2026-12-07 03:17:54 E3_8x8_A_V2_transpose_k0.30 PASS checks=352021 errors=0 cycles=12082 69 s
+2026-12-07 03:19:45 E3_8x8_A_V4_uniform_k0.30 PASS checks=581459 errors=0 cycles=12056 101 s
+2026-12-07 03:21:26 E3_8x8_A_V4_transpose_k0.30 PASS checks=591004 errors=0 cycles=12063 110 s
+2026-12-07 03:24:04 E3_8x8_B_V1_uniform_k0.30 PASS checks=2456238 errors=0 cycles=12062 59 s
+2026-12-07 03:25:03 E3_8x8_B_V1_transpose_k0.60 PASS checks=2642193 errors=0 cycles=12101 77 s
+2026-12-07 03:27:05 E3_8x8_B_V2_uniform_k0.90 PASS checks=3271806 errors=0 cycles=12073 153 s
+2026-12-07 03:30:23 E3_8x8_B_V4_uniform_k0.30 PASS checks=2914079 errors=0 cycles=12057 137 s
+2026-12-07 03:32:40 E3_8x8_B_V4_transpose_k0.60 PASS checks=3518998 errors=0 cycles=12078 201 s
+2026-12-07 03:36:07 E3_8x8_B_V1_transpose_k1.10 PASS checks=4217124 errors=0 cycles=18958 125 s
+2026-12-07 03:39:08 E3_8x8_D_V1_uniform_k0.30 PASS checks=37835473 errors=0 cycles=173907 961 s
+2026-12-07 03:55:49 E3_8x8_D_V2_uniform_k0.30 PASS checks=40648459 errors=0 cycles=173906 1442 s
+2026-12-07 04:20:37 E3_8x8_D_V4_uniform_k0.30 PASS checks=44555577 errors=0 cycles=173904 2103 s

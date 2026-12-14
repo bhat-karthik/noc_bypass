@@ -1,0 +1,79 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec 13 11:48:23 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_c_snap/xsim_script.tcl
+# xsim {tb_mesh_c_snap} -testplusarg SEED=1 -testplusarg RUNID=E17_8x8_C_bitcomp_k0.90 -testplusarg TEST=PERF -testplusarg PATTERN=bitcomp -testplusarg RATE=0.05751 -testplusarg WARMUP=163840 -testplusarg DRAIN=20000 -testplusarg TRACE=4096 -testplusarg JAM_OK=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   TL01-TL06  mesh 8x8, 4 VC, adaptive routing, design C, 4x4 regions, k_L 4 from reset, epoch 32768, B_MAX 10, TIGHT subslots of 34 (local 18) cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E17_8x8_C_bitcomp_k0.90: bitcomp at 0.0575 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E17_8x8_C_bitcomp_k0.90,4096,14748,49.41,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,8192,14926,49.76,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,12288,15070,51.51,4,0.5186
+TRACE,E17_8x8_C_bitcomp_k0.90,16384,15132,49.66,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,20480,15088,49.30,4,0.5149
+TRACE,E17_8x8_C_bitcomp_k0.90,24576,15176,51.43,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,28672,15272,52.08,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,32768,15096,52.57,4,0.5132
+TRACE,E17_8x8_C_bitcomp_k0.90,36864,14982,50.36,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,40960,15080,49.38,4,0.5203
+TRACE,E17_8x8_C_bitcomp_k0.90,45056,15120,50.79,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,49152,15129,55.76,4,0.5383
+TRACE,E17_8x8_C_bitcomp_k0.90,53248,15022,52.13,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,57344,14921,50.18,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,61440,15041,52.81,4,0.5256
+TRACE,E17_8x8_C_bitcomp_k0.90,65536,15072,49.42,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,69632,15039,49.34,4,0.5330
+TRACE,E17_8x8_C_bitcomp_k0.90,73728,15077,52.81,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,77824,14993,50.76,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,81920,15153,50.91,4,0.5310
+TRACE,E17_8x8_C_bitcomp_k0.90,86016,15279,53.44,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,90112,15110,50.91,4,0.5276
+TRACE,E17_8x8_C_bitcomp_k0.90,94208,15053,50.55,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,98304,15170,53.81,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,102400,15080,50.76,4,0.5364
+TRACE,E17_8x8_C_bitcomp_k0.90,106496,15182,55.72,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,110592,15161,50.40,4,0.5222
+TRACE,E17_8x8_C_bitcomp_k0.90,114688,15057,50.95,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,118784,14877,48.73,4,0.5112
+TRACE,E17_8x8_C_bitcomp_k0.90,122880,15056,50.47,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,126976,15141,53.37,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,131072,14924,50.90,4,0.5168
+TRACE,E17_8x8_C_bitcomp_k0.90,135168,15071,51.80,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,139264,15229,52.73,4,0.5166
+TRACE,E17_8x8_C_bitcomp_k0.90,143360,14956,48.61,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,147456,14933,51.75,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,151552,15050,52.43,4,0.5115
+TRACE,E17_8x8_C_bitcomp_k0.90,155648,15208,54.96,4,0.5095
+TRACE,E17_8x8_C_bitcomp_k0.90,159744,15081,50.77,4,0.5220
+TRACE,E17_8x8_C_bitcomp_k0.90,163840,14913,50.96,4,0.5400
+TRACE,E17_8x8_C_bitcomp_k0.90,167936,15312,54.33,4,0.5366
+TRACE,E17_8x8_C_bitcomp_k0.90,172032,14979,51.21,4,0.5095
+INFO   PERF: 36881 packets measured, latency avg 52.15 p99 122 max 345, offered 0.1347 accepted 0.1347 flits/node/cycle
+INFO   PERF: zero-load latency of the measured packets 38.25, jain 0.9972, worst flow 68.58
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.19% of packets; 981 bursts in 143136 turns, 0 turns cancelled; k_L 4..4, 0 changes
+INFO   PERF: turns of one pair inside a region every 59..1651 cycles (960 pairs), across regions every 21708..21708 (3072 pairs)
+CSV,E17_8x8_C_bitcomp_k0.90,C,8,4,bitcomp,0.3333,10,TIGHT,fixed4,32768,0.0575,1,52.145,51,122,345,0.1347,0.1347,0.0019,0.0010,0.9972,68.580,0,0,36881,0,173909,143136,981,0,0,1159,1011,143152,143152,0,142155,109472,4.000,4,4,0,0.5247,1651,21708,4;4;4;4;4;4
+INFO   design C run: 4621 local and 2304 global subslots checked tile by tile, 110880 local and 32256 global turns, 115 local and 7 global rounds checked pair by pair
+INFO   design C run: 287 frames checked, 0 k_L changes, 83174 local-phase cycles checked for containment, 2785 lookaheads followed on links and 981 at NIs
+INFO   design C run: 981 bursts (631 in local slots), 0 whose last flits landed in the other phase
+INFO   cycles simulated 173926
+==========================================================================
+RESULT PERF PASS checks=48603228 errors=0 seed=1
+==========================================================================
+$finish called at time : 1739265 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 146
+run: Time (s): cpu = 00:00:02 ; elapsed = 00:48:25 . Memory (MB): peak = 291.055 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 682816 KB (Peak: 682816 KB), Simulation CPU Usage: 2876546 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 12:36:50 2026...

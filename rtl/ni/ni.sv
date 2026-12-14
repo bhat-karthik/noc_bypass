@@ -199,7 +199,8 @@ module ni
     assign unused_resv = ^{dec_i, dec_s0_i, dec_loc_i, dec_src_i, dec_mode_i, dec_hops_i, la_loc_i};
   end
 
-  sync_fifo #(.WIDTH(EW), .DEPTH(EJ_DEPTH)) u_ej (
+  // GUARD 0: credits and the bypass reservation never push into a full buffer
+  sync_fifo #(.WIDTH(EW), .DEPTH(EJ_DEPTH), .GUARD(1'b0)) u_ej (
     .clk_i   (clk_i),
     .rst_ni  (rst_ni),
     .push_i  (ej_link_i.vld),

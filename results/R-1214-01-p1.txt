@@ -1,0 +1,100 @@
+D:\Xilinx\Vivado\2024.2>settings64.bat
+
+D:\Xilinx\Vivado\2024.2>cd /d D:\noc_bypass
+
+D:\noc_bypass>sim\vivado\run_1212b.bat 1
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec 12 19:53:56 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E15 (part 1 of 4): 192 points in the sweep, 192 already done, 0 to run here
+sweep.tcl: 192 rows of every part merged into D:/noc_bypass/results/E15/E15.csv
+==================== sweep.tcl E15 (part 1 of 4): 0 points written, 0 not, 0 min ====================
+CSV: D:/noc_bypass/results/E15/E15.csv
+Log of every point: D:/noc_bypass/results/E15/sweep.part1.txt
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 12 19:54:03 2026...
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec 12 19:54:05 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E14 (part 1 of 4): 19 points in the sweep, 7 already done, 2 to run here
+sweep.tcl: building tb_mesh_c TB_MESH_N=16 TB_EPOCH=262144
+sweep.tcl: tb_mesh_c: up to date
+sweep.tcl: [1/2] 2026-12-12 19:54:07 E14_16x16_C_transpose_k0.80 PASS checks=192551773 errors=0 cycles=181787 14955 s (about 249 min left)
+sweep.tcl: building tb_mesh_b TB_MESH_N=16
+sweep.tcl: tb_mesh_b: up to date
+sweep.tcl: [2/2] 2026-12-13 00:03:22 E14_16x16_B_region_k0.95 PASS checks=200177759 errors=0 cycles=173969 13875 s (about 0 min left)
+sweep.tcl: 14 rows of every part merged into D:/noc_bypass/results/E14/E14.csv
+==================== sweep.tcl E14 (part 1 of 4): 2 points written, 0 not, 481 min ====================
+CSV: D:/noc_bypass/results/E14/E14.csv
+Log of every point: D:/noc_bypass/results/E14/sweep.part1.txt
+INFO: [Common 17-206] Exiting Vivado at Sun Dec 13 03:54:40 2026...
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec 13 03:54:42 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E17 (part 1 of 4): 45 points in the sweep, 0 already done, 12 to run here
+sweep.tcl: building tb_mesh_b TB_MESH_N=8
+sweep.tcl: tb_mesh_b: up to date
+sweep.tcl: [1/12] 2026-12-13 03:54:44 E17_8x8_B_transpose_k0.90 PASS checks=60019649 errors=0 cycles=176261 3650 s (about 669 min left)
+sweep.tcl: building tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_c: built
+sweep.tcl: [2/12] 2026-12-13 04:56:22 E17_8x8_C_transpose_k1.00 JAM checks=68853811 errors=0 cycles=193847 4220 s (about 659 min left)
+sweep.tcl: building tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_d: up to date
+sweep.tcl: [3/12] 2026-12-13 06:06:42 E17_8x8_D_transpose_k1.10 JAM checks=70289167 errors=0 cycles=193847 4679 s (about 629 min left)
+sweep.tcl: [4/12] 2026-12-13 07:24:41 E17_8x8_B_shuffle_k1.00 JAM checks=67780676 errors=0 cycles=193847 3723 s (about 544 min left)
+sweep.tcl: [5/12] 2026-12-13 08:26:44 E17_8x8_C_shuffle_k1.10 JAM checks=72420509 errors=0 cycles=193847 3983 s (about 473 min left)
+sweep.tcl: [6/12] 2026-12-13 09:33:07 E17_8x8_D_bitrot_k0.90 PASS checks=67359119 errors=0 cycles=173954 3972 s (about 404 min left)
+sweep.tcl: [7/12] 2026-12-13 10:39:19 E17_8x8_B_bitrot_k1.10 JAM checks=73887088 errors=0 cycles=193847 4143 s (about 338 min left)
+sweep.tcl: [8/12] 2026-12-13 11:48:21 E17_8x8_C_bitcomp_k0.90 PASS checks=48603228 errors=0 cycles=173926 2909 s (about 261 min left)
+sweep.tcl: [9/12] 2026-12-13 12:36:50 E17_8x8_D_bitcomp_k1.00 JAM checks=52481679 errors=0 cycles=193847 2720 s (about 189 min left)
+sweep.tcl: [10/12] 2026-12-13 13:22:10 E17_8x8_B_hotspot_k0.90 PASS checks=39441566 errors=0 cycles=173910 1463 s (about 118 min left)
+sweep.tcl: [11/12] 2026-12-13 13:46:33 E17_8x8_C_hotspot_k1.00 PASS checks=45327332 errors=0 cycles=185102 1575 s (about 56 min left)
+sweep.tcl: [12/12] 2026-12-13 14:12:49 E17_8x8_D_hotspot_k1.10 JAM checks=47609579 errors=0 cycles=193847 1792 s (about 0 min left)
+sweep.tcl: 31 rows of every part merged into D:/noc_bypass/results/E17/E17.csv
+==================== sweep.tcl E17 (part 1 of 4): 12 points written, 0 not, 648 min ====================
+CSV: D:/noc_bypass/results/E17/E17.csv
+Log of every point: D:/noc_bypass/results/E17/sweep.part1.txt
+INFO: [Common 17-206] Exiting Vivado at Sun Dec 13 14:42:43 2026...
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec 13 14:42:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E16 (part 1 of 4): 6 points in the sweep, 1 already done, 2 to run here
+sweep.tcl: building tb_mesh_d TB_MESH_N=16 TB_EPOCH=32768
+sweep.tcl: tb_mesh_d: up to date
+sweep.tcl: [1/2] 2026-12-13 14:42:47 E16_16x16_D_region_k1.20_s1 JAM checks=311875473 errors=0 cycles=373847 9789 s (about 163 min left)
+sweep.tcl: building tb_mesh_c TB_MESH_N=16 TB_EPOCH=262144
+sweep.tcl: tb_mesh_c: up to date
+sweep.tcl: [2/2] 2026-12-13 17:25:55 E16_16x16_C_region_k1.20_s2 JAM checks=306993867 errors=0 cycles=373847 7743 s (about 0 min left)
+sweep.tcl: 3 rows of every part merged into D:/noc_bypass/results/E16/E16.csv
+==================== sweep.tcl E16 (part 1 of 4): 2 points written, 0 not, 292 min ====================
+CSV: D:/noc_bypass/results/E16/E16.csv
+Log of every point: D:/noc_bypass/results/E16/sweep.part1.txt
+INFO: [Common 17-206] Exiting Vivado at Sun Dec 13 19:35:01 2026...
+run_1212b.bat: window 1 of 4 finished

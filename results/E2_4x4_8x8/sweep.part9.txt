@@ -1,0 +1,5 @@
+2026-12-08 22:14:28 E2_8x8_D_uniform_k0.95 PASS checks=62913372 errors=0 cycles=173940 0 s (copy of E1_8x8_D_uniform_k0.95_s1)
+2026-12-08 22:21:35 E2_8x8_D_transpose_k0.95 PASS checks=67574175 errors=0 cycles=193726 0 s (copy of E1_8x8_D_transpose_k0.95_s1)
+2026-12-08 22:48:16 E2_8x8_D_uniform_k0.85 PASS checks=60064583 errors=0 cycles=173916 364 s
+2026-12-08 22:53:40 E2_8x8_D_transpose_k0.85 PASS checks=60508881 errors=0 cycles=173918 349 s
+2026-12-08 22:54:20 E2_8x8_D_region_k0.95 PASS checks=69456203 errors=0 cycles=173916 352 s

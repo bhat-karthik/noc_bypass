@@ -1,0 +1,5 @@
+design,vcs,period_ns,area_um2,cells,flip_flops,wns_ps,worst_path_start,saif_cycles,flops_annotated_pct,rtl_nets_annotated_pct,leakage_uw,internal_mw_100mhz,switching_mw_100mhz,register_share_pct,dynamic_pj_per_cycle,power_mw_50mhz,power_mw_62p5mhz,power_vs_b_pct
+A,4,16.0,175220.6,36183,18921,6024.0,inj_flit_i[ftype][0],12069,93.21,89.19,3.02,3.217,0.1565,96.29,33.74,1.6898,2.1115,-19.32
+B,4,16.0,226713.0,55446,22337,-3172.0,cur_y_i[1],12069,93.51,88.47,3.99,3.9342,0.2466,93.34,41.81,2.0944,2.6169,0.0
+C,4,16.0,228550.7,56546,22398,-3230.0,cur_y_i[0],12069,93.4,87.86,4.02,3.9468,0.249,93.32,41.96,2.1019,2.6264,0.36
+D,4,16.0,229457.8,56425,22518,-3167.0,cur_y_i[0],173921,93.41,87.85,4.07,3.9979,0.2556,93.15,42.53,2.1308,2.6625,1.74

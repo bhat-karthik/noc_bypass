@@ -1,0 +1,81 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec 13 19:16:29 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_b_snap/xsim_script.tcl
+# xsim {tb_mesh_b_snap} -testplusarg SEED=1 -testplusarg RUNID=E17_8x8_B_bitcomp_k1.00 -testplusarg TEST=PERF -testplusarg PATTERN=bitcomp -testplusarg RATE=0.06390 -testplusarg WARMUP=163840 -testplusarg DRAIN=20000 -testplusarg TRACE=4096 -testplusarg JAM_OK=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   BP01-BP10  mesh 8x8, 4 VC, adaptive routing, design B, B_MAX 10, TIGHT subslots of 34 cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E17_8x8_B_bitcomp_k1.00: bitcomp at 0.0639 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E17_8x8_B_bitcomp_k1.00,4096,15984,92.63,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,8192,16022,175.19,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,12288,15852,319.66,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,16384,15282,529.54,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,20480,15709,842.72,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,24576,16249,1005.13,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,28672,16235,1118.87,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,32768,16307,1189.95,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,36864,15656,1289.55,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,40960,15776,1368.68,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,45056,15856,1677.09,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,49152,15663,1915.76,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,53248,16121,1964.83,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,57344,15593,2297.66,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,61440,13509,2531.46,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,65536,2451,4296.05,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,69632,10232,5788.54,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,73728,12682,6669.02,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,77824,13562,7834.52,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,81920,14303,9045.90,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,86016,14674,9458.36,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,90112,14656,9651.92,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,94208,14642,9993.66,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,98304,14952,10676.54,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,102400,14828,10666.68,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,106496,14961,10901.59,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,110592,14975,10878.72,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,114688,14800,11548.73,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,118784,15404,12303.06,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,122880,15252,12091.44,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,126976,15653,12262.52,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,131072,16094,12613.33,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,135168,16122,12384.14,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,139264,16479,12153.79,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,143360,10425,13557.92,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,147456,2105,12678.57,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,151552,6853,13946.30,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,155648,11079,14231.90,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,159744,12138,16037.35,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,163840,13261,17468.27,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,167936,14012,19758.64,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,172032,14242,20737.41,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,176128,15876,26451.39,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,180224,15112,32051.11,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,184320,4595,43009.19,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,188416,3938,40549.24,0,0.0000
+TRACE,E17_8x8_B_bitcomp_k1.00,192512,3902,44498.27,0,0.0000
+INFO   PERF: JAM, not drained after 20000 cycles; 17928 measured packets never delivered, 79128 packets still in the mesh
+INFO   PERF: 23029 packets measured, latency avg 6433.72 p99 4095 max 28717, offered 0.1496 accepted 0.1262 flits/node/cycle, saturated
+INFO   PERF: zero-load latency of the measured packets 34.17, jain 0.5682, worst flow 24151.52
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 1.72% of packets; 5115 bursts in 75616 turns, 0 turns cancelled
+CSV,E17_8x8_B_bitcomp_k1.00,B,8,4,bitcomp,0.3333,10,TIGHT,-,-,0.0639,1,6433.717,4095,4095,28717,0.1496,0.1262,0.0172,0.0151,0.5682,24151.522,0,0,23029,2,193842,75616,5115,0,0,19448,9284,75624,75624,0,70501,66016,-,-,-,-,-,-,-,-
+INFO   cycles simulated 193847
+==========================================================================
+RESULT PERF JAM checks=50115946 errors=0 seed=1
+==========================================================================
+$finish called at time : 1938475 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 146
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:44:57 . Memory (MB): peak = 286.012 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 365228 KB (Peak: 365228 KB), Simulation CPU Usage: 2683359 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 20:01:28 2026...

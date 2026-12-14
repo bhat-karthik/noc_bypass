@@ -1,0 +1,6 @@
+2026-12-09 20:23:49 E3_8x8_D_V2_transpose_k0.90 PASS checks=51926573 errors=0 cycles=176563 258 s
+2026-12-09 20:23:49 E3_8x8_D_V2_transpose_k0.95 PASS checks=56582395 errors=0 cycles=194871 286 s
+2026-12-09 20:35:04 E3_8x8_D_V4_uniform_k0.95 PASS checks=62913372 errors=0 cycles=173940 362 s
+2026-12-09 20:35:04 E3_8x8_D_V4_uniform_k0.90 PASS checks=61478075 errors=0 cycles=173925 364 s
+2026-12-09 20:41:06 E3_8x8_D_V4_transpose_k0.90 PASS checks=62520016 errors=0 cycles=176440 358 s
+2026-12-09 20:41:08 E3_8x8_D_V4_transpose_k0.95 PASS checks=67574175 errors=0 cycles=193726 396 s

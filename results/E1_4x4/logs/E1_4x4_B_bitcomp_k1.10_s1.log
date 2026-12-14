@@ -1,0 +1,32 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 02:08:41 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_b_snap/xsim_script.tcl
+# xsim {tb_mesh_b_snap} -testplusarg SEED=1 -testplusarg RUNID=E1_4x4_B_bitcomp_k1.10_s1 -testplusarg TEST=PERF -testplusarg PATTERN=bitcomp -testplusarg RATE=0.14883 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   BP01-BP10  mesh 4x4, 4 VC, adaptive routing, design B, B_MAX 10, TIGHT subslots of 18 cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E1_4x4_B_bitcomp_k1.10_s1: bitcomp at 0.1488 packets/node/cycle, p_data 0.333, stall 0.000, 2000 + 10000 cycles
+INFO   PERF: 23911 packets measured, latency avg 1259.90 p99 4095 max 4811, offered 0.3481 accepted 0.2940 flits/node/cycle, saturated
+INFO   PERF: zero-load latency of the measured packets 22.00, jain 0.9987, worst flow 3432.43
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 5.42% of packets; 816 bursts in 4604 turns, 0 turns cancelled
+CSV,E1_4x4_B_bitcomp_k1.10_s1,B,4,4,bitcomp,0.3333,10,TIGHT,-,-,0.1488,1,1259.904,680,4095,4811,0.3481,0.2940,0.0542,0.0468,0.9987,3432.427,0,0,23911,1,15175,4604,816,0,0,3107,1539,4604,4604,0,3788,3376,-,-,-,-,-,-,-,-
+INFO   cycles simulated 15192
+==========================================================================
+RESULT PERF PASS checks=1335829 errors=0 seed=1
+==========================================================================
+$finish called at time : 151925 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 136
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:56 . Memory (MB): peak = 224.316 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 76588 KB (Peak: 76588 KB), Simulation CPU Usage: 56656 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec  5 02:09:39 2026...

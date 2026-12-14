@@ -1,0 +1,79 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec 13 17:10:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_c_snap/xsim_script.tcl
+# xsim {tb_mesh_c_snap} -testplusarg SEED=1 -testplusarg RUNID=E17_8x8_C_hotspot_k0.90 -testplusarg TEST=PERF -testplusarg PATTERN=hotspot -testplusarg RATE=0.02727 -testplusarg WARMUP=163840 -testplusarg DRAIN=20000 -testplusarg TRACE=4096 -testplusarg JAM_OK=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   TL01-TL06  mesh 8x8, 4 VC, adaptive routing, design C, 4x4 regions, k_L 4 from reset, epoch 32768, B_MAX 10, TIGHT subslots of 34 (local 18) cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E17_8x8_C_hotspot_k0.90: hotspot at 0.0273 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E17_8x8_C_hotspot_k0.90,4096,7050,30.69,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,8192,7153,37.77,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,12288,7233,30.13,4,0.5186
+TRACE,E17_8x8_C_hotspot_k0.90,16384,7183,29.98,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,20480,7072,33.29,4,0.5149
+TRACE,E17_8x8_C_hotspot_k0.90,24576,7189,34.17,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,28672,7212,42.84,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,32768,7238,33.72,4,0.5132
+TRACE,E17_8x8_C_hotspot_k0.90,36864,7141,40.09,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,40960,7168,32.87,4,0.5203
+TRACE,E17_8x8_C_hotspot_k0.90,45056,7171,32.96,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,49152,7229,37.35,4,0.5383
+TRACE,E17_8x8_C_hotspot_k0.90,53248,7116,30.19,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,57344,7118,33.41,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,61440,7031,31.56,4,0.5256
+TRACE,E17_8x8_C_hotspot_k0.90,65536,7199,42.38,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,69632,7151,30.49,4,0.5330
+TRACE,E17_8x8_C_hotspot_k0.90,73728,7186,31.54,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,77824,7193,30.89,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,81920,7220,33.68,4,0.5310
+TRACE,E17_8x8_C_hotspot_k0.90,86016,7196,53.18,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,90112,7224,31.04,4,0.5276
+TRACE,E17_8x8_C_hotspot_k0.90,94208,7276,30.73,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,98304,7071,29.69,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,102400,7050,42.38,4,0.5364
+TRACE,E17_8x8_C_hotspot_k0.90,106496,7351,71.16,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,110592,6937,29.42,4,0.5222
+TRACE,E17_8x8_C_hotspot_k0.90,114688,7178,33.86,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,118784,7066,32.70,4,0.5112
+TRACE,E17_8x8_C_hotspot_k0.90,122880,7035,35.88,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,126976,7117,30.99,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,131072,7189,32.66,4,0.5168
+TRACE,E17_8x8_C_hotspot_k0.90,135168,7148,35.17,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,139264,7095,36.74,4,0.5166
+TRACE,E17_8x8_C_hotspot_k0.90,143360,7258,30.34,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,147456,7034,31.42,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,151552,7159,31.43,4,0.5115
+TRACE,E17_8x8_C_hotspot_k0.90,155648,7185,30.70,4,0.5095
+TRACE,E17_8x8_C_hotspot_k0.90,159744,7121,35.05,4,0.5220
+TRACE,E17_8x8_C_hotspot_k0.90,163840,7233,41.68,4,0.5400
+TRACE,E17_8x8_C_hotspot_k0.90,167936,7289,40.50,4,0.5366
+TRACE,E17_8x8_C_hotspot_k0.90,172032,7068,28.79,4,0.5095
+INFO   PERF: 17573 packets measured, latency avg 33.24 p99 129 max 1161, offered 0.0641 accepted 0.0641 flits/node/cycle
+INFO   PERF: zero-load latency of the measured packets 26.33, jain 0.9943, worst flow 166.73
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.18% of packets; 446 bursts in 143136 turns, 0 turns cancelled; k_L 4..4, 0 changes
+INFO   PERF: turns of one pair inside a region every 59..1651 cycles (960 pairs), across regions every 21708..21708 (3072 pairs)
+CSV,E17_8x8_C_hotspot_k0.90,C,8,4,hotspot,0.3333,10,TIGHT,fixed4,32768,0.0273,1,33.243,29,129,1161,0.0641,0.0641,0.0018,0.0012,0.9943,166.732,0,0,17573,0,173893,143136,446,0,0,797,549,143136,143136,0,142682,109472,4.000,4,4,0,0.5247,1651,21708,4;4;4;4;4;4
+INFO   design C run: 4620 local and 2304 global subslots checked tile by tile, 110880 local and 32256 global turns, 115 local and 7 global rounds checked pair by pair
+INFO   design C run: 287 frames checked, 0 k_L changes, 83160 local-phase cycles checked for containment, 997 lookaheads followed on links and 446 at NIs
+INFO   design C run: 446 bursts (353 in local slots), 0 whose last flits landed in the other phase
+INFO   cycles simulated 173910
+==========================================================================
+RESULT PERF PASS checks=42206118 errors=0 seed=1
+==========================================================================
+$finish called at time : 1739105 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 146
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:23:52 . Memory (MB): peak = 290.555 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 682576 KB (Peak: 682576 KB), Simulation CPU Usage: 1422453 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 17:34:41 2026...

@@ -1,0 +1,10 @@
+top,cells,flip_flops,latches,status
+syn_tile_a_v2,32274,12254,0,PASS
+syn_tile_a_v4,47777,18972,0,PASS
+syn_tile_b_v2,42782,14344,0,PASS
+syn_tile_b_v4,64761,22404,0,PASS
+syn_tile_c_v2,43787,14430,0,PASS
+syn_tile_c_v4,65803,22490,0,PASS
+syn_tile_d_v2,44563,14530,0,PASS
+syn_tile_d_v4,67072,22610,0,PASS
+syn_ctrl,1140,102,0,PASS

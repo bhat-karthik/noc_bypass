@@ -1,0 +1,83 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 23:23:04 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_d_snap/xsim_script.tcl
+# xsim {tb_mesh_d_snap} -testplusarg SEED=1 -testplusarg RUNID=E12_D_region0.75_k1.00 -testplusarg TEST=PERF -testplusarg PATTERN=region -testplusarg PLOCAL=0.75 -testplusarg RATE=0.21780 -testplusarg WARMUP=163840 -testplusarg DRAIN=20000 -testplusarg TRACE=4096 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   CT01-CT05  mesh 8x8, 4 VC, adaptive routing, design D, 4x4 regions, k_L 4 from reset and by demand every epoch of 32768, B_MAX 10, TIGHT subslots of 34 (local 18) cycles
+SEED   1 (from +SEED)
+==========================================================================
+INFO   design D controller: policy PROP, damping 1, epochs of 32768 cycles, k_L 1..15 from 4
+PHASE  PERF E12_D_region0.75_k1.00: region at 0.2178 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E12_D_region0.75_k1.00,4096,55789,45.03,4,0.5400
+TRACE,E12_D_region0.75_k1.00,8192,56800,71.67,4,0.5400
+TRACE,E12_D_region0.75_k1.00,12288,56749,90.77,4,0.5186
+TRACE,E12_D_region0.75_k1.00,16384,57411,91.91,4,0.5095
+TRACE,E12_D_region0.75_k1.00,20480,57198,71.83,4,0.5149
+TRACE,E12_D_region0.75_k1.00,24576,57536,73.60,4,0.5400
+TRACE,E12_D_region0.75_k1.00,28672,56398,87.41,4,0.5400
+TRACE,E12_D_region0.75_k1.00,32768,57093,120.55,4,0.5132
+TRACE,E12_D_region0.75_k1.00,36864,57128,134.43,4,0.5095
+TRACE,E12_D_region0.75_k1.00,40960,57103,130.80,4,0.5203
+TRACE,E12_D_region0.75_k1.00,45056,57199,110.42,4,0.5400
+TRACE,E12_D_region0.75_k1.00,49152,56759,105.64,4,0.5383
+TRACE,E12_D_region0.75_k1.00,53248,56186,121.70,4,0.5095
+TRACE,E12_D_region0.75_k1.00,57344,56521,166.84,4,0.5095
+TRACE,E12_D_region0.75_k1.00,61440,57216,187.23,4,0.5256
+TRACE,E12_D_region0.75_k1.00,65536,57025,203.06,4,0.5400
+TRACE,E12_D_region0.75_k1.00,69632,57104,201.07,3,0.4629
+TRACE,E12_D_region0.75_k1.00,73728,57413,192.72,3,0.4395
+TRACE,E12_D_region0.75_k1.00,77824,56667,194.21,3,0.4478
+TRACE,E12_D_region0.75_k1.00,81920,56507,212.62,3,0.4629
+TRACE,E12_D_region0.75_k1.00,86016,55089,260.78,3,0.4629
+TRACE,E12_D_region0.75_k1.00,90112,56429,410.72,3,0.4543
+TRACE,E12_D_region0.75_k1.00,94208,56306,452.03,3,0.4395
+TRACE,E12_D_region0.75_k1.00,98304,55957,495.23,3,0.4395
+TRACE,E12_D_region0.75_k1.00,102400,57326,557.36,3,0.4604
+TRACE,E12_D_region0.75_k1.00,106496,57542,560.73,3,0.4629
+TRACE,E12_D_region0.75_k1.00,110592,56265,558.49,3,0.4629
+TRACE,E12_D_region0.75_k1.00,114688,56459,621.62,3,0.4417
+TRACE,E12_D_region0.75_k1.00,118784,55733,639.01,3,0.4395
+TRACE,E12_D_region0.75_k1.00,122880,56537,738.11,3,0.4497
+TRACE,E12_D_region0.75_k1.00,126976,55449,780.57,3,0.4629
+TRACE,E12_D_region0.75_k1.00,131072,55916,881.80,3,0.4629
+TRACE,E12_D_region0.75_k1.00,135168,56512,936.28,3,0.4524
+TRACE,E12_D_region0.75_k1.00,139264,56405,986.00,3,0.4395
+TRACE,E12_D_region0.75_k1.00,143360,56789,1051.01,3,0.4395
+TRACE,E12_D_region0.75_k1.00,147456,56628,1069.46,3,0.4624
+TRACE,E12_D_region0.75_k1.00,151552,56669,1105.17,3,0.4629
+TRACE,E12_D_region0.75_k1.00,155648,56850,1104.13,3,0.4629
+TRACE,E12_D_region0.75_k1.00,159744,56240,1122.55,3,0.4397
+TRACE,E12_D_region0.75_k1.00,163840,55129,1167.71,3,0.4395
+TRACE,E12_D_region0.75_k1.00,167936,53247,1390.29,3,0.4517
+TRACE,E12_D_region0.75_k1.00,172032,50291,1567.56,3,0.4629
+TRACE,E12_D_region0.75_k1.00,176128,42270,3123.72,3,0.4629
+TRACE,E12_D_region0.75_k1.00,180224,12132,6609.96,3,0.4504
+INFO   PERF: 139035 packets measured, latency avg 1769.13 p99 4095 max 11299, offered 0.5076 accepted 0.4659 flits/node/cycle, saturated
+INFO   PERF: zero-load latency of the measured packets 19.96, jain 0.9993, worst flow 10170.93
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 1.13% of packets; 18057 bursts in 141792 turns, 0 turns cancelled; k_L 3..4, 1 changes
+INFO   PERF: turns of one pair inside a region every 59..1938 cycles (960 pairs), across regions every 18864..21708 (3072 pairs)
+CSV,E12_D_region0.75_k1.00,D,8,4,region,0.3333,10,TIGHT,PROP,32768,0.2178,1,1769.127,437,4095,11299,0.5076,0.4659,0.0113,0.0091,0.9993,10170.929,0,0,139035,1,180683,141792,18057,0,0,40201,22653,141808,141808,0,123735,109104,3.367,3,4,1,0.4790,1938,21708,4;4;3;3;3;3
+INFO   design C run: 4383 local and 2624 global subslots checked tile by tile, 105152 local and 36656 global turns, 109 local and 9 global rounds checked pair by pair
+INFO   design C run: 327 frames checked, 1 k_L changes, 78888 local-phase cycles checked for containment, 43325 lookaheads followed on links and 18057 at NIs
+INFO   design C run: 18057 bursts (16054 in local slots), 13 whose last flits landed in the other phase
+INFO   design D run: 5 epochs checked, 1 plan changes, k_L 3..4; every tile had each new plan by cycle 58 (bound 58); 179 saturated tile sums
+INFO   cycles simulated 180700
+==========================================================================
+RESULT PERF PASS checks=84351007 errors=0 seed=1
+==========================================================================
+$finish called at time : 1807005 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 136
+run: Time (s): cpu = 00:00:06 ; elapsed = 01:07:01 . Memory (MB): peak = 298.234 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 683492 KB (Peak: 683492 KB), Simulation CPU Usage: 3985796 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec  6 00:30:07 2026...

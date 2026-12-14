@@ -1,0 +1,20 @@
+2026-12-07 03:14:06 E3_8x8_A_V1_uniform_k0.90 PASS checks=361368 errors=0 cycles=12075 68 s
+2026-12-07 03:15:13 E3_8x8_A_V1_transpose_k0.90 PASS checks=446481 errors=0 cycles=19627 95 s
+2026-12-07 03:17:26 E3_8x8_A_V2_uniform_k0.90 PASS checks=935655 errors=0 cycles=12079 123 s
+2026-12-07 03:19:29 E3_8x8_A_V2_transpose_k0.90 PASS checks=1043756 errors=0 cycles=23915 171 s
+2026-12-07 03:23:04 E3_8x8_A_V4_uniform_k0.90 PASS checks=1745257 errors=0 cycles=12067 220 s
+2026-12-07 03:26:45 E3_8x8_A_V4_transpose_k0.90 PASS checks=1778235 errors=0 cycles=25682 278 s
+2026-12-07 03:32:11 E3_8x8_B_V1_uniform_k0.90 PASS checks=2700180 errors=0 cycles=12087 84 s
+2026-12-07 03:34:20 E3_8x8_B_V2_uniform_k0.30 PASS checks=2651703 errors=0 cycles=12072 88 s
+2026-12-07 03:35:48 E3_8x8_B_V2_transpose_k0.60 PASS checks=3034664 errors=0 cycles=12086 129 s
+2026-12-07 03:38:45 E3_8x8_B_V4_uniform_k0.90 PASS checks=4085435 errors=0 cycles=12088 260 s
+2026-12-07 03:43:12 E3_8x8_B_V4_transpose_k1.10 PASS checks=5300840 errors=0 cycles=16064 331 s
+2026-12-07 03:49:37 E3_8x8_D_V1_transpose_k0.30 PASS checks=38264894 errors=0 cycles=173912 1029 s
+2026-12-07 04:07:28 E3_8x8_D_V2_transpose_k0.30 PASS checks=41191799 errors=0 cycles=173918 1481 s
+2026-12-07 04:32:55 E3_8x8_D_V4_transpose_k0.30 PASS checks=44718831 errors=0 cycles=173924 2119 s
+2026-12-09 11:18:40 E3_8x8_D_V1_uniform_k0.90 JAM checks=80058555 errors=0 cycles=373846 1790 s
+2026-12-09 11:48:30 E3_8x8_D_V1_transpose_k0.90 PASS checks=42713577 errors=0 cycles=174359 1449 s
+2026-12-09 12:13:21 E3_8x8_D_V2_uniform_k0.90 PASS checks=49711895 errors=0 cycles=173910 2442 s
+2026-12-09 12:54:03 E3_8x8_D_V2_transpose_k0.90 NONE checks=- errors=- cycles=- 423 s
+2026-12-09 13:01:08 E3_8x8_D_V4_uniform_k0.90 BUILD build failed: see D:/noc_bypass/sim/vivado/work/tb_mesh_d__TB_MESH_N_8__TB_EPOCH_32768__TB_NUM_VC_4__part3/compile.log and elaborate.log
+2026-12-09 13:01:08 E3_8x8_D_V4_transpose_k0.90 BUILD build failed: see D:/noc_bypass/sim/vivado/work/tb_mesh_d__TB_MESH_N_8__TB_EPOCH_32768__TB_NUM_VC_4__part3/compile.log and elaborate.log

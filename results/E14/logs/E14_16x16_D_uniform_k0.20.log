@@ -1,0 +1,81 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec 12 04:08:52 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_d_snap/xsim_script.tcl
+# xsim {tb_mesh_d_snap} -testplusarg SEED=1 -testplusarg RUNID=E14_16x16_D_uniform_k0.20 -testplusarg TEST=PERF -testplusarg PATTERN=uniform -testplusarg RATE=0.01332 -testplusarg WARMUP=163840 -testplusarg TRACE=4096 -testplusarg JAM_OK=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   CT01-CT05  mesh 16x16, 4 VC, adaptive routing, design D, 4x4 regions, k_L 14 from reset and by demand every epoch of 32768, B_MAX 10, TIGHT subslots of 66 (local 18) cycles
+SEED   1 (from +SEED)
+==========================================================================
+INFO   design D controller: policy PROP, damping 1, epochs of 32768 cycles, k_L 1..47 from 14
+PHASE  PERF E14_16x16_D_uniform_k0.20: uniform at 0.0133 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E14_16x16_D_uniform_k0.20,4096,13730,49.30,14,0.5400
+TRACE,E14_16x16_D_uniform_k0.20,8192,14024,49.52,14,0.5400
+TRACE,E14_16x16_D_uniform_k0.20,12288,14106,49.40,14,0.5400
+TRACE,E14_16x16_D_uniform_k0.20,16384,13994,49.22,14,0.5222
+TRACE,E14_16x16_D_uniform_k0.20,20480,14003,49.34,14,0.4692
+TRACE,E14_16x16_D_uniform_k0.20,24576,13997,49.18,14,0.4692
+TRACE,E14_16x16_D_uniform_k0.20,28672,13916,49.23,14,0.4692
+TRACE,E14_16x16_D_uniform_k0.20,32768,14063,49.48,14,0.5002
+TRACE,E14_16x16_D_uniform_k0.20,36864,13897,49.54,7,0.4382
+TRACE,E14_16x16_D_uniform_k0.20,40960,13792,49.24,7,0.3718
+TRACE,E14_16x16_D_uniform_k0.20,45056,13920,49.22,7,0.3013
+TRACE,E14_16x16_D_uniform_k0.20,49152,14037,49.15,7,0.3738
+TRACE,E14_16x16_D_uniform_k0.20,53248,14104,49.33,7,0.2993
+TRACE,E14_16x16_D_uniform_k0.20,57344,14090,49.41,7,0.3757
+TRACE,E14_16x16_D_uniform_k0.20,61440,14014,49.50,7,0.2974
+TRACE,E14_16x16_D_uniform_k0.20,65536,14011,49.61,7,0.3777
+TRACE,E14_16x16_D_uniform_k0.20,69632,13833,49.68,4,0.2314
+TRACE,E14_16x16_D_uniform_k0.20,73728,13905,49.33,4,0.2314
+TRACE,E14_16x16_D_uniform_k0.20,77824,13958,49.45,4,0.2314
+TRACE,E14_16x16_D_uniform_k0.20,81920,14098,49.84,4,0.2126
+TRACE,E14_16x16_D_uniform_k0.20,86016,13931,49.55,4,0.2039
+TRACE,E14_16x16_D_uniform_k0.20,90112,13919,49.57,4,0.2039
+TRACE,E14_16x16_D_uniform_k0.20,94208,13991,49.55,4,0.2283
+TRACE,E14_16x16_D_uniform_k0.20,98304,14087,49.66,4,0.2314
+TRACE,E14_16x16_D_uniform_k0.20,102400,13923,49.62,2,0.1543
+TRACE,E14_16x16_D_uniform_k0.20,106496,13951,49.17,2,0.1543
+TRACE,E14_16x16_D_uniform_k0.20,110592,13819,49.70,2,0.1157
+TRACE,E14_16x16_D_uniform_k0.20,114688,14003,49.83,2,0.1157
+TRACE,E14_16x16_D_uniform_k0.20,118784,13938,49.42,2,0.1543
+TRACE,E14_16x16_D_uniform_k0.20,122880,13856,49.52,2,0.1157
+TRACE,E14_16x16_D_uniform_k0.20,126976,13859,49.43,2,0.1157
+TRACE,E14_16x16_D_uniform_k0.20,131072,14102,49.41,2,0.1223
+TRACE,E14_16x16_D_uniform_k0.20,135168,13841,49.49,1,0.0898
+TRACE,E14_16x16_D_uniform_k0.20,139264,13892,49.40,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.20,143360,14121,49.23,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.20,147456,13955,49.57,1,0.0598
+TRACE,E14_16x16_D_uniform_k0.20,151552,14017,49.41,1,0.0752
+TRACE,E14_16x16_D_uniform_k0.20,155648,13888,49.26,1,0.0671
+TRACE,E14_16x16_D_uniform_k0.20,159744,13870,49.66,1,0.0679
+TRACE,E14_16x16_D_uniform_k0.20,163840,13822,49.12,1,0.0745
+TRACE,E14_16x16_D_uniform_k0.20,167936,13757,49.55,1,0.0605
+TRACE,E14_16x16_D_uniform_k0.20,172032,14044,49.57,1,0.0771
+INFO   PERF: 34053 packets measured, latency avg 49.49 p99 104 max 126, offered 0.0308 accepted 0.0308 flits/node/cycle
+INFO   PERF: zero-load latency of the measured packets 48.85, jain 0.9900, worst flow 0.00
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.02% of packets; 244 bursts in 265264 turns, 0 turns cancelled; k_L 1..14, 4 changes
+INFO   PERF: turns of one pair inside a region every 91..11660 cycles (3840 pairs), across regions every -1..-1 (0 pairs)
+CSV,E14_16x16_D_uniform_k0.20,D,16,4,uniform,0.3333,10,TIGHT,PROP,32768,0.0133,1,49.491,49,104,126,0.0308,0.0308,0.0002,0.0001,0.9900,0.000,0,0,34053,0,173934,265264,244,0,0,244,244,265296,265296,0,265020,206304,5.464,1,14,4,0.2457,11660,-1,14;7;4;2;1;1
+INFO   design C run: 2164 local and 1932 global subslots checked tile by tile, 207552 local and 57744 global turns, 54 local and 0 global rounds checked pair by pair
+INFO   design C run: 119 frames checked, 4 k_L changes, 38952 local-phase cycles checked for containment, 595 lookaheads followed on links and 244 at NIs
+INFO   design C run: 244 bursts (221 in local slots), 0 whose last flits landed in the other phase
+INFO   design D run: 5 epochs checked, 4 plan changes, k_L 1..14; every tile had each new plan by cycle 92 (bound 92); 0 saturated tile sums
+INFO   cycles simulated 173951
+==========================================================================
+RESULT PERF PASS checks=149636123 errors=0 seed=1
+==========================================================================
+$finish called at time : 1739515 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 146
+run: Time (s): cpu = 00:00:02 ; elapsed = 02:00:20 . Memory (MB): peak = 602.367 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 1331192 KB (Peak: 1331192 KB), Simulation CPU Usage: 7180218 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 06:09:18 2026...

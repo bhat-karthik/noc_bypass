@@ -1,0 +1,65 @@
+# Verilator in the cloud (Claude): the testbench, seed and plusargs of sweep.tcl -jam; plusargs: +SEED=1 +RUNID=E12_B_region0.50_k1.00 +TEST=PERF +PATTERN=region +PLOCAL=0.50 +RATE=0.16500 +WARMUP=163840 +DRAIN=20000 +TRACE=4096 +JAM_OK=1
+==========================================================================
+TEST   BP01-BP10  mesh 8x8, 4 VC, adaptive routing, design B, B_MAX 10, TIGHT subslots of 34 cycles
+SEED   1 (from +SEED)
+==========================================================================
+PHASE  PERF E12_B_region0.50_k1.00: region at 0.1650 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E12_B_region0.50_k1.00,4096,42472,36.81,0,0.0000
+TRACE,E12_B_region0.50_k1.00,8192,43180,40.40,0,0.0000
+TRACE,E12_B_region0.50_k1.00,12288,43222,50.54,0,0.0000
+TRACE,E12_B_region0.50_k1.00,16384,43408,45.34,0,0.0000
+TRACE,E12_B_region0.50_k1.00,20480,43233,45.26,0,0.0000
+TRACE,E12_B_region0.50_k1.00,24576,43756,63.08,0,0.0000
+TRACE,E12_B_region0.50_k1.00,28672,43296,38.15,0,0.0000
+TRACE,E12_B_region0.50_k1.00,32768,43464,48.68,0,0.0000
+TRACE,E12_B_region0.50_k1.00,36864,43283,41.27,0,0.0000
+TRACE,E12_B_region0.50_k1.00,40960,43131,43.59,0,0.0000
+TRACE,E12_B_region0.50_k1.00,45056,43177,36.83,0,0.0000
+TRACE,E12_B_region0.50_k1.00,49152,43134,39.19,0,0.0000
+TRACE,E12_B_region0.50_k1.00,53248,43320,39.11,0,0.0000
+TRACE,E12_B_region0.50_k1.00,57344,43104,38.25,0,0.0000
+TRACE,E12_B_region0.50_k1.00,61440,43068,40.07,0,0.0000
+TRACE,E12_B_region0.50_k1.00,65536,43232,43.45,0,0.0000
+TRACE,E12_B_region0.50_k1.00,69632,43614,49.53,0,0.0000
+TRACE,E12_B_region0.50_k1.00,73728,43347,39.13,0,0.0000
+TRACE,E12_B_region0.50_k1.00,77824,43419,40.54,0,0.0000
+TRACE,E12_B_region0.50_k1.00,81920,43159,40.39,0,0.0000
+TRACE,E12_B_region0.50_k1.00,86016,43213,44.24,0,0.0000
+TRACE,E12_B_region0.50_k1.00,90112,43392,42.65,0,0.0000
+TRACE,E12_B_region0.50_k1.00,94208,42782,39.21,0,0.0000
+TRACE,E12_B_region0.50_k1.00,98304,43406,52.53,0,0.0000
+TRACE,E12_B_region0.50_k1.00,102400,43271,40.86,0,0.0000
+TRACE,E12_B_region0.50_k1.00,106496,43026,40.28,0,0.0000
+TRACE,E12_B_region0.50_k1.00,110592,43278,39.47,0,0.0000
+TRACE,E12_B_region0.50_k1.00,114688,43174,37.18,0,0.0000
+TRACE,E12_B_region0.50_k1.00,118784,43116,50.69,0,0.0000
+TRACE,E12_B_region0.50_k1.00,122880,19599,213.01,0,0.0000
+TRACE,E12_B_region0.50_k1.00,126976,4306,3081.91,0,0.0000
+TRACE,E12_B_region0.50_k1.00,131072,10635,7459.40,0,0.0000
+TRACE,E12_B_region0.50_k1.00,135168,8366,10144.55,0,0.0000
+TRACE,E12_B_region0.50_k1.00,139264,3770,14371.21,0,0.0000
+TRACE,E12_B_region0.50_k1.00,143360,14019,17232.08,0,0.0000
+TRACE,E12_B_region0.50_k1.00,147456,8453,20248.09,0,0.0000
+TRACE,E12_B_region0.50_k1.00,151552,6254,23983.74,0,0.0000
+TRACE,E12_B_region0.50_k1.00,155648,5381,27106.36,0,0.0000
+TRACE,E12_B_region0.50_k1.00,159744,3313,31170.56,0,0.0000
+TRACE,E12_B_region0.50_k1.00,163840,7570,34439.42,0,0.0000
+TRACE,E12_B_region0.50_k1.00,167936,7466,37927.60,0,0.0000
+TRACE,E12_B_region0.50_k1.00,172032,5758,41742.39,0,0.0000
+TRACE,E12_B_region0.50_k1.00,176128,10415,45362.16,0,0.0000
+TRACE,E12_B_region0.50_k1.00,180224,11251,47391.01,0,0.0000
+TRACE,E12_B_region0.50_k1.00,184320,5693,51600.73,0,0.0000
+TRACE,E12_B_region0.50_k1.00,188416,9140,53838.51,0,0.0000
+TRACE,E12_B_region0.50_k1.00,192512,4291,58303.65,0,0.0000
+INFO   PERF: JAM, not drained after 20000 cycles; 105244 measured packets never delivered, 430676 packets still in the mesh
+INFO   PERF: 0 packets measured, latency avg 0.00 p99 0 max 0, offered 0.3847 accepted 0.0560 flits/node/cycle, saturated
+INFO   PERF: zero-load latency of the measured packets 0.00, jain 0.0000, worst flow 0.00
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.00% of packets; 5532 bursts in 75616 turns, 0 turns cancelled
+CSV,E12_B_region0.50_k1.00,B,8,4,region,0.3333,10,TIGHT,-,-,0.1650,1,0.000,0,0,0,0.3847,0.0560,0,0,0.0000,0.000,0,0,0,2,193841,75616,5532,0,0,15892,7492,75624,75624,0,70084,66016,-,-,-,-,-,-,-,-
+INFO   cycles simulated 193846
+==========================================================================
+RESULT PERF JAM checks=64506386 errors=0 seed=1
+==========================================================================
+- tb/common/tb_pkg.sv:146: Verilog $finish

@@ -120,7 +120,9 @@ module input_unit
     assign gpop[v] = gnt_i & (gnt_vc_i == vc_id_t'(v));     // regular: won the switch
     assign pop[v]  = gpop[v] | bp_pop_i[v];                 // or taken by the bypass
 
-    sync_fifo #(.WIDTH(FW), .DEPTH(VC_DEPTH)) u_buf (
+    // GUARD 0: credits never push into a full VC, so the write needs no full
+    // check, and the switch allocation stays off the buffer's write enable
+    sync_fifo #(.WIDTH(FW), .DEPTH(VC_DEPTH), .GUARD(1'b0)) u_buf (
       .clk_i   (clk_i),
       .rst_ni  (rst_ni),
       .push_i  (push[v]),

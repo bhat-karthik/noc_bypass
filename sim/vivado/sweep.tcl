@@ -32,6 +32,10 @@
 #   -only <glob>    run only the points whose run_id matches, e.g.
 #                   -only *_uniform_* or -only *_D_*; with -part, give every
 #                   part the same -only (parts split the matching points)
+#   -jam            past-knee sweeps (D68): a point that does not empty (a
+#                   deadlock, or a backlog still there after its DRAIN) ends
+#                   as JAM and still writes its row, with sat 2, instead of
+#                   failing with no row (gives the PERF test +JAM_OK=1)
 # Sweep format, one point per line ('#' starts a comment):
 #   <run_id> <test ID or testbench> [-seed n] [-define N=V]... [-plus +ARG]...
 # e.g.  E1_D_N4_uniform_r0.30_s1  PERF  -seed 1  -define TB_MESH_N=4  -plus +PATTERN=uniform -plus +RATE=0.30
@@ -47,7 +51,8 @@
 #   with -part k/n: results/<name>/<name>.part<k>.csv and sweep.part<k>.txt,
 #   merged into <name>.csv at the end of each part (or with -merge)
 # A point whose test FAILs or prints no RESULT line writes no CSV row; it is
-# listed in sweep.txt and tried again on the next start.
+# listed in sweep.txt and tried again on the next start. With -jam a point
+# that does not empty is listed as JAM and writes its row.
 # =============================================================================
 
 set sw_lib [file join [file dirname [file normalize [info script]]] xsim_lib.tcl]
@@ -61,6 +66,7 @@ set sw_force 0
 set sw_pk    1
 set sw_pn    1
 set sw_merge 0
+set sw_jam   0
 set sw_only  *
 if {![info exists argv]} { set argv {} }
 for {set i 0} {$i < [llength $argv]} {incr i} {
@@ -72,6 +78,7 @@ for {set i 0} {$i < [llength $argv]} {incr i} {
     -dry     { set sw_dry 1 }
     -rebuild { set sw_force 1 }
     -merge   { set sw_merge 1 }
+    -jam     { set sw_jam 1 }
     -only    { incr i; set sw_only [lindex $argv $i] }
     -part    {
       incr i
@@ -81,7 +88,7 @@ for {set i 0} {$i < [llength $argv]} {incr i} {
       set sw_pk [scan $sw_pk %d]
       set sw_pn [scan $sw_pn %d]
     }
-    default  { error "sweep.tcl: unknown option '$a' (options: -sweep -out -max -dry -rebuild -part -merge -only)" }
+    default  { error "sweep.tcl: unknown option '$a' (options: -sweep -out -max -dry -rebuild -part -merge -only -jam)" }
   }
 }
 if {$sw_name eq ""} { error "sweep.tcl: name a sweep, e.g. set argv {-sweep E1_4x4} (sweeps in sim/sweeps)" }
@@ -225,11 +232,12 @@ foreach p $sw_todo {
     set pa [list "SEED=$seed" "RUNID=$rid"]
     if {[regexp {^[A-Z][A-Z0-9]*$} $test]} { lappend pa "TEST=$test" }
     set pa [concat $pa $plus]
+    if {$sw_jam} { lappend pa "JAM_OK=1" }
     set r [xl_sim $work $top $pa "sweep_point.log"]
     file copy -force [dict get $r log] [file join $sw_out logs "$rid.log"]
     set v [dict get $r verdict]
     set csv [dict get $r csv]
-    if {$v eq "PASS" && [llength $csv] >= 2} {
+    if {($v eq "PASS" || $v eq "JAM") && [llength $csv] >= 2} {
       set hdr [lindex $csv end-1]
       set row [lindex $csv end]
       if {$sw_header eq ""} {
@@ -246,7 +254,7 @@ foreach p $sw_todo {
       }
     } else {
       incr sw_bad
-      if {$v eq "PASS"} { set v "NOCSV" }
+      if {$v eq "PASS" || $v eq "JAM"} { set v "NOCSV" }
     }
     set line [format "%s %s %s checks=%s errors=%s cycles=%s %.0f s" $stamp $rid $v [dict get $r checks] [dict get $r errors] [dict get $r cycles] [dict get $r secs]]
   }

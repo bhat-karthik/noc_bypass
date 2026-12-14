@@ -1,0 +1,420 @@
+% =============================================================================
+% Draft IEEE conference paper (IEEEtran, conference mode).
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Overleaf: upload the zip, set the compiler to pdfLaTeX; main.tex is the root.
+% Text marked \TBD{...} is still open: co-author e-mails and the acknowledgment.
+% =============================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{url}
+\newcommand{\TBD}[1]{\textcolor{red}{[TBD: #1]}}
+\newcommand{\kL}{k_L}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{A Demand-Adaptive Two-Level Buffer Reservation Scheduler for Router Bypassing in Mesh NoCs}
+
+\author{\IEEEauthorblockN{Karthik Bhat Y}
+\IEEEauthorblockA{\textit{Dept. of Electronics and Communication Engineering} \\
+\textit{RV College of Engineering}\\
+Bengaluru, India \\
+karthikbhaty@gmail.com}
+\and
+\IEEEauthorblockN{Ritika Kumari}
+\IEEEauthorblockA{\textit{Dept. of Electronics and Communication Engineering} \\
+\textit{RV College of Engineering}\\
+Bengaluru, India \\
+\TBD{e-mail}}
+\and
+\IEEEauthorblockN{Sowmya K B}
+\IEEEauthorblockA{\textit{Dept. of Electronics and Communication Engineering} \\
+\textit{RV College of Engineering}\\
+Bengaluru, India \\
+\TBD{e-mail}}
+}
+
+\maketitle
+
+\begin{abstract}
+Buffer-reservation bypass (BuffeRS) makes router bypassing in a mesh network-on-chip both contention-free and lossless by activating
+router-group pairs in a chip-wide time-division schedule and reserving destination buffer space before each burst. Every pair, however,
+waits one full round between bypass turns, and the round grows as roughly $2n^4$ cycles for an $n\times n$ mesh: 10{,}332 cycles on
+$8\times8$ and 147{,}832 on $16\times16$. We propose a two-level timetable in which each frame carries $\kL$ local slots, during which
+all regions run their own schedules concurrently, followed by one chip-wide global slot, together with a hardware controller that sets
+$\kL$ every epoch from sampled local and global demand. Both preserve the subslot timing and the reservation rule of BuffeRS, so
+bypassing stays contention-free and lossless for any sequence of plans. We implemented an XY baseline, BuffeRS, the fixed two-level design
+and the adaptive design in synthesizable SystemVerilog and evaluated them over 2{,}221 cycle-accurate simulation points on $4\times4$ to
+$16\times16$ meshes. The two-level frame bounds the wait of a local router pair by its region, 1{,}651 cycles on $8\times8$ and 1{,}877
+on $16\times16$ (6.3$\times$ and 79$\times$ shorter than the BuffeRS round), and the controller raises $\kL$ from 1.8 to 8.9 as the
+local share of traffic grows from 0 to 0.9. Mean latency stays within $\pm$2.5\,\% of BuffeRS below the saturation knee, the
+99th-percentile and worst-flow latency under a hotspot drop by 12--17\,\% and 37--40\,\%, and at the knee with local-heavy traffic the
+network accepts 95\,\% of the offered load against 36\,\% for BuffeRS. In a 45\,nm library the controller adds 1.3\,\% tile area and 1.7\,\%
+power and lowers the maximum clock frequency by 1.2\,\%. We also show that unequal warm-up periods produce spurious 2--5$\times$ latency gaps near saturation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Network-on-chip, router bypassing, buffer reservation, time-division scheduling, adaptive control, mesh topology
+\end{IEEEkeywords}
+
+% -----------------------------------------------------------------------------
+\section{Introduction}
+Networks-on-chip (NoCs) connect the cores, caches, accelerators and memory controllers of a system-on-chip through routers and network
+interfaces instead of buses \cite{benini2002,jerger2017}. In a conventional virtual-channel (VC) router every flit is written to an input
+buffer and passes route computation, VC allocation, switch allocation and switch and link traversal at every hop, so the per-hop delay,
+the buffer energy and the area all grow with distance \cite{dally2004}. Router bypassing lets flits skip the intermediate buffers and
+arbiters when a contention-free path to free space at the destination can be guaranteed \cite{chen2013smart,farrokhbakht2022,perez2020}.
+
+BuffeRS \cite{liu2026buffers,liu2025aspdac} obtains both guarantees with a static schedule. Routers are grouped along diagonals, a
+chip-wide timetable activates one pair of groups per time slot, every slot is split into subslots in which the paired rows exchange
+bursts over link-disjoint XY and YX paths, and the destination reserves buffer space before a burst leaves, cancelling the turn when the
+space is missing. The schedule is simple and lossless, but it is \emph{oblivious}: every router pair receives one turn per round, and the
+round length grows with the fourth power of the mesh side. Local traffic, which crosses few links, waits as long as traffic that crosses
+the whole chip. With minimal adaptive routing, a cycle of packets that wait for each other is broken when the waiting pair receives its
+bypass turn, so the round length also bounds how quickly the network recovers near saturation.
+
+This paper keeps the BuffeRS mechanism and changes only \emph{when} pairs are served. Its contributions are:
+\begin{itemize}
+\item A two-level timetable: each frame holds $\kL$ local slots, during which all regions run their own schedule concurrently on
+disjoint links, and one global slot of the chip-wide schedule. The wait of a local pair is then bounded by the region size, not the mesh
+size (Section~\ref{sec:two}).
+\item A demand-adaptive controller that samples the local and global backlog in every tile, chooses $\kL$ once per epoch with a
+proportional rule, a 16-entry table and damping, and switches all routers at the same frame boundary. The plan never changes subslot
+timing or the reservation rule, so contention-freedom and loss-freedom hold for any plan sequence.
+\item A synthesizable RTL implementation of four designs (an XY baseline, BuffeRS, the fixed two-level design and the adaptive design),
+verified end to end in 2{,}221 simulation points with two simulators that agree bit for bit, and synthesized in a 45\,nm library
+with power from switching activity recorded in simulation.
+\item An evaluation on $4\times4$, $8\times8$ and $16\times16$ meshes that separates scheduling effects from warm-up artifacts, and
+reports where the approach helps (bounded service, tail latency, recovery at the knee) and where it does not (mean latency below the
+knee, deadlock recovery past the knee on $16\times16$).
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{Background and Related Work}
+\textbf{Bypass flow control.} SMART \cite{chen2013smart} sets up multi-hop single-cycle paths with a lookahead request. FastPass
+\cite{farrokhbakht2022} promotes packets into pre-defined non-overlapping lanes scheduled by time division, and SEEC
+\cite{parasar2021} uses a stochastic escape express channel. P\'erez \textit{et al.} allow bypassing flits to overtake buffered ones
+\cite{perez2018,perez2020}. SB-Router \cite{katta2021sb} swaps buffers to cut latency, and LNBN \cite{kang2025lnbn} builds a
+non-blocking bypass network for DNN accelerators. BuffeRS \cite{liu2026buffers} differs from these in reserving the destination buffer
+\emph{before} a burst leaves, so no retreat, replay or drop is ever needed.
+
+\textbf{Deadlock and adaptivity.} Minimal adaptive routing needs either escape resources \cite{duato1993,glass1992} or a recovery
+mechanism \cite{ramrakhyani2018spin}. BuffeRS routes minimally adaptively and relies on its bypass turns to break waiting cycles.
+Congestion-aware routing and buffer allocation adapt to traffic within a router \cite{singh2025srcpar,sun2024fitee,ahmadinia2010,chao2013}.
+
+\textbf{Time-division service.} TDM NoCs such as \AE thereal \cite{goossens2005} provide guaranteed slots per connection; demand-aware
+allocation of shared slots or buffers is common in other networks, from beam scheduling \cite{liu2023beam} to datacenter switch buffers
+\cite{xiao2026ebm}. Our contribution is to make the BuffeRS timetable hierarchical and demand-driven while keeping its
+contention-freedom, its reservation protocol and its hardware simplicity.
+
+% -----------------------------------------------------------------------------
+\section{The BuffeRS Baseline}\label{sec:base}
+Router $(x,y)$ of an $n\times n$ mesh belongs to group $g=(x-y)\bmod n$. A round has $N_{slot}=n(n+1)/2$ slots, one per unordered pair of
+groups (a group paired with itself included). A slot starts with a set-up phase of $S=H_{max}+1$ cycles, $H_{max}=2(n-1)$, followed by
+$n$ subslots of $T$ cycles; in subslot $s$, row $j$ of group $a$ is paired with row $(j-s)\bmod n$ of group $b$, $a\to b$ bursts take
+XY routes and $b\to a$ bursts YX routes, and no two bursts share a link (Table~\ref{tab:tt}). A lookahead flit travels one cycle ahead
+of the data, so flit $j$ is on link $i$ at cycle $t+1+2i+j$ and a single-flit packet over $H$ hops takes $T_{byp}=2H+3$ cycles against
+$T_0=4(H+1)+1$ through the buffers (7 against 13 cycles for $H=2$).
+
+A burst carries whole packets, at most $B_{max}=10$ flits. The destination reserves space iff $\mathit{fill}+\mathit{res}+B_{max}\le
+\mathit{SPACE}$ and otherwise sends a cancel token, which travels one hop per cycle, hence $T\ge H_{max}+1$. The subslot must also
+cover the worst burst and its overlap with the next subslot: we use $T=2H_{max}+B_{max}-4$, which gives an overlap
+$\tau=\max(0,\,2H_{max}+3+B_{max}-T)=7$ and $\mathit{SPACE}=2B_{max}+\tau+1=28$ flits, so $\mathit{fill}+\mathit{res}\le\mathit{SPACE}$
+always holds. A shorter subslot produced link conflicts in our exhaustive schedule checker. The slot length
+$L_{slot}=S+nT=4n^2+4n-1$ gives a round $R=N_{slot}L_{slot}\approx2n^4$ cycles.
+
+\begin{table}[t]
+\caption{Timetable parameters ($B_{max}=10$) and the resulting gap between two bypass turns of one router pair (cycles)}
+\label{tab:tt}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & & & & BuffeRS & \multicolumn{3}{c}{Two-level, fixed $\kL$} \\ \cmidrule(l){7-9}
+Mesh & $H_{max}$ & $T$ & $L_{slot}$ & $N_{slot}$ & round $R$ & $\kL$ & local & global \\
+\midrule
+$4\times4$ & 6 & 18 & 79 & 10 & 790 & 3 & 148 & 1{,}480 \\
+$8\times8$ & 14 & 34 & 287 & 36 & 10{,}332 & 4 & 1{,}651 & 21{,}708 \\
+$16\times16$ & 30 & 66 & 1{,}087 & 136 & 147{,}832 & 14 & 1{,}877 & 298{,}248 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Two-Level Demand-Adaptive Scheduling}\label{sec:two}
+\subsection{Two-level frames}
+The mesh is divided into $r\times r$ regions ($r=4$, or $r=2$ on a $4\times4$ mesh). A \emph{local slot} runs the BuffeRS timetable of
+an $r\times r$ mesh inside every region at once; the regions use disjoint links, so the concurrent schedules stay contention-free. A
+\emph{global slot} is one slot of the chip-wide timetable. A frame holds $\kL$ local slots and one global slot (Fig.~\ref{fig:frame}):
+\begin{equation}
+F(\kL)=\kL L_{loc}+L_{glob}, \qquad R_G=N_{slot}(n)\,F(\kL),
+\end{equation}
+where $R_G$ is the global round. A local pair waits at most
+\begin{equation}
+W_L=N_{slot}(r)\,L_{loc}+\left\lceil N_{slot}(r)/\kL\right\rceil L_{glob}
+\end{equation}
+cycles between turns, independent of $n$ except through $L_{glob}$. On $8\times8$ with $\kL=4$, $F=603$, $W_L=1{,}651$ and
+$R_G=21{,}708$ cycles: local pairs are served 6.3$\times$ more often than in BuffeRS and global pairs 2.1$\times$ less often. The fixed
+design (C) uses $\kL=\mathrm{round}(L_{glob}/L_{loc})$, which spends about half of the time in each phase: 3, 4 and 14 on $4\times4$,
+$8\times8$ and $16\times16$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/frame.pdf}
+\caption{The first 2{,}400 cycles of a BuffeRS round and of two-level frames on an $8\times8$ mesh. In a local slot (L) all four
+$4\times4$ regions run their own timetable at once; a global slot (G) is one slot of the chip-wide timetable.}
+\label{fig:frame}
+\end{figure*}
+
+\subsection{Demand-adaptive controller}
+Every tile adds the number of its waiting flits whose destination lies inside its region, $occ_L$, and outside it, $occ_G$, into 14-bit saturating sums
+$C_L$ and $C_G$ every 16 cycles. At the end of an epoch (the smallest power of two not shorter than one global round at $\kL=4$:
+2{,}048, 32{,}768 and 262{,}144 cycles) the sums travel along a chain of controller nodes, and the root chooses the next plan with the
+proportional rule
+\begin{equation}
+k^{*}=\mathrm{round}\!\left(\alpha\,\frac{C_L}{C_G}\right),\qquad \alpha=\frac{P(n)}{(n/r)^2P(r)},
+\end{equation}
+where $P(m)=2m(m-1)$ is the number of links of an $m\times m$ mesh, so $\alpha$ normalises the demand ratio by the links each phase can
+use ($\alpha=7/6$ on $8\times8$). A divider is avoided: the share $q=\lfloor16\,C_L/(C_L+C_G)\rfloor$ indexes a 16-entry table holding
+$k^{*}$ for the centre of each bin. A square-root rule (SQRT) uses $\sqrt{C_L/C_G}$ instead. The result is clamped to $[1,15]$
+($[1,47]$ on $16\times16$) and damped, $\kL\leftarrow\kL+\mathrm{sgn}(\Delta)\lceil|\Delta|/2\rceil$ with $\Delta=k^{*}-\kL$, so the plan
+never overshoots. The plan is ready 42 cycles after the epoch tick, reaches every tile within $2n-1$ cycles, and is adopted by all tiles at
+the first frame boundary at least 256 cycles after the tick (Fig.~\ref{fig:ctrl}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm and 4mm,
+  blk/.style={draw, rounded corners=1pt, minimum height=6mm, align=center, fill=blue!6},
+  ar/.style={-{Latex[length=1.6mm]}, thick}]
+\node[blk, fill=orange!8] (occ) {Tile occupancy\\$occ_L$, $occ_G$};
+\node[blk, right=of occ] (sum) {14-bit sums\\$C_L$, $C_G$ (every\\16 cycles)};
+\node[blk, right=of sum] (chain) {Controller\\chain: sum\\over tiles};
+\node[blk, below=6mm of chain] (rule) {Share bin $q$\\$\to$ table $k^*$\\clamp, damp};
+\node[blk, left=of rule] (plan) {Plan $\kL$ to all\\tiles ($\le 2n{-}1$\\cycles)};
+\node[blk, left=of plan, fill=green!8] (seq) {Phase sequencer:\\new $\kL$ at the\\next frame start};
+\node[blk, below=5mm of seq, fill=gray!10, minimum width=40mm] (tt) {Local and global slot tables $\to$ bypass source / destination reservation};
+\draw[ar] (occ) -- (sum); \draw[ar] (sum) -- (chain); \draw[ar] (chain) -- node[right]{epoch} (rule);
+\draw[ar] (rule) -- (plan); \draw[ar] (plan) -- (seq); \draw[ar] (seq) -- (tt);
+\end{tikzpicture}
+\caption{Controller datapath of design D. Only the choice of $\kL$ changes; subslot timing and the reservation rule are those of BuffeRS.}
+\label{fig:ctrl}
+\end{figure}
+
+\subsection{Why correctness is preserved}
+Within any slot, local or global, bursts follow the BuffeRS subslot rules, so no two bursts share a link; local slots of different regions
+use disjoint links. A destination reserves space with the unchanged rule, so a burst never meets a full buffer. A plan only reorders
+which slot comes next and takes effect at a frame boundary in every tile in the same cycle, so the two properties hold for every plan
+sequence. The end-to-end checks of Section~\ref{sec:method} confirm this in every simulated point.
+
+% -----------------------------------------------------------------------------
+\section{Implementation and Methodology}\label{sec:method}
+\textbf{Designs.} All four designs share one five-port router with 4 VCs of 5 flits per input port and one network interface. A routes XY
+without bypass (25-flit ejection FIFO). B is BuffeRS with minimal adaptive routing and a 48-flit ejection buffer (20 flits of VC space and
+the 28-flit reserved space). C adds fixed two-level frames, and D adds the controller of Fig.~\ref{fig:ctrl}. The RTL has input-VC,
+bypass-source, destination-reservation, phase-sequencer and demand-controller FSMs.
+
+\textbf{Verification.} Directed unit, timetable, bypass, reservation, two-level and controller tests, a mutation check of each block and
+an exhaustive link-conflict checker of the schedules preceded the performance runs. Every performance point checks every packet end to
+end; all 2{,}221 recorded points report zero errors. Vivado xsim 2024.2 and Verilator 5.020 produce identical rows in all 46 columns for
+the same seed, so both were used.
+
+\textbf{Traffic and metrics.} Sources inject Bernoulli traffic; a third of the packets carry 5 flits (2.33 flits on average). Patterns
+are uniform, transpose, bit rotation, shuffle, bit complement, hotspot (20\,\% of packets to one node), region-local (a share of packets
+stays inside the source region) and phase traffic. Loads are fractions of each configuration's \emph{knee}, the load at which design B
+accepts less than 95\,\% of the offered traffic. A point warms up, measures packets created in a 10{,}000-cycle window and drains for up to
+200{,}000 cycles; latency is tail ejection minus creation, including source queueing. A point is saturated when it accepts less than
+95\,\% of the offered load and \emph{jammed} when it does not empty within the drain.
+
+\textbf{Equal warm-ups.} Design D needs five epochs (10{,}240 cycles on $4\times4$, 163{,}840 on $8\times8$ and $16\times16$) for its plan to
+settle. Near the knee, queues keep growing inside the window, so a point that has run longer reports a higher latency. Our first
+comparison gave the other designs 2{,}000 cycles and showed D 2--5$\times$ slower at 0.9 of the knee; with D's warm-up for every design
+the gap disappears (Fig.~\ref{fig:warm}). We therefore plot latency up to 0.8 of the knee and give all designs the same warm-up in every
+comparison from 0.9 upward. On $16\times16$, D runs with a 32{,}768-cycle epoch; on $8\times8$, epochs from 8{,}192 to 131{,}072 change its
+latency by less than 1\,\% up to 0.7 of the knee, and the $16\times16$ point at 0.2 of the knee gives 49.5 cycles with either epoch.
+
+\textbf{Synthesis.} Each tile (router, NI, bypass units, timetable, and for D the controller node) is synthesized alone with Cadence Genus
+21.14 on the gpdk045 slow corner with the hierarchy kept, at a timing-driven 1\,ns target and an area-driven 40\,ns target. For power,
+each design's $8\times8$ mesh runs uniform traffic at half the knee (0.0666 packets/node/cycle) in xsim at 100\,MHz; the switching
+activity of tile (3,3) over the whole run (12{,}069 cycles for A--C, 173{,}921 for D with its five-epoch warm-up) is saved as SAIF and
+read by Genus for netlists synthesized at 16\,ns, with 93\,\% of the flip-flop outputs annotated. Dynamic power is scaled from
+100\,MHz to the reported clock.
+
+% -----------------------------------------------------------------------------
+\section{Results}\label{sec:results}
+\subsection{Baseline fidelity}
+Table~\ref{tab:repro} compares design B with the values reported in \cite{liu2026buffers} on a $4\times4$ mesh with 4 VCs and single-flit
+packets. Zero-load latency is within 7\,\% and the saturation load, by the paper's three-times-zero-load rule, is the same. B saturates at
+1.4--2.1$\times$ the load of the XY design A, but fewer than 1\,\% of packets use the bypass: the gain comes mostly from minimal adaptive
+routing. With a single VC, A and B both saturate at 0.06--0.10 packets/node/cycle against 0.15--0.16 in \cite{liu2026buffers}, a limit of
+our base router rather than of the bypass.
+
+\begin{table}[t]
+\caption{Design B against BuffeRS \cite{liu2026buffers}: $4\times4$, 4 VCs, single-flit packets, $B_{max}=10$}
+\label{tab:repro}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Zero-load latency (cycles)} & \multicolumn{2}{c}{Saturation (packets/node/cycle)} \\ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+Pattern & ours & \cite{liu2026buffers} & ours & \cite{liu2026buffers} \\
+\midrule
+Bit rotation & 13.0 & 14 & $>$0.52 & 0.50--0.52 \\
+Transpose & 14.9 & 15 & 0.50 & 0.50--0.52 \\
+Shuffle & 13.0 & 14 & 0.50 & 0.50--0.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Turn intervals and scaling}
+Fig.~\ref{fig:turns} shows the longest measured gap between two bypass turns of a router pair. In every run the measured maximum equals
+the bound of Section~\ref{sec:two}. With the fixed plan, a local pair waits at most 148, 1{,}651 and 1{,}877 cycles on the three mesh sizes,
+against BuffeRS rounds of 790, 10{,}332 and 147{,}832 cycles: the advantage grows from 5.3$\times$ to 79$\times$. Global pairs pay for
+it, by 1.9--2.1$\times$ with the fixed plan. The share of packets delivered by bypass falls with mesh size for every design; at 0.8 of the
+uniform knee it is 0.38, 0.07 and 0.01\,\% for B and 0.85, 0.16 and 0.11\,\% for C.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/turn_intervals.pdf}
+\caption{Longest gap between two bypass turns of one router pair (log scale). C: $\kL=3,4,14$; D at $\kL=1$, the plan it chooses for
+uniform traffic. Values are measured and equal the analytical bounds.}
+\label{fig:turns}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/e1_latency_8x8.pdf}
+\caption{Mean latency on an $8\times8$ mesh against the offered load as a fraction of each pattern's knee (log scale). B, C and D overlap;
+A (XY routing) saturates early under transpose, bit rotation and shuffle.}
+\label{fig:e1}
+\end{figure*}
+
+\subsection{Latency and throughput below and near the knee}
+Fig.~\ref{fig:e1} shows mean latency on $8\times8$ for six patterns. Up to 0.8 of the knee, C and D are within 2.5\,\% of B for every
+pattern on both $4\times4$ and $8\times8$ (D/B from 0.976 to 1.015). On $16\times16$ at 0.8 of the knee, the three designs give 57.1,
+57.2 and 56.9 cycles under uniform traffic and 280, 284 and 293 cycles under transpose traffic. With equal warm-ups, D stays within
+5\,\% of B at 0.9 of the knee on $4\times4$ (mean of two seeds; single seeds vary by up to 30\,\% this close to the knee) and within
+$-11$ to $+2$\,\% on $8\times8$, and all three designs saturate alike from the knee on. Fig.~\ref{fig:warm} shows why the warm-up matters:
+with its usual 2{,}000-cycle warm-up B appeared 2--5$\times$ faster than D at 0.9 of the knee, while with D's warm-up it is as slow as D.
+Mean latency is insensitive to the schedule because the bypass carries well under 1\,\% of packets; most traffic takes the buffered path.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/warmup.pdf}
+\caption{Mean latency near the knee: B with a 2{,}000-cycle warm-up, B with D's warm-up, and D ($4\times4$ and $8\times8$ at 0.9 of the
+knee, $16\times16$ transpose at 0.8).}
+\label{fig:warm}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/ctrl_combo.pdf}
+\caption{Controller behaviour on $8\times8$: (a) mean $\kL$ and (b) share of packets delivered by bypass against the share of
+region-local traffic at 0.9 of the knee; (c) $\kL$ at tile 0 when uniform and region-local (0.75) traffic alternate every 100{,}000 or
+300{,}000 cycles (32{,}768-cycle epochs).}
+\label{fig:ctrl2}
+\end{figure*}
+
+\subsection{Controller behaviour}
+Fig.~\ref{fig:ctrl2}(a) shows the plan chosen on $8\times8$ as the share of region-local traffic grows. With no or little local traffic D
+settles at $\kL=1$ (mean 1.76 over the run, including the first epochs at $\kL=4$), and it raises the plan to 2.6, 4.0 and 8.9 at local
+shares of 0.5, 0.75 and 0.9; the local bound falls from 3{,}660 to 1{,}651 cycles. At a local share of 0.9, D delivers 0.52\,\% of
+packets by bypass against 0.07\,\% for B (Fig.~\ref{fig:ctrl2}(b)) and its mean latency is 7\,\% lower (32.3 against 34.7 cycles). When
+uniform and region-local traffic alternate (Fig.~\ref{fig:ctrl2}(c)), the plan moves 4$\to$2$\to$1 and back to 4 with one damped step per
+epoch, following each change within two to three epochs. PROP and SQRT give the same latency within 1\,\%; SQRT chooses a smaller $\kL$
+(1.76 against 2.57) under region traffic, and removing the damping makes the plan settle one epoch earlier but raises hotspot latency at
+0.95 of the knee from 74 to 83 cycles. The clamp never binds in our runs, and $B_{max}$ of 5 or 15 changes the bounds (3{,}060--4{,}260
+cycles) but not the latency.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/tail_combo.pdf}
+\caption{(a, b) Hotspot traffic at 0.9 of the knee on $8\times8$ with 200{,}000-cycle windows: 99th-percentile and worst-flow latency
+(bars: mean of two seeds; dots: seeds). (c) Accepted over offered load at 1.0 of the knee on $8\times8$, every design warmed up 163{,}840
+cycles (bars: mean of the seeds; dots: seeds).}
+\label{fig:tail}
+\end{figure*}
+
+\subsection{Tail latency and recovery at the knee}
+Under hotspot traffic at 0.9 of the knee (Fig.~\ref{fig:tail}(a, b)), D lowers the 99th-percentile latency by 12--17\,\% (131 and 118
+against 149 and 143 cycles for two seeds) and the mean latency of the worst source--destination flow by 37--40\,\% (144 and 112 against 240
+and 179 cycles); Jain's fairness index is at least 0.9994 for all designs. Fig.~\ref{fig:tail}(c) gives the accepted fraction at the knee.
+With region-local share 0.75, C and D accept 94 and 95\,\% of the offered load on average over three seeds, against 36\,\% for B: a cycle of
+waiting packets is broken only when its pair gets a bypass turn, and local pairs get one 5--6$\times$ more often. Under uniform traffic all
+designs collapse (12--20\,\% accepted). With a local share of 0.5, C accepts 54\,\% and D 26\,\%, because D chooses $\kL\approx2$ there.
+
+\subsection{Limits on a $16\times16$ mesh}
+On $16\times16$ all three designs jam at 0.95 of the estimated uniform knee and saturate at 0.95 of the transpose knee (about 90\,\%
+accepted): the knee estimates, half of the $8\times8$ values, are too high for these patterns. Past the knee with region-local traffic
+(1.2 of the knee), a short 2{,}000-cycle warm-up let C drain in two of three seeds where B jammed in all three, but with D's warm-up C and D
+both jam in all three seeds. D chooses $\kL=1$ in every $16\times16$ run, which keeps its global round at about 159{,}000 cycles, close to
+the BuffeRS round; recovering from waiting cycles through bypass turns is too slow at this size for every schedule we tested.
+
+\subsection{Hardware cost}
+Table~\ref{tab:syn} lists the synthesis results. With 4 VCs, D adds 1.3\,\% area to a BuffeRS tile at 40\,ns and 2.5\,\% at 1\,ns; the
+controller node is 1{,}918\,\textmu m$^2$ at 40\,ns, 0.9\,\% of the tile, and the extra slot tables enlarge the bypass units by 8\,\%. With
+2 VCs the increase is 1.8\,\%. D reaches 65.0\,MHz against 65.8\,MHz for B ($-$1.2\,\%). B, C and D share one critical path, from the slot
+counter through the slot table, the partner logic and the bypass source to the output credit counters (15.0--15.3\,ns), which A does not
+have (346\,MHz); since the slot
+sequence is known in advance, this path can be pipelined without changing behaviour. In the 16\,ns netlists used for power, the worst
+B--D paths start at the tile-coordinate inputs, which are constant in a mesh but carry the 30\,\% input budget; every
+register-to-register path meets 20\,ns, so Table~\ref{tab:syn} gives power at 50\,MHz. D draws 2.13\,mW against 2.09\,mW for B
+(+1.7\,\%; C +0.4\,\%), or 42.5 against 41.8\,pJ per cycle; the demand counters and the controller node account for 57\,\% of the
+difference and the two-level timetable for 28\,\%. A draws 19\,\% less than B, 62\,\% of the gap being B's 48-flit ejection buffer.
+Registers take 93--96\,\% of the power, as the netlists have no clock gating, and the library's leakage is 3--4\,\textmu W per tile.
+
+\begin{table}[t]
+\caption{Synthesis of one tile, Genus 21.14, gpdk045 slow corner}
+\label{tab:syn}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Area (\textmu m$^2$)} & & $f_{max}$ & Power (mW) \\ \cmidrule(lr){2-3}
+Design (4 VCs) & 40\,ns & 1\,ns & Flip-flops & (MHz) & at 50\,MHz \\
+\midrule
+A: XY, no bypass & 175{,}222 & 190{,}184 & 18{,}921 & 345.7 & 1.69 \\
+B: BuffeRS & 220{,}233 & 233{,}321 & 22{,}337 & 65.8 & 2.09 \\
+C: two-level, fixed & 221{,}167 & 232{,}568 & 22{,}398 & 64.8 & 2.10 \\
+D: proposed & 223{,}130 & 239{,}136 & 22{,}518 & 65.0 & 2.13 \\
+\midrule
+D vs.\ B & +1.3\,\% & +2.5\,\% & +0.8\,\% & $-$1.2\,\% & +1.7\,\% \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\parbox{\columnwidth}{\scriptsize Area at a relaxed 40\,ns and a timing-driven 1\,ns target; $f_{max}$ from the 1\,ns
+run. Power: switching activity recorded in simulation, on the 16\,ns netlists, whose register-to-register paths all meet 20\,ns.}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Discussion}
+Because the bypass carries well under 1\,\% of packets at every mesh size, re-timing the turns cannot move mean latency far; its effect
+appears where single turns matter: in the service bound of a pair, in the tail of a hotspot, and in how fast waiting cycles are broken at
+the knee. The proportional rule follows demand, but on uniform and transpose traffic most backlog is global, so it settles at $\kL=1$ and
+gives up the local bound that the fixed plan keeps; a plan that guarantees a minimum local share, or region-aware routing that raises
+local demand, would combine both. On $16\times16$ the global round itself is the limit, and recovery past the knee needs a mechanism other
+than bypass turns, such as an escape VC \cite{duato1993} or synchronized recovery \cite{ramrakhyani2018spin}.
+
+% -----------------------------------------------------------------------------
+\section{Conclusion}
+We extended buffer-reservation bypassing with two-level frames and a demand-adaptive controller that preserve its contention-freedom and
+losslessness. In RTL and 2{,}221 simulation points, the frames bound the wait of a local pair by its region (6.3$\times$ and 79$\times$
+shorter than the BuffeRS round on $8\times8$ and $16\times16$), the controller tracks the local share of traffic, mean latency matches
+BuffeRS below the knee, tail latency under a hotspot drops by up to 40\,\%, and local-heavy traffic is accepted at the knee where BuffeRS
+collapses, for 1.3\,\% more area, 1.7\,\% more power and a 1.2\,\% lower maximum clock. Future work will pipeline the timetable path, add a minimum local share to the plan,
+and study deadlock recovery for large meshes and multi-chiplet systems.
+
+\section*{Acknowledgment}
+\TBD{acknowledgment, if any.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

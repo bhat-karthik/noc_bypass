@@ -1,0 +1,30 @@
+D:\noc_bypass> vivado -mode batch -notrace -nojournal -nolog -source sim/vivado/sweep.tcl -tclargs -sweep E12 -part 1/4
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sat Dec  5 20:22:52 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source sim/vivado/sweep.tcl -notrace
+sweep.tcl: E12 (part 1 of 4): 27 points in the sweep, 0 already done, 7 to run here
+sweep.tcl: building tb_mesh_b TB_MESH_N=8
+sweep.tcl: tb_mesh_b: up to date
+sweep.tcl: [1/7] 2026-12-05 20:22:53 E12_B_uniform_k0.90 PASS checks=59032610 errors=0 cycles=173934 3659 s (about 365 min left)
+sweep.tcl: building tb_mesh_c TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_c: up to date
+sweep.tcl: [2/7] 2026-12-05 21:23:52 E12_C_uniform_k1.00 FAIL checks=47830033 errors=2 cycles=- 1751 s (about 225 min left)
+sweep.tcl: building tb_mesh_d TB_MESH_N=8 TB_EPOCH=32768
+sweep.tcl: tb_mesh_d: up to date
+sweep.tcl: [3/7] 2026-12-05 21:53:03 E12_D_uniform_k1.10 FAIL checks=47038901 errors=2 cycles=- 1895 s (about 162 min left)
+sweep.tcl: [4/7] 2026-12-05 22:24:39 E12_B_region0.50_k1.00 FAIL checks=64506604 errors=2 cycles=- 3504 s (about 135 min left)
+sweep.tcl: [5/7] 2026-12-05 23:23:03 E12_C_region0.50_k1.10 FAIL checks=52815554 errors=2 cycles=- 2190 s (about 86 min left)
+sweep.tcl: [6/7] 2026-12-05 23:59:33 E12_D_region0.75_k0.90 PASS checks=77964751 errors=0 cycles=173930 4365 s (about 48 min left)
+sweep.tcl: [7/7] 2026-12-06 01:12:18 E12_B_region0.75_k1.10 FAIL checks=62731812 errors=2 cycles=- 2757 s (about 0 min left)
+sweep.tcl: 11 rows of every part merged into D:/noc_bypass/results/E12/E12.csv
+==================== sweep.tcl E12 (part 1 of 4): 2 points written, 5 not, 335 min ====================
+CSV: D:/noc_bypass/results/E12/E12.csv
+Log of every point: D:/noc_bypass/results/E12/sweep.part1.txt
+INFO: [Common 17-206] Exiting Vivado at Sun Dec  6 01:58:18 2026...

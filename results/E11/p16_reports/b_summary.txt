@@ -1,0 +1,7 @@
+top       syn_tile_b_v4
+period_ns 16
+library   /home/install/FOUNDRY/lan/flow/t1u1/reference_libs/GPDK045/gsclib045_all_v4.4/gsclib045/timing/slow_vdd1v0_basicCells.lib
+saif      /home/vlsi13/Digital/Router_Bypass/syn/saif/tb_mesh_b_tile33.saif
+effort    medium
+runtime_s 1314
+tool      genus 21.14-s082_1

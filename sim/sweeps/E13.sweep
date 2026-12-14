@@ -1,0 +1,49 @@
+# E13: 48 points (written by make_sweeps.tcl; run with sweep.tcl -sweep E13)
+E13_4x4_B_region_k1.10_s1                    tb_mesh_b  -seed 1 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.35035 -plus +PLOCAL=0.5
+E13_4x4_C_region_k1.10_s1                    tb_mesh_c  -seed 1 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.35035 -plus +PLOCAL=0.5
+E13_4x4_B_region_k1.10_s2                    tb_mesh_b  -seed 2 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.35035 -plus +PLOCAL=0.5
+E13_4x4_C_region_k1.10_s2                    tb_mesh_c  -seed 2 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.35035 -plus +PLOCAL=0.5
+E13_4x4_C_region_k1.10_s3                    tb_mesh_c  -seed 3 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.35035 -plus +PLOCAL=0.5
+E13_4x4_B_region_k1.10_s3                    tb_mesh_b  -seed 3 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.35035 -plus +PLOCAL=0.5
+E13_4x4_C_region_k1.20_s2                    tb_mesh_c  -seed 2 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.38220 -plus +PLOCAL=0.5
+E13_4x4_B_region_k1.20_s2                    tb_mesh_b  -seed 2 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.38220 -plus +PLOCAL=0.5
+E13_4x4_B_region_k1.20_s3                    tb_mesh_b  -seed 3 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.38220 -plus +PLOCAL=0.5
+E13_4x4_C_region_k1.20_s3                    tb_mesh_c  -seed 3 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.38220 -plus +PLOCAL=0.5
+E13_4x4_B_region_k1.40_s1                    tb_mesh_b  -seed 1 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.44590 -plus +PLOCAL=0.5
+E13_4x4_C_region_k1.40_s1                    tb_mesh_c  -seed 1 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.44590 -plus +PLOCAL=0.5
+E13_4x4_C_region_k1.40_s2                    tb_mesh_c  -seed 2 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.44590 -plus +PLOCAL=0.5
+E13_4x4_B_region_k1.40_s2                    tb_mesh_b  -seed 2 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.44590 -plus +PLOCAL=0.5
+E13_4x4_C_region_k1.40_s3                    tb_mesh_c  -seed 3 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.44590 -plus +PLOCAL=0.5
+E13_4x4_B_region_k1.40_s3                    tb_mesh_b  -seed 3 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.44590 -plus +PLOCAL=0.5
+E13_8x8_B_region_k1.10_s1                    tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.18150 -plus +PLOCAL=0.5
+E13_8x8_C_region_k1.10_s1                    tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.18150 -plus +PLOCAL=0.5
+E13_8x8_B_region_k1.10_s2                    tb_mesh_b  -seed 2 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.18150 -plus +PLOCAL=0.5
+E13_8x8_C_region_k1.10_s2                    tb_mesh_c  -seed 2 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.18150 -plus +PLOCAL=0.5
+E13_8x8_C_region_k1.10_s3                    tb_mesh_c  -seed 3 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.18150 -plus +PLOCAL=0.5
+E13_8x8_B_region_k1.10_s3                    tb_mesh_b  -seed 3 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.18150 -plus +PLOCAL=0.5
+E13_8x8_C_region_k1.20_s2                    tb_mesh_c  -seed 2 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.19800 -plus +PLOCAL=0.5
+E13_8x8_B_region_k1.20_s2                    tb_mesh_b  -seed 2 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.19800 -plus +PLOCAL=0.5
+E13_8x8_B_region_k1.20_s3                    tb_mesh_b  -seed 3 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.19800 -plus +PLOCAL=0.5
+E13_8x8_C_region_k1.20_s3                    tb_mesh_c  -seed 3 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.19800 -plus +PLOCAL=0.5
+E13_8x8_B_region_k1.40_s1                    tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.23100 -plus +PLOCAL=0.5
+E13_8x8_C_region_k1.40_s1                    tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.23100 -plus +PLOCAL=0.5
+E13_8x8_C_region_k1.40_s2                    tb_mesh_c  -seed 2 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.23100 -plus +PLOCAL=0.5
+E13_8x8_B_region_k1.40_s2                    tb_mesh_b  -seed 2 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.23100 -plus +PLOCAL=0.5
+E13_8x8_C_region_k1.40_s3                    tb_mesh_c  -seed 3 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.23100 -plus +PLOCAL=0.5
+E13_8x8_B_region_k1.40_s3                    tb_mesh_b  -seed 3 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.23100 -plus +PLOCAL=0.5
+E13_16x16_B_region_k1.10_s1                  tb_mesh_b  -seed 1 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09075 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_C_region_k1.10_s1                  tb_mesh_c  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09075 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_B_region_k1.10_s2                  tb_mesh_b  -seed 2 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09075 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_C_region_k1.10_s2                  tb_mesh_c  -seed 2 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09075 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_C_region_k1.10_s3                  tb_mesh_c  -seed 3 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09075 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_B_region_k1.10_s3                  tb_mesh_b  -seed 3 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09075 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_C_region_k1.20_s2                  tb_mesh_c  -seed 2 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_B_region_k1.20_s2                  tb_mesh_b  -seed 2 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_B_region_k1.20_s3                  tb_mesh_b  -seed 3 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_C_region_k1.20_s3                  tb_mesh_c  -seed 3 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.09900 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_B_region_k1.40_s1                  tb_mesh_b  -seed 1 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.11550 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_C_region_k1.40_s1                  tb_mesh_c  -seed 1 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.11550 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_C_region_k1.40_s2                  tb_mesh_c  -seed 2 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.11550 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_B_region_k1.40_s2                  tb_mesh_b  -seed 2 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.11550 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_C_region_k1.40_s3                  tb_mesh_c  -seed 3 -define TB_MESH_N=16 -define TB_EPOCH=262144 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.11550 -plus +PLOCAL=0.5 -plus +TREGION=4
+E13_16x16_B_region_k1.40_s3                  tb_mesh_b  -seed 3 -define TB_MESH_N=16 -plus +TEST=PERF -plus +PATTERN=region -plus +RATE=0.11550 -plus +PLOCAL=0.5 -plus +TREGION=4

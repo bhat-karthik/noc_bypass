@@ -1,0 +1,53 @@
+# E17: 45 points (written 12 Dec, not by make_sweeps.tcl; run with sweep.tcl -sweep E17 -jam -part k/4)
+# 8x8 near and past the knee with equal warm-ups (D67), for the five E1_8x8 patterns
+# that E12 did not cover: transpose, shuffle, bitrot, bitcomp and hotspot at 0.9, 1.0
+# and 1.1 of the knee, designs B, C and D, seed 1, with E12's settings (163,840-cycle
+# warm-up for every design, +DRAIN=20000, a TRACE line every 4,096 cycles). In E1_8x8
+# (2,000-cycle warm-up for B and C, five epochs for D) D's latency at 0.9 was 4-5x B's
+# on transpose and shuffle (260 vs 61, 236 vs 46 cycles), and D has no point past 0.95.
+# About 1 h a point; run_1212b.bat runs it after E14.
+E17_8x8_B_transpose_k0.90                    tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.12204 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_transpose_k0.90                    tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.12204 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_transpose_k0.90                    tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.12204 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_transpose_k1.00                    tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.13560 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_transpose_k1.00                    tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.13560 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_transpose_k1.00                    tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.13560 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_transpose_k1.10                    tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.14916 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_transpose_k1.10                    tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.14916 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_transpose_k1.10                    tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=transpose -plus +RATE=0.14916 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_shuffle_k0.90                      tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=shuffle -plus +RATE=0.13032 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_shuffle_k0.90                      tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=shuffle -plus +RATE=0.13032 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_shuffle_k0.90                      tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=shuffle -plus +RATE=0.13032 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_shuffle_k1.00                      tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=shuffle -plus +RATE=0.14480 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_shuffle_k1.00                      tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=shuffle -plus +RATE=0.14480 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_shuffle_k1.00                      tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=shuffle -plus +RATE=0.14480 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_shuffle_k1.10                      tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=shuffle -plus +RATE=0.15928 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_shuffle_k1.10                      tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=shuffle -plus +RATE=0.15928 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_shuffle_k1.10                      tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=shuffle -plus +RATE=0.15928 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_bitrot_k0.90                       tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=bitrot -plus +RATE=0.14769 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_bitrot_k0.90                       tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitrot -plus +RATE=0.14769 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_bitrot_k0.90                       tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitrot -plus +RATE=0.14769 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_bitrot_k1.00                       tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=bitrot -plus +RATE=0.16410 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_bitrot_k1.00                       tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitrot -plus +RATE=0.16410 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_bitrot_k1.00                       tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitrot -plus +RATE=0.16410 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_bitrot_k1.10                       tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=bitrot -plus +RATE=0.18051 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_bitrot_k1.10                       tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitrot -plus +RATE=0.18051 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_bitrot_k1.10                       tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitrot -plus +RATE=0.18051 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_bitcomp_k0.90                      tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=bitcomp -plus +RATE=0.05751 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_bitcomp_k0.90                      tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitcomp -plus +RATE=0.05751 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_bitcomp_k0.90                      tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitcomp -plus +RATE=0.05751 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_bitcomp_k1.00                      tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=bitcomp -plus +RATE=0.06390 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_bitcomp_k1.00                      tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitcomp -plus +RATE=0.06390 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_bitcomp_k1.00                      tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitcomp -plus +RATE=0.06390 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_bitcomp_k1.10                      tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=bitcomp -plus +RATE=0.07029 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_bitcomp_k1.10                      tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitcomp -plus +RATE=0.07029 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_bitcomp_k1.10                      tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=bitcomp -plus +RATE=0.07029 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_hotspot_k0.90                      tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=hotspot -plus +RATE=0.02727 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_hotspot_k0.90                      tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=hotspot -plus +RATE=0.02727 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_hotspot_k0.90                      tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=hotspot -plus +RATE=0.02727 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_hotspot_k1.00                      tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=hotspot -plus +RATE=0.03030 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_hotspot_k1.00                      tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=hotspot -plus +RATE=0.03030 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_hotspot_k1.00                      tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=hotspot -plus +RATE=0.03030 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_B_hotspot_k1.10                      tb_mesh_b  -seed 1 -define TB_MESH_N=8 -plus +TEST=PERF -plus +PATTERN=hotspot -plus +RATE=0.03333 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_C_hotspot_k1.10                      tb_mesh_c  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=hotspot -plus +RATE=0.03333 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096
+E17_8x8_D_hotspot_k1.10                      tb_mesh_d  -seed 1 -define TB_MESH_N=8 -define TB_EPOCH=32768 -plus +TEST=PERF -plus +PATTERN=hotspot -plus +RATE=0.03333 -plus +WARMUP=163840 -plus +DRAIN=20000 -plus +TRACE=4096

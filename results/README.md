@@ -14,6 +14,7 @@ Tracker: F64. Decision D58 (one CSV schema for every design). This file says wha
 | `<sweep>/sweep.txt` | One line per point and attempt: verdict, checks, cycles, seconds | the same |
 | `<sweep>/trace/<run_id>.csv` | A point's time series, when the sweep gives PERF `+TRACE=<n>` (E6; Section 3) | the same |
 | `<sweep>/<sweep>.part<k>.csv`, `sweep.part<k>.txt` | Part k's rows and lines when a sweep runs in parts side by side (`-part k/n`); every part merges all rows into `<sweep>.csv` when it ends | the same |
+| `<sweep>/<sweep>.part9.csv`, `sweep.part9.txt` | Rows and lines of the points Claude ran on Verilator (same testbench, seed and plusargs as the sweep line; the rows equal xsim's, Section 4); their logs are in `<sweep>/logs_verilator/<run_id>.log`, starting with a `#` line naming the simulator and the plusargs (an older xsim log of the same point stays in `logs/`). Every sweep merges them and skips their points | Claude |
 | `templates/sweep_charts.xlsx` | The chart workbook (Section 5) | Claude |
 | `E0/` | The first E0 trial rows of 10 Nov (B5), kept as they were | `sweep.tcl` |
 
@@ -40,7 +41,7 @@ Columns 1–12: the configuration.
 | 11 | `rate` | Offered load | packets per node per cycle | all |
 | 12 | `seed` | Random seed | integer | all |
 
-Columns 13–27: the metrics of the measurement window (tracker Section 8). A packet is measured when it is created inside the window, and every measured packet must be delivered.
+Columns 13–27: the metrics of the measurement window (tracker Section 8). A packet is measured when it is created inside the window, and every measured packet must be delivered, except in a JAM row (`sat` 2, below).
 
 | # | Column | Meaning | Unit | Metric |
 |---|---|---|---|---|
@@ -57,7 +58,7 @@ Columns 13–27: the metrics of the measurement window (tracker Section 8). A pa
 | 23 | `stalls` | Deadlocks the watchdog saw (the run stops at the first) | count | M17 |
 | 24 | `t_stall` | Cycle of the last delivery before the first deadlock (0 if none) | cycle | M17 |
 | 25 | `pkts` | Measured packets delivered | count | |
-| 26 | `sat` | 1 when accepted is below 95% of offered (the point is past saturation) | 0, 1 | M04 |
+| 26 | `sat` | 1 when accepted is below 95% of offered (the point is past saturation); 2 when the point did not empty (D68, `sweep.tcl -jam`): a deadlock (`stalls` 1, `t_stall` the last delivery) or a backlog still there after `+DRAIN` (`stalls` 0, `cycles` = warm-up + window + DRAIN). The throughput columns stay valid; the latency columns, `pkts`, `jain` and `lat_flow_max` cover only the measured packets delivered before the stop (none, after a full collapse) | 0, 1, 2 | M04 |
 | 27 | `cycles` | Length of the point: warm-up, window and drain | cycles | |
 
 Columns 28–38: the RTL's bypass and reservation counters, summed over the mesh and counted over the whole point (`perf_probe`, F49). `-` in design A.

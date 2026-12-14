@@ -1,0 +1,131 @@
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Sun Dec 13 04:38:31 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_mesh_d_snap/xsim_script.tcl
+# xsim {tb_mesh_d_snap} -testplusarg SEED=1 -testplusarg RUNID=E14_16x16_D_uniform_k0.95 -testplusarg TEST=PERF -testplusarg PATTERN=uniform -testplusarg RATE=0.06327 -testplusarg WARMUP=163840 -testplusarg TRACE=4096 -testplusarg JAM_OK=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+==========================================================================
+TEST   CT01-CT05  mesh 16x16, 4 VC, adaptive routing, design D, 4x4 regions, k_L 14 from reset and by demand every epoch of 32768, B_MAX 10, TIGHT subslots of 66 (local 18) cycles
+SEED   1 (from +SEED)
+==========================================================================
+INFO   design D controller: policy PROP, damping 1, epochs of 32768 cycles, k_L 1..47 from 14
+PHASE  PERF E14_16x16_D_uniform_k0.95: uniform at 0.0633 packets/node/cycle, p_data 0.333, stall 0.000, 163840 + 10000 cycles
+TRACE,run_id,cycle,pkts,lat_avg,k_L,share_L
+TRACE,E14_16x16_D_uniform_k0.95,4096,63993,97.54,14,0.5400
+TRACE,E14_16x16_D_uniform_k0.95,8192,28918,212.78,14,0.5400
+TRACE,E14_16x16_D_uniform_k0.95,12288,489,3699.02,14,0.5400
+TRACE,E14_16x16_D_uniform_k0.95,16384,257,8643.17,14,0.5222
+TRACE,E14_16x16_D_uniform_k0.95,20480,355,13101.64,14,0.4692
+TRACE,E14_16x16_D_uniform_k0.95,24576,139,16846.09,14,0.4692
+TRACE,E14_16x16_D_uniform_k0.95,28672,155,20516.60,14,0.4692
+TRACE,E14_16x16_D_uniform_k0.95,32768,149,24528.97,14,0.5002
+TRACE,E14_16x16_D_uniform_k0.95,36864,197,28629.02,7,0.4382
+TRACE,E14_16x16_D_uniform_k0.95,40960,158,32575.93,7,0.3718
+TRACE,E14_16x16_D_uniform_k0.95,45056,132,36941.80,7,0.3013
+TRACE,E14_16x16_D_uniform_k0.95,49152,254,41150.20,7,0.3738
+TRACE,E14_16x16_D_uniform_k0.95,53248,111,45076.05,7,0.2993
+TRACE,E14_16x16_D_uniform_k0.95,57344,97,49550.98,7,0.3757
+TRACE,E14_16x16_D_uniform_k0.95,61440,144,53158.83,7,0.2974
+TRACE,E14_16x16_D_uniform_k0.95,65536,214,57103.44,7,0.3777
+TRACE,E14_16x16_D_uniform_k0.95,69632,141,61712.87,4,0.2314
+TRACE,E14_16x16_D_uniform_k0.95,73728,274,65941.54,4,0.2314
+TRACE,E14_16x16_D_uniform_k0.95,77824,644,68937.82,4,0.2314
+TRACE,E14_16x16_D_uniform_k0.95,81920,220,73772.60,4,0.2126
+TRACE,E14_16x16_D_uniform_k0.95,86016,297,77627.57,4,0.2039
+TRACE,E14_16x16_D_uniform_k0.95,90112,332,81790.36,4,0.2039
+TRACE,E14_16x16_D_uniform_k0.95,94208,166,85702.66,4,0.2283
+TRACE,E14_16x16_D_uniform_k0.95,98304,1457,89776.24,4,0.2314
+TRACE,E14_16x16_D_uniform_k0.95,102400,653,93990.57,2,0.1543
+TRACE,E14_16x16_D_uniform_k0.95,106496,634,97819.99,2,0.1543
+TRACE,E14_16x16_D_uniform_k0.95,110592,468,102450.41,2,0.1157
+TRACE,E14_16x16_D_uniform_k0.95,114688,442,105566.26,2,0.1157
+TRACE,E14_16x16_D_uniform_k0.95,118784,361,110030.32,2,0.1543
+TRACE,E14_16x16_D_uniform_k0.95,122880,190,113921.64,2,0.1157
+TRACE,E14_16x16_D_uniform_k0.95,126976,349,118399.33,2,0.1157
+TRACE,E14_16x16_D_uniform_k0.95,131072,1023,122369.51,2,0.1223
+TRACE,E14_16x16_D_uniform_k0.95,135168,582,126461.26,1,0.0898
+TRACE,E14_16x16_D_uniform_k0.95,139264,206,129608.20,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,143360,759,134203.83,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,147456,397,138218.95,1,0.0598
+TRACE,E14_16x16_D_uniform_k0.95,151552,487,142373.32,1,0.0752
+TRACE,E14_16x16_D_uniform_k0.95,155648,320,146488.86,1,0.0671
+TRACE,E14_16x16_D_uniform_k0.95,159744,912,151333.85,1,0.0679
+TRACE,E14_16x16_D_uniform_k0.95,163840,421,154750.02,1,0.0745
+TRACE,E14_16x16_D_uniform_k0.95,167936,628,158814.90,1,0.0605
+TRACE,E14_16x16_D_uniform_k0.95,172032,388,162376.47,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,176128,663,167480.87,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,180224,683,171382.47,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,184320,662,174887.87,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,188416,519,179120.25,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,192512,297,183074.67,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,196608,756,186840.43,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,200704,373,191602.35,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,204800,358,195336.47,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,208896,304,198840.09,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,212992,366,203729.45,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,217088,283,207722.75,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,221184,428,211741.30,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,225280,432,216213.50,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,229376,624,220126.19,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,233472,278,223795.96,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,237568,480,227905.44,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,241664,439,232060.29,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,245760,319,236894.51,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,249856,381,240240.50,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,253952,295,243797.31,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,258048,629,248992.79,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,262144,464,252147.10,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,266240,508,256523.14,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,270336,265,260644.29,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,274432,499,264598.68,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,278528,565,268061.73,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,282624,308,272258.85,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,286720,1354,276552.45,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,290816,423,280734.64,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,294912,536,284898.01,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,299008,273,289184.02,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,303104,607,293050.46,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,307200,1294,296975.55,1,0.0603
+TRACE,E14_16x16_D_uniform_k0.95,311296,585,300614.04,1,0.0747
+TRACE,E14_16x16_D_uniform_k0.95,315392,252,305067.66,1,0.0676
+TRACE,E14_16x16_D_uniform_k0.95,319488,654,308848.30,1,0.0674
+TRACE,E14_16x16_D_uniform_k0.95,323584,855,312536.02,1,0.0750
+TRACE,E14_16x16_D_uniform_k0.95,327680,672,316472.43,1,0.0601
+TRACE,E14_16x16_D_uniform_k0.95,331776,455,320637.09,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,335872,460,324729.90,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,339968,667,329056.58,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,344064,832,333078.38,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,348160,427,336645.44,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,352256,298,341388.91,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,356352,448,346021.10,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,360448,276,349796.55,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,364544,387,353912.24,1,0.0771
+TRACE,E14_16x16_D_uniform_k0.95,368640,278,357714.83,1,0.0579
+TRACE,E14_16x16_D_uniform_k0.95,372736,275,361800.96,1,0.0771
+INFO   PERF: JAM, not drained after 200000 cycles; 161764 measured packets never delivered, 2681439 packets still in the mesh
+INFO   PERF: 0 packets measured, latency avg 0.00 p99 0 max 0, offered 0.1481 accepted 0.0010 flits/node/cycle, saturated
+INFO   PERF: zero-load latency of the measured packets 0.00, jain 0.0000, worst flow 0.00
+CSV,run_id,design,N,V,pattern,p_data,b_max,t_mode,policy,epoch,rate,seed,lat_avg,lat_p50,lat_p99,lat_max,thr_off,thr_acc,byp_pkt,byp_flit,jain,lat_flow_max,stalls,t_stall,pkts,sat,cycles,turns,bursts,src_cancels,lost,byp_flits,byp_pkts,decisions,accepted,dst_cancels,noshows,two_waiting,k_mean,k_min,k_max,k_changes,share_L,turn_max_L,turn_max_G,kL_trace
+INFO   PERF: bypass share 0.00% of packets; 16213 bursts in 412992 turns, 0 turns cancelled; k_L 1..14, 4 changes
+INFO   PERF: turns of one pair inside a region every 91..11660 cycles (3840 pairs), across regions every 158576..190729 (61440 pairs)
+CSV,E14_16x16_D_uniform_k0.95,D,16,4,uniform,0.3333,10,TIGHT,PROP,32768,0.0633,1,0.000,0,0,0,0.1481,0.0010,0,0,0.0000,0.000,0,0,0,2,373842,412992,16213,0,0,43328,18624,413008,413008,0,396777,331280,3.077,1,14,4,0.1507,11660,190729,14;7;4;2;1;1;1;1;1;1;1;1
+INFO   design C run: 2852 local and 4674 global subslots checked tile by tile, 273536 local and 139456 global turns, 71 local and 2 global rounds checked pair by pair
+INFO   design C run: 291 frames checked, 4 k_L changes, 51336 local-phase cycles checked for containment, 104758 lookaheads followed on links and 16213 at NIs
+INFO   design C run: 16213 bursts (6874 in local slots), 13 whose last flits landed in the other phase
+INFO   design D run: 11 epochs checked, 4 plan changes, k_L 1..14; every tile had each new plan by cycle 92 (bound 92); 2733 saturated tile sums
+INFO   cycles simulated 373847
+==========================================================================
+RESULT PERF JAM checks=299637765 errors=0 seed=1
+==========================================================================
+$finish called at time : 3738475 ns : File "D:/noc_bypass/tb/common/tb_pkg.sv" Line 146
+run: Time (s): cpu = 00:00:08 ; elapsed = 02:23:25 . Memory (MB): peak = 603.016 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 2139604 KB (Peak: 2139604 KB), Simulation CPU Usage: 8517030 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 07:02:00 2026...

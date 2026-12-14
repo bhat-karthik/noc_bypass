@@ -1,0 +1,8 @@
+2026-12-08 19:33:37 E2_16x16_B_uniform_k0.50 PASS checks=11276635 errors=0 cycles=12132 912 s
+2026-12-08 19:48:50 E2_16x16_B_transpose_k0.80 PASS checks=13063319 errors=0 cycles=12886 1146 s
+2026-12-08 20:11:29 E2_16x16_C_transpose_k0.20 PASS checks=10579398 errors=0 cycles=12121 544 s
+2026-12-09 20:13:36 E2_16x16_B_transpose_k1.20 PASS checks=21991236 errors=0 cycles=22418 1631 s
+2026-12-09 20:40:47 E2_16x16_B_region_k1.00 PASS checks=14139634 errors=0 cycles=12123 1019 s
+2026-12-09 20:57:46 E2_16x16_C_region_k0.20 PASS checks=10740634 errors=0 cycles=12097 419 s
+2026-12-09 21:04:45 E2_16x16_C_region_k1.20 PASS checks=15710781 errors=0 cycles=12274 1192 s
+2026-12-09 22:50:21 E2_16x16_D_transpose_k0.20 PASS checks=1138262743 errors=0 cycles=1320864 50093 s
